@@ -1,0 +1,6 @@
+# Replace https://GITHUB_USERNAME.github.io/REPO_NAME if deploying from branch instead of deploy-pages.yml.
+# When deployed via .github/workflows/deploy-pages.yml, this URL is replaced automatically.
+User-agent: *
+Allow: /
+
+Sitemap: https://GITHUB_USERNAME.github.io/REPO_NAME/sitemap.xml

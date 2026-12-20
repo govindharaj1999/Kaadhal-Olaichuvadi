@@ -1,0 +1,6 @@
+{
+  "name": "காதல் ஓலைச்சுவடி",
+  "description": "திருக்குறள் காமத்துப்பால் குறள்களையும் எளிய தமிழ் விளக்கங்களையும் பாரம்பரிய ஓலைச்சுவடி வடிவில் வழங்கும் ஆஃப்லைன் தமிழ் செயலி.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

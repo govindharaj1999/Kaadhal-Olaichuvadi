@@ -1,0 +1,221 @@
+{
+  "entities": {
+    "TtsAudioCacheEntry": {
+      "title": "TTS Audio Cache Entry",
+      "description": "Metadata for synthesized Google Cloud TTS Chirp 3: HD Tamil audio stored in Firebase Cloud Storage. Written exclusively by Firebase Cloud Functions.",
+      "type": "object",
+      "properties": {
+        "collectionId": {
+          "type": "string",
+          "enum": ["thiruvalluvar", "original_kaadhal"],
+          "description": "Strict collection identifier keeping Classical and Original Kaadhal completely isolated."
+        },
+        "verseId": {
+          "type": "integer",
+          "description": "Verse number from 1 to 1330."
+        },
+        "part": {
+          "type": "string",
+          "enum": ["couplet", "meaning"],
+          "description": "Whether this MP3 reads the Tamil couplet or its full Tamil meaning."
+        },
+        "voiceId": {
+          "type": "string",
+          "enum": ["ta-IN-Chirp3-HD-Aoede", "ta-IN-Chirp3-HD-Charon"],
+          "description": "Exact Google Cloud Text-to-Speech Chirp 3: HD Tamil voice ID."
+        },
+        "languageCode": {
+          "type": "string",
+          "enum": ["ta-IN"]
+        },
+        "textHash": {
+          "type": "string",
+          "description": "SHA-256 hex digest prefix binding audio to exact original Tamil text."
+        },
+        "storagePath": {
+          "type": "string",
+          "description": "Firebase Cloud Storage object path isolated by collectionId and voiceId."
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": ["audio/mpeg"]
+        },
+        "sizeBytes": {
+          "type": "integer"
+        },
+        "retentionPolicy": {
+          "type": "string",
+          "description": "permanent or days:<N>"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when audio was generated."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when metadata was last updated."
+        }
+      },
+      "required": [
+        "collectionId",
+        "verseId",
+        "part",
+        "voiceId",
+        "languageCode",
+        "textHash",
+        "storagePath",
+        "mimeType",
+        "sizeBytes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPlaybackHistory": {
+      "title": "User Playback History",
+      "description": "Per-user playback state strictly isolated per collectionId.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "collectionId": {
+          "type": "string",
+          "enum": ["thiruvalluvar", "original_kaadhal"]
+        },
+        "lastVerseId": {
+          "type": "integer",
+          "description": "Last played verse number (1..1330)."
+        },
+        "voiceId": {
+          "type": "string",
+          "enum": ["ta-IN-Chirp3-HD-Aoede", "ta-IN-Chirp3-HD-Charon"]
+        },
+        "playbackSpeed": {
+          "type": "number",
+          "description": "Preferred speed between 0.75 and 1.5."
+        },
+        "lastPart": {
+          "type": "string",
+          "enum": ["couplet", "meaning", "full"]
+        },
+        "lastPositionMs": {
+          "type": "integer"
+        },
+        "autoPlayNext": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Clients must submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "collectionId",
+        "lastVerseId",
+        "voiceId",
+        "playbackSpeed",
+        "lastPart",
+        "lastPositionMs",
+        "autoPlayNext",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserDailyTtsUsage": {
+      "title": "User Daily TTS Usage",
+      "description": "Server-managed rate limiting and daily synthesis quota tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "synthesisCount": { "type": "integer" },
+        "requestCount": { "type": "integer" },
+        "windowStartMs": { "type": "integer" },
+        "windowRequestCount": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "synthesisCount", "requestCount", "updatedAt"]
+    },
+    "AnalyticsInstallRecord": {
+      "title": "Analytics Install Record",
+      "description": "Privacy-minimal per-user anonymous install and session aggregate record for Admin Dashboard analytics. Contains no PII or hardware identifiers.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "installId": { "type": "string", "description": "Random UUID generated locally per installation in DataStore." },
+        "installChannel": {
+          "type": "string",
+          "enum": ["direct_shared_apk", "google_play", "other_store", "unknown"],
+          "description": "Installation channel detected safely via PackageManager."
+        },
+        "appVersion": { "type": "string" },
+        "firstOpenDate": { "type": "string", "description": "UTC date YYYY-MM-DD of first open (immutable)." },
+        "lastActiveDate": { "type": "string", "description": "UTC date YYYY-MM-DD of latest session." },
+        "activeDates": { "type": "array", "description": "Bounded list (max 62) of distinct recent UTC YYYY-MM-DD dates for DAU/WAU/MAU and trends." },
+        "openCount": { "type": "integer", "description": "Total recorded session opens (starts at 1, increments by at most 1 per update)." },
+        "firstOpenAt": { "type": "string", "format": "date-time", "description": "Clients must submit FieldValue.serverTimestamp() (immutable)." },
+        "lastOpenAt": { "type": "string", "format": "date-time", "description": "Clients must submit FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Clients must submit FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId",
+        "installId",
+        "installChannel",
+        "appVersion",
+        "firstOpenDate",
+        "lastActiveDate",
+        "activeDates",
+        "openCount",
+        "firstOpenAt",
+        "lastOpenAt",
+        "updatedAt"
+      ]
+    },
+    "AnalyticsHistoricalSummary": {
+      "title": "Analytics Historical Summary",
+      "description": "Optional server-imported historical analytics totals. Read-only for verified admin; never written by clients.",
+      "type": "object",
+      "properties": {
+        "periodLabel": { "type": "string" },
+        "source": { "type": "string" },
+        "totalInstalls": { "type": "integer" },
+        "totalOpens": { "type": "integer" },
+        "notes": { "type": "string" },
+        "importedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["periodLabel", "source", "totalInstalls", "totalOpens", "importedAt"]
+    }
+  },
+  "firestore": {
+    "/tts_audio_cache/{cacheKey}": {
+      "schema": { "$ref": "#/entities/TtsAudioCacheEntry" },
+      "description": "Shared audio cache metadata. Read-by-ID for authenticated users; writes strictly restricted to Cloud Functions Admin SDK."
+    },
+    "/users/{userId}/playback_history/{collectionId}": {
+      "schema": { "$ref": "#/entities/UserPlaybackHistory" },
+      "description": "Per-user playback history isolated separately for thiruvalluvar and original_kaadhal."
+    },
+    "/users/{userId}/tts_usage/{dateKey}": {
+      "schema": { "$ref": "#/entities/UserDailyTtsUsage" },
+      "description": "Per-user daily TTS quota usage. Readable only by owner; writable only by Cloud Functions Admin SDK."
+    },
+    "/analytics_installs/{userId}": {
+      "schema": { "$ref": "#/entities/AnalyticsInstallRecord" },
+      "description": "Owner-writable anonymous install/session heartbeat. Listing and aggregate reading strictly restricted to verified admin email govindharaj716@gmail.com."
+    },
+    "/analytics_historical/{docId}": {
+      "schema": { "$ref": "#/entities/AnalyticsHistoricalSummary" },
+      "description": "Optional historical analytics summary records. Read-only for verified admin email govindharaj716@gmail.com; client writes forbidden."
+    }
+  }
+}

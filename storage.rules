@@ -1,0 +1,32 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Default deny
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidCollection(collectionId) {
+      return collectionId == 'thiruvalluvar' || collectionId == 'original_kaadhal';
+    }
+
+    function isValidVoice(voiceId) {
+      return voiceId == 'ta-IN-Chirp3-HD-Aoede' || voiceId == 'ta-IN-Chirp3-HD-Charon';
+    }
+
+    // Cached Chirp 3: HD Tamil MP3 files stored strictly under separate collectionId folders.
+    // Writes are strictly server-side (Cloud Functions Admin SDK).
+    match /tts_audio/{collectionId}/{voiceId}/{verseFolder}/{fileName} {
+      allow read: if isSignedIn() &&
+                     isValidCollection(collectionId) &&
+                     isValidVoice(voiceId) &&
+                     verseFolder.matches('^verse_[0-9]{4}$') &&
+                     fileName.matches('^(couplet|meaning)_[a-f0-9]{16}\\.mp3$');
+      allow write: if false;
+    }
+  }
+}

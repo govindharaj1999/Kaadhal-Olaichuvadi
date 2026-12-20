@@ -1,0 +1,226 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 160 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidCollectionId(collectionId) {
+      return collectionId == 'thiruvalluvar' || collectionId == 'original_kaadhal';
+    }
+
+    function isValidVoiceId(voiceId) {
+      return voiceId == 'ta-IN-Chirp3-HD-Aoede' || voiceId == 'ta-IN-Chirp3-HD-Charon';
+    }
+
+    function isValidPart(part) {
+      return part == 'couplet' || part == 'meaning' || part == 'full';
+    }
+
+    function isValidPlaybackHistory(data, userId, collectionId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.userId == request.auth.uid &&
+             data.collectionId is string &&
+             data.collectionId == collectionId &&
+             isValidCollectionId(data.collectionId) &&
+             data.lastVerseId is int &&
+             data.lastVerseId >= 1 &&
+             data.lastVerseId <= 1330 &&
+             data.voiceId is string &&
+             isValidVoiceId(data.voiceId) &&
+             (data.playbackSpeed is int || data.playbackSpeed is float) &&
+             data.playbackSpeed >= 0.75 &&
+             data.playbackSpeed <= 1.5 &&
+             data.lastPart is string &&
+             isValidPart(data.lastPart) &&
+             data.lastPositionMs is int &&
+             data.lastPositionMs >= 0 &&
+             data.lastPositionMs <= 3600000 &&
+             data.autoPlayNext is bool &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    // Shared TTS audio metadata cache:
+    // Written exclusively by Firebase Cloud Functions (Admin SDK).
+    // Authenticated users may fetch individual known cache keys only (no blanket list scraping).
+    match /tts_audio_cache/{cacheKey} {
+      allow get: if isSignedIn() && isValidId(cacheKey);
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    // Per-user playback history, strictly isolated per collectionId ('thiruvalluvar' | 'original_kaadhal')
+    match /users/{userId}/playback_history/{collectionId} {
+      allow get: if isSignedIn() &&
+                    request.auth.uid == userId &&
+                    isValidCollectionId(collectionId);
+      allow list: if isSignedIn() && request.auth.uid == userId;
+
+      allow create: if isSignedIn() &&
+                       request.auth.uid == userId &&
+                       isValidCollectionId(collectionId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'collectionId', 'lastVerseId', 'voiceId',
+                         'playbackSpeed', 'lastPart', 'lastPositionMs',
+                         'autoPlayNext', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'collectionId', 'lastVerseId', 'voiceId',
+                         'playbackSpeed', 'lastPart', 'lastPositionMs',
+                         'autoPlayNext', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidPlaybackHistory(incoming(), userId, collectionId);
+
+      allow update: if isSignedIn() &&
+                       request.auth.uid == userId &&
+                       isValidCollectionId(collectionId) &&
+                       isValidPlaybackHistory(incoming(), userId, collectionId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().collectionId == existing().collectionId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'lastVerseId', 'voiceId', 'playbackSpeed',
+                         'lastPart', 'lastPositionMs', 'autoPlayNext', 'updatedAt'
+                       ]);
+
+      allow delete: if isSignedIn() &&
+                       request.auth.uid == userId &&
+                       isValidCollectionId(collectionId);
+    }
+
+    // Per-user TTS usage counter: read own daily quota only; written strictly by Cloud Functions
+    match /users/{userId}/tts_usage/{dateKey} {
+      allow get: if isSignedIn() && request.auth.uid == userId && isValidId(dateKey);
+      allow list, create, update, delete: if false;
+    }
+
+    // Server-internal generation locks & global metrics (Admin SDK only)
+    match /tts_locks/{lockKey} {
+      allow read, write: if false;
+    }
+
+    match /tts_metrics/{metricId} {
+      allow read, write: if false;
+    }
+
+    // Verified exact-email Admin authorization (server-side enforced)
+    function isAdmin() {
+      return isSignedIn() &&
+             request.auth.token.email_verified == true &&
+             request.auth.token.email == 'govindharaj716@gmail.com';
+    }
+
+    function isValidDateKey(dateStr) {
+      return dateStr is string &&
+             dateStr.size() == 10 &&
+             dateStr.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    function isValidInstallChannel(channel) {
+      return channel == 'direct_shared_apk' ||
+             channel == 'google_play' ||
+             channel == 'other_store' ||
+             channel == 'unknown';
+    }
+
+    function isValidAnalyticsInstall(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.userId == request.auth.uid &&
+             data.installId is string &&
+             isValidId(data.installId) &&
+             data.installChannel is string &&
+             isValidInstallChannel(data.installChannel) &&
+             data.appVersion is string &&
+             data.appVersion.size() >= 1 &&
+             data.appVersion.size() <= 32 &&
+             isValidDateKey(data.firstOpenDate) &&
+             isValidDateKey(data.lastActiveDate) &&
+             data.activeDates is list &&
+             data.activeDates.size() >= 1 &&
+             data.activeDates.size() <= 62 &&
+             isValidDateKey(data.activeDates[0]) &&
+             data.openCount is int &&
+             data.openCount >= 1 &&
+             data.openCount <= 1000000 &&
+             data.firstOpenAt is timestamp &&
+             data.firstOpenAt <= request.time &&
+             data.lastOpenAt is timestamp &&
+             data.lastOpenAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    // Privacy-minimal per-user anonymous install & session analytics.
+    // Users may only get/create/update their own document; ONLY verified Admin may list/read aggregates.
+    match /analytics_installs/{userId} {
+      allow get: if isSignedIn() &&
+                    isValidId(userId) &&
+                    (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       incoming().keys().hasAll([
+                         'userId', 'installId', 'installChannel', 'appVersion',
+                         'firstOpenDate', 'lastActiveDate', 'activeDates',
+                         'openCount', 'firstOpenAt', 'lastOpenAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'installId', 'installChannel', 'appVersion',
+                         'firstOpenDate', 'lastActiveDate', 'activeDates',
+                         'openCount', 'firstOpenAt', 'lastOpenAt', 'updatedAt'
+                       ]) &&
+                       isValidAnalyticsInstall(incoming(), userId) &&
+                       incoming().openCount == 1;
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       isValidAnalyticsInstall(incoming(), userId) &&
+                       request.auth.uid == userId &&
+                       incoming().userId == existing().userId &&
+                       incoming().installId == existing().installId &&
+                       incoming().installChannel == existing().installChannel &&
+                       incoming().firstOpenDate == existing().firstOpenDate &&
+                       incoming().firstOpenAt == existing().firstOpenAt &&
+                       (incoming().openCount == existing().openCount ||
+                        incoming().openCount == existing().openCount + 1) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'appVersion', 'lastActiveDate', 'activeDates',
+                         'openCount', 'lastOpenAt', 'updatedAt'
+                       ]);
+
+      allow delete: if false;
+    }
+
+    // Optional server-imported historical analytics summaries (Admin read-only; no client writes)
+    match /analytics_historical/{docId} {
+      allow get: if isAdmin() && isValidId(docId);
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+  }
+}
