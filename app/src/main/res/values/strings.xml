@@ -194,4 +194,43 @@
     <string name="admin_trends_legend_active">செயலிலுள்ளோர்</string>
     <string name="admin_trends_legend_new">புதிய நிறுவல்கள்</string>
     <string name="admin_trends_empty">இன்னும் போக்குத் தரவு இல்லை.</string>
+
+    <!-- QR Code Sharing -->
+    <string name="settings_qr_title">QR Code</string>
+    <string name="settings_qr_subtitle">காதல் திருக்குறளை மற்றவர்களுடன் பகிருங்கள்.</string>
+    <string name="qr_screen_title">அதிகாரப்பூர்வ QR Code</string>
+    <string name="qr_screen_subtitle">இணையதளம் / பதிவிறக்க இணைப்பைப் பகிருங்கள்</string>
+    <string name="qr_project_title">காதல் திருக்குறள்</string>
+    <string name="qr_creator_line">கோவிந்தராஜ் – தர்மபுரி, தமிழ்நாடு</string>
+    <string name="qr_official_badge">அதிகாரப்பூர்வ HTTPS QR Code</string>
+    <string name="qr_url_section_title">இணையதளம் / பதிவிறக்க இணைப்பு</string>
+    <string name="qr_url_input_label">அதிகாரப்பூர்வ HTTPS URL</string>
+    <string name="qr_url_input_placeholder">https://…</string>
+    <string name="qr_url_helper">உண்மையான, சரிபார்க்கப்பட்ட பொது HTTPS இணைப்பை மட்டும் உள்ளிடவும். போலி அல்லது தற்காலிக இணைப்பைப் பயன்படுத்த வேண்டாம்.</string>
+    <string name="qr_url_save_generate">சேமி &amp; QR உருவாக்கு</string>
+    <string name="qr_empty_title">அதிகாரப்பூர்வ இணைப்பு இன்னும் அமைக்கப்படவில்லை</string>
+    <string name="qr_empty_desc">இந்தச் செயலியின் உள்ளமைவில் சரிபார்க்கப்பட்ட நேரடி பொது இணையதள/பதிவிறக்க இணைப்பு இன்னும் இணைக்கப்படவில்லை. இறுதி QR Code உருவாக்க உங்கள் உண்மையான HTTPS இணைப்பை மேலே உள்ளிட்டுச் சேமிக்கவும்.</string>
+    <string name="qr_active_url_label">தற்போதைய இணைப்பு</string>
+    <string name="qr_copy_link">இணைப்பை நகலெடு</string>
+    <string name="qr_share_image">QR படத்தைப் பகிர்</string>
+    <string name="qr_share_text">இணைப்பாகப் பகிர்</string>
+    <string name="qr_save_image">QR படத்தைச் சேமி</string>
+    <string name="qr_regenerate">மீண்டும் உருவாக்கு</string>
+    <string name="qr_scan_note_title">ஸ்கேன் பொருந்தக்கூடிய தன்மை</string>
+    <string name="qr_scan_note_body">இது ஒரு நிலையான HTTPS இணையதள QR Code (கட்டண/UPI QR அல்ல). Android கேமரா, Google Lens மற்றும் பொது QR ஸ்கேனர் செயலிகளில் எளிதாகத் திறக்கும். PhonePe, Google Pay போன்ற UPI கட்டண ஸ்கேனர்கள் இணையதள QR குறியீடுகளைத் திறக்காமல் போகலாம்.</string>
+    <string name="qr_error_empty_url">QR Code உருவாக்குவதற்கு முன் ஒரு உண்மையான HTTPS இணைப்பை உள்ளிடவும்.</string>
+    <string name="qr_error_invalid_scheme">இணைப்பு https:// உடன் மட்டுமே தொடங்க வேண்டும்.</string>
+    <string name="qr_error_invalid_url">செல்லுபடியாகும் பொது HTTPS இணைப்பை உள்ளிடவும் (எ.கா. https://example.com).</string>
+    <string name="qr_error_generate">QR Code உருவாக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="qr_error_save">QR படத்தைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="qr_error_share">QR Code பகிர முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="qr_error_permission_denied">படத்தைச் சேமிக்க சேமிப்பக அனுமதி தேவை.</string>
+    <string name="qr_msg_copied">இணைப்பு நகலெடுக்கப்பட்டது.</string>
+    <string name="qr_msg_saved">QR Code படம் Pictures/KaadhalThirukkural கோப்புறையில் சேமிக்கப்பட்டது.</string>
+    <string name="qr_msg_regenerated">QR Code மீண்டும் உருவாக்கப்பட்டது.</string>
+    <string name="qr_share_chooser_image">காதல் திருக்குறள் QR Code படத்தைப் பகிர்க</string>
+    <string name="qr_share_chooser_text">காதல் திருக்குறள் இணைப்பைப் பகிர்க</string>
+    <string name="qr_share_text_body">காதல் திருக்குறள்\nபடைப்பாளர்: கோவிந்தராஜ் – தர்மபுரி, தமிழ்நாடு\n%1$s</string>
+    <string name="qr_cd_image">காதல் திருக்குறள் அதிகாரப்பூர்வ QR Code</string>
+    <string name="qr_generating">QR Code உருவாக்கப்படுகிறது…</string>
 </resources>

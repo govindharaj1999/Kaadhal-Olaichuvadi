@@ -3,4 +3,7 @@
     <cache-path
         name="shared_kurals"
         path="shared_kurals/" />
+    <cache-path
+        name="shared_qr"
+        path="shared_qr/" />
 </paths>

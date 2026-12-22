@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -13,63 +16,91 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'temurin'
           cache: 'gradle'
 
-      - name: Verify google-services.json
+      - name: Check google-services.json
         run: |
-          if [ ! -f "app/google-services.json" ]; then
-            echo "ERROR: app/google-services.json not found!"
-            exit 1
+          if [ -f "app/google-services.json" ]; then
+            echo "app/google-services.json verified."
+          else
+            echo "::warning::app/google-services.json not found. Continuing because googleServices.missing.passthrough=true and MissingGoogleServicesStrategy.WARN are configured."
           fi
-          echo "app/google-services.json verified."
 
-      - name: Restore debug keystore
+      - name: Prepare debug keystore
         env:
           DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
         run: |
-          if [ ! -f "debug.keystore" ]; then
-            if [ -f "debug.keystore.base64" ]; then
-              tr -d '\r\n ' < debug.keystore.base64 | base64 --decode > debug.keystore
-              echo "debug.keystore restored from debug.keystore.base64."
-            elif [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
-              printf '%s' "$DEBUG_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 --decode > debug.keystore
-              echo "debug.keystore restored from DEBUG_KEYSTORE_BASE64 secret."
-            else
-              echo "ERROR: debug.keystore is missing and no debug.keystore.base64 source was found."
+          if [ -s "debug.keystore" ]; then
+            echo "Using existing debug.keystore."
+          elif [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
+            printf '%s' "$DEBUG_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 --decode > debug.keystore
+            if [ ! -s "debug.keystore" ] || ! keytool -list -keystore debug.keystore -storepass android >/dev/null 2>&1; then
+              rm -f debug.keystore
+              echo "ERROR: DEBUG_KEYSTORE_BASE64 secret decoded to an invalid or empty keystore."
               exit 1
             fi
+            echo "debug.keystore restored and validated from DEBUG_KEYSTORE_BASE64 secret."
           else
-            echo "debug.keystore verified."
+            echo "::warning::DEBUG_KEYSTORE_BASE64 secret is not set; generating an ephemeral CI debug keystore matching debugConfig (androiddebugkey). Configure DEBUG_KEYSTORE_BASE64 in GitHub Secrets for consistent update signatures."
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storetype PKCS12 \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US" >/dev/null 2>&1
+            echo "Ephemeral debug keystore generated for CI debug build."
           fi
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
-
-      - name: Accept Android SDK Licenses & Install Platform 37
+      - name: Normalize and grant execute permission for gradlew
         run: |
-          SDKMANAGER="$(command -v sdkmanager || echo "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager")"
-          if [ -x "$SDKMANAGER" ]; then
-            yes | "$SDKMANAGER" --licenses || true
-            "$SDKMANAGER" "platforms;android-37" "build-tools;37.0.0" || true
+          sed -i 's/\r$//' gradlew
+          chmod +x gradlew
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept Android SDK Licenses & Ensure Platform 37.0
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if [ -z "$SDK_ROOT" ]; then
+            echo "ERROR: ANDROID_HOME / ANDROID_SDK_ROOT is not set on runner."
+            exit 1
+          fi
+          SDKMANAGER="$(command -v sdkmanager || find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null | sort | tail -n 1 || true)"
+          if [ -n "$SDKMANAGER" ] && [ -x "$SDKMANAGER" ]; then
+            set +o pipefail
+            yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+            set -o pipefail
+            if [ ! -d "${SDK_ROOT}/platforms/android-37.0" ] || [ ! -d "${SDK_ROOT}/build-tools/37.0.0" ]; then
+              "$SDKMANAGER" --install "platforms;android-37.0" "build-tools;37.0.0"
+            else
+              echo "Android SDK platforms;android-37.0 and build-tools;37.0.0 already present."
+            fi
           else
-            echo "WARNING: sdkmanager not found; continuing with Gradle SDK auto-setup."
+            echo "::warning::sdkmanager not found under $SDK_ROOT; relying on Gradle SDK auto-setup."
           fi
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --stacktrace
+        run: ./gradlew assembleDebug --stacktrace --no-daemon --console=plain
 
-      - name: Rename APK
+      - name: Verify and Stage Debug APK
         run: |
           if [ ! -s "app/build/outputs/apk/debug/app-debug.apk" ]; then
             echo "ERROR: app/build/outputs/apk/debug/app-debug.apk is missing or empty!"
             exit 1
           fi
           cp app/build/outputs/apk/debug/app-debug.apk Kaadhal-Olaichuvadi-Latest.apk
+          unzip -t Kaadhal-Olaichuvadi-Latest.apk >/dev/null
+          echo "APK archive integrity verified."
 
       - name: Package Clean Source ZIP
         run: |
@@ -80,35 +111,61 @@ jobs:
             -x ".aistudio/*" \
             -x ".kotlin/*" \
             -x ".build-outputs/*" \
+            -x "_site/*" \
             -x "app/build/*" \
             -x "build/*" \
             -x "backups/*" \
             -x "public/*" \
             -x "scripts/*" \
+            -x "*/__pycache__/*" \
+            -x "*.pyc" \
+            -x "*.class" \
             -x "debug.keystore" \
+            -x "debug.keystore.base64" \
+            -x "*.jks" \
+            -x "*.keystore" \
+            -x "*.p12" \
+            -x "*.pfx" \
+            -x "*.pem" \
+            -x "*.key" \
             -x ".env" \
+            -x ".env.local" \
+            -x ".env.*.local" \
+            -x ".env.production" \
+            -x ".env.development" \
+            -x ".env.staging" \
+            -x ".firebaserc" \
+            -x "*/.firebaserc" \
+            -x "*service-account*.json" \
+            -x "*firebase-adminsdk*.json" \
             -x "local.properties" \
             -x "*-debug.log" \
             -x "*.apk" \
             -x "*.zip"
+          unzip -t Kaadhal-Olaichuvadi-Android-Project.zip >/dev/null
+          if unzip -Z1 Kaadhal-Olaichuvadi-Android-Project.zip | grep -E '(^|/)(debug\.keystore(\.base64)?|local\.properties|\.firebaserc|\.env(\.(local|production|development|staging))?)$|(^|/)[^/]*\.env\.[^/]*\.local$|\.(jks|keystore|p12|pfx|pem|key)$|(service-account|firebase-adminsdk).*\.json$'; then
+            echo "ERROR: Forbidden secret or signing file detected inside ZIP!"
+            exit 1
+          fi
+          echo "Source ZIP integrity and secret exclusion verified."
 
-      - name: Print exact APK & ZIP file sizes
+      - name: Print exact APK & ZIP file sizes and SHA-256 checksums
         run: |
           echo "=== Output Artifact Sizes (ls -lh) ==="
           ls -lh Kaadhal-Olaichuvadi-Latest.apk Kaadhal-Olaichuvadi-Android-Project.zip
-          echo "=== Output Artifact Sizes (du -h) ==="
-          du -h Kaadhal-Olaichuvadi-Latest.apk Kaadhal-Olaichuvadi-Android-Project.zip
-          echo "=== Exact Sizes (bytes & decimal MB) ==="
+          echo "=== Exact Sizes & SHA-256 Checksums ==="
           APK_BYTES=$(stat -c%s Kaadhal-Olaichuvadi-Latest.apk)
           ZIP_BYTES=$(stat -c%s Kaadhal-Olaichuvadi-Android-Project.zip)
           APK_MB=$(awk "BEGIN { printf \"%.2f\", $APK_BYTES / 1000000 }")
           ZIP_MB=$(awk "BEGIN { printf \"%.2f\", $ZIP_BYTES / 1000000 }")
-          echo "Kaadhal-Olaichuvadi-Latest.apk: ${APK_BYTES} bytes (${APK_MB} MB)"
-          echo "Kaadhal-Olaichuvadi-Android-Project.zip: ${ZIP_BYTES} bytes (${ZIP_MB} MB)"
+          APK_SHA=$(sha256sum Kaadhal-Olaichuvadi-Latest.apk | awk '{print $1}')
+          ZIP_SHA=$(sha256sum Kaadhal-Olaichuvadi-Android-Project.zip | awk '{print $1}')
+          echo "Kaadhal-Olaichuvadi-Latest.apk: ${APK_BYTES} bytes (${APK_MB} MB) sha256=${APK_SHA}"
+          echo "Kaadhal-Olaichuvadi-Android-Project.zip: ${ZIP_BYTES} bytes (${ZIP_MB} MB) sha256=${ZIP_SHA}"
           {
-            echo "### Build Artifact Sizes"
-            echo "- **Kaadhal-Olaichuvadi-Latest.apk**: ${APK_MB} MB (${APK_BYTES} bytes)"
-            echo "- **Kaadhal-Olaichuvadi-Android-Project.zip**: ${ZIP_MB} MB (${ZIP_BYTES} bytes)"
+            echo "### Build Artifact Sizes & Checksums"
+            echo "- **Kaadhal-Olaichuvadi-Latest.apk**: ${APK_MB} MB (${APK_BYTES} bytes) — SHA-256: \`${APK_SHA}\`"
+            echo "- **Kaadhal-Olaichuvadi-Android-Project.zip**: ${ZIP_MB} MB (${ZIP_BYTES} bytes) — SHA-256: \`${ZIP_SHA}\`"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload APK
@@ -116,9 +173,11 @@ jobs:
         with:
           name: Kaadhal-Olaichuvadi-APK
           path: Kaadhal-Olaichuvadi-Latest.apk
+          if-no-files-found: error
 
       - name: Upload Source ZIP
         uses: actions/upload-artifact@v4
         with:
           name: Kaadhal-Olaichuvadi-Source-ZIP
           path: Kaadhal-Olaichuvadi-Android-Project.zip
+          if-no-files-found: error

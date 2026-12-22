@@ -21,6 +21,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.QrCode2
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -55,6 +56,7 @@ fun SettingsScreen(
     onBack: () -> Unit,
     onOpenAbout: () -> Unit,
     onOpenAdminDashboard: () -> Unit,
+    onOpenQrCode: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val olaColors = LocalOlaichuvadiColors.current
@@ -124,6 +126,20 @@ fun SettingsScreen(
                             badgeText = null,
                             onClick = onOpenAbout,
                             testTag = "settings_about_item"
+                        )
+
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            color = olaColors.hairline.copy(alpha = 0.7f)
+                        )
+
+                        SettingsRowItem(
+                            icon = Icons.Filled.QrCode2,
+                            title = stringResource(R.string.settings_qr_title),
+                            description = stringResource(R.string.settings_qr_subtitle),
+                            badgeText = null,
+                            onClick = onOpenQrCode,
+                            testTag = "settings_qr_code_item"
                         )
 
                         HorizontalDivider(

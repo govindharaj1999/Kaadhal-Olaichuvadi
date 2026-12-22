@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Replace https://GITHUB_USERNAME.github.io/REPO_NAME if deploying from branch instead of deploy-pages.yml. -->
-<!-- When deployed via .github/workflows/deploy-pages.yml, this URL is replaced automatically. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://GITHUB_USERNAME.github.io/REPO_NAME/</loc>
+    <loc>https://govindharaj1999.github.io/Kaadhal-Olaichuvadi/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>

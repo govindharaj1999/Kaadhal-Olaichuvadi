@@ -84,6 +84,8 @@ import com.example.ui.screens.ReflectionScreen
 import com.example.ui.screens.SearchScreen
 import com.example.ui.screens.SectionKuralsScreen
 import com.example.ui.screens.SettingsScreen
+import com.aistudio.kaadhalolai.tvmkqz.features.qrcode.QrCodeScreen
+import com.aistudio.kaadhalolai.tvmkqz.features.qrcode.QrCodeViewModel
 import com.example.ui.theme.KaadhalOlaichuvadiTheme
 import kotlinx.coroutines.launch
 
@@ -93,6 +95,7 @@ private const val ROUTE_FAVOURITES = "favourites"
 private const val ROUTE_REFLECTION = "reflection"
 private const val ROUTE_SETTINGS = "settings"
 private const val ROUTE_ABOUT = "about"
+private const val ROUTE_QR_CODE = "qr_code"
 private const val ROUTE_ADMIN_DASHBOARD = "admin_dashboard"
 private const val ROUTE_SECTION = "section/{collectionId}/{sectionId}"
 private const val ROUTE_READER = "reader/{collectionId}/{kuralNumber}"
@@ -138,12 +141,16 @@ class MainActivity : ComponentActivity() {
             val adminDashboardViewModel: AdminDashboardViewModel = viewModel(
                 factory = AdminDashboardViewModel.Factory(appContainer.adminAnalyticsRepository)
             )
+            val qrCodeViewModel: QrCodeViewModel = viewModel(
+                factory = QrCodeViewModel.Factory(appContainer.qrCodeRepository)
+            )
 
             KaadhalOlaichuvadiTheme {
                 KaadhalOlaichuvadiApp(
                     kuralViewModel = kuralViewModel,
                     reflectionViewModel = reflectionViewModel,
                     adminDashboardViewModel = adminDashboardViewModel,
+                    qrCodeViewModel = qrCodeViewModel,
                     analyticsManager = appContainer.analyticsManager,
                     adminAnalyticsRepository = appContainer.adminAnalyticsRepository
                 )
@@ -157,6 +164,7 @@ private fun KaadhalOlaichuvadiApp(
     kuralViewModel: KuralViewModel,
     reflectionViewModel: ReflectionViewModel,
     adminDashboardViewModel: AdminDashboardViewModel,
+    qrCodeViewModel: QrCodeViewModel,
     analyticsManager: AnalyticsManager,
     adminAnalyticsRepository: AdminAnalyticsRepository
 ) {
@@ -435,7 +443,20 @@ private fun KaadhalOlaichuvadiApp(
                                 adminAccessState = adminUiState.accessState,
                                 onBack = { navController.popBackStack() },
                                 onOpenAbout = { navController.navigate(ROUTE_ABOUT) },
-                                onOpenAdminDashboard = { navController.navigate(ROUTE_ADMIN_DASHBOARD) }
+                                onOpenAdminDashboard = { navController.navigate(ROUTE_ADMIN_DASHBOARD) },
+                                onOpenQrCode = { navController.navigate(ROUTE_QR_CODE) }
+                            )
+                        }
+
+                        composable(ROUTE_QR_CODE) {
+                            val qrUiState by qrCodeViewModel.uiState.collectAsStateWithLifecycle()
+
+                            QrCodeScreen(
+                                uiState = qrUiState,
+                                onBack = { navController.popBackStack() },
+                                onUrlInputChange = qrCodeViewModel::onUrlInputChange,
+                                onSaveAndGenerate = qrCodeViewModel::saveAndGenerateQr,
+                                onRegenerate = qrCodeViewModel::regenerateQr
                             )
                         }
 
