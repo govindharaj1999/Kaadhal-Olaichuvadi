@@ -50,6 +50,7 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
@@ -57,15 +58,25 @@ import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
+import com.example.data.AppLanguage
 import com.example.data.KuralCollection
 import com.example.data.KuralEntity
 import com.example.data.KuralSection
+import com.example.data.TranslationStatus
+import com.example.ui.i18n.LocalAppLanguage
+import com.example.ui.i18n.LocalAppUiStrings
+import com.example.ui.i18n.collectionLocalizedTitle
+import com.example.ui.i18n.sansFontFamilyFor
+import com.example.ui.i18n.sectionLocalizedTitle
+import com.example.ui.i18n.serifFontFamilyFor
 import com.example.ui.theme.LocalOlaichuvadiColors
 import com.example.ui.theme.TamilSerifFontFamily
 import kotlin.math.roundToInt
@@ -111,6 +122,21 @@ fun Modifier.palmLeafScrollGrain(): Modifier {
         }
 }
 
+internal const val PORTRAIT_BACKDROP_ALPHA: Float = 0.44f
+
+/**
+ * Light parchment backgrounds use [BlendMode.Multiply] so the white/cream paper edge
+ * dissolves seamlessly into the page (preserving exact White/Light theme appearance).
+ * Dark, medium-black, and pure-black backgrounds must use [BlendMode.SrcOver] so the
+ * original colorful pencil-sketch portrait is not crushed toward black by multiplication.
+ */
+internal fun portraitBackdropBlendMode(backgroundColor: Color): BlendMode =
+    if (backgroundColor.luminance() < 0.5f) {
+        BlendMode.SrcOver
+    } else {
+        BlendMode.Multiply
+    }
+
 @Composable
 fun CollectionPortraitBackdrop(
     collection: KuralCollection,
@@ -123,6 +149,7 @@ fun CollectionPortraitBackdrop(
     val portraitBitmap = ImageBitmap.imageResource(id = portraitRes)
     val bgColor = MaterialTheme.colorScheme.background
     val olaColors = LocalOlaichuvadiColors.current
+    val blendMode = portraitBackdropBlendMode(bgColor)
 
     androidx.compose.foundation.layout.Spacer(
         modifier = modifier
@@ -163,8 +190,8 @@ fun CollectionPortraitBackdrop(
                         image = portraitBitmap,
                         dstOffset = IntOffset(offsetX, offsetY),
                         dstSize = IntSize(drawW, drawH),
-                        alpha = 0.44f,
-                        blendMode = BlendMode.Multiply
+                        alpha = PORTRAIT_BACKDROP_ALPHA,
+                        blendMode = blendMode
                     )
 
                     drawRect(brush = vignetteBrush)
@@ -181,9 +208,10 @@ fun CollectionSelectorBar(
     modifier: Modifier = Modifier
 ) {
     val olaColors = LocalOlaichuvadiColors.current
+    val uiStrings = LocalAppUiStrings.current
     Row(
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         KuralCollection.entries.forEach { collection ->
             val selected = activeCollection == collection
@@ -193,62 +221,113 @@ fun CollectionSelectorBar(
                 KuralCollection.THIRUVALLUVAR -> R.drawable.img_thiruvalluvar_portrait
             }
             val portraitDesc = when (collection) {
-                KuralCollection.ORIGINAL_KAADHAL -> stringResource(R.string.cd_permanent_portrait)
-                KuralCollection.THIRUVALLUVAR -> stringResource(R.string.cd_thiruvalluvar_portrait)
+                KuralCollection.ORIGINAL_KAADHAL -> uiStrings.cdPermanentPortrait
+                KuralCollection.THIRUVALLUVAR -> uiStrings.cdThiruvalluvarPortrait
+            }
+            val cardGradient = when (collection) {
+                KuralCollection.ORIGINAL_KAADHAL -> Brush.linearGradient(
+                    colors = if (selected) {
+                        listOf(Color(0xFFC2185B), Color(0xFF6A1B9A), Color(0xFFEC407A))
+                    } else if (olaColors.isDark) {
+                        listOf(Color(0xFF3A1244), Color(0xFF28103D))
+                    } else {
+                        listOf(Color(0xFFFCE4EC), Color(0xFFF3E5F5))
+                    }
+                )
+                KuralCollection.THIRUVALLUVAR -> Brush.linearGradient(
+                    colors = if (selected) {
+                        listOf(Color(0xFF1A36A8), Color(0xFF0A8754), Color(0xFF283593))
+                    } else if (olaColors.isDark) {
+                        listOf(Color(0xFF12274A), Color(0xFF0D332B))
+                    } else {
+                        listOf(Color(0xFFE3ECFF), Color(0xFFD5F5E7))
+                    }
+                )
+            }
+            val borderColor = when {
+                selected -> olaColors.goldBright
+                collection == KuralCollection.ORIGINAL_KAADHAL -> olaColors.magenta.copy(alpha = 0.38f)
+                else -> olaColors.emerald.copy(alpha = 0.42f)
+            }
+            val titleColor = when {
+                selected -> Color.White
+                olaColors.isDark -> Color(0xFFFFF5EE)
+                collection == KuralCollection.ORIGINAL_KAADHAL -> Color(0xFF5D0B3C)
+                else -> Color(0xFF0B2C52)
+            }
+            val badgeBg = when {
+                selected -> Color(0x3DFFFFFF)
+                collection == KuralCollection.ORIGINAL_KAADHAL -> olaColors.magenta.copy(alpha = 0.14f)
+                else -> olaColors.emerald.copy(alpha = 0.16f)
+            }
+            val badgeText = when {
+                selected -> Color(0xFFFFF3CC)
+                olaColors.isDark -> olaColors.goldBright
+                collection == KuralCollection.ORIGINAL_KAADHAL -> Color(0xFF9C114A)
+                else -> Color(0xFF06633D)
             }
 
             Surface(
-                shape = RoundedCornerShape(18.dp),
-                color = if (selected) {
-                    MaterialTheme.colorScheme.primaryContainer
-                } else {
-                    MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
-                },
+                shape = RoundedCornerShape(22.dp),
+                color = Color.Transparent,
+                shadowElevation = if (selected) 8.dp else 2.dp,
+                border = androidx.compose.foundation.BorderStroke(
+                    width = if (selected) 1.8.dp else 1.1.dp,
+                    color = borderColor
+                ),
                 modifier = Modifier
                     .weight(1f)
-                    .heightIn(min = 68.dp)
-                    .clip(RoundedCornerShape(18.dp))
+                    .heightIn(min = 66.dp)
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(cardGradient)
                     .clickable { onSelectCollection(collection) }
                     .testTag("collection_tab_${collection.id}")
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Image(
-                        painter = painterResource(id = portraitRes),
-                        contentDescription = portraitDesc,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .size(40.dp)
-                            .clip(CircleShape)
-                    )
+                    Surface(
+                        shape = CircleShape,
+                        color = if (selected) olaColors.goldBright else borderColor.copy(alpha = 0.5f),
+                        modifier = Modifier.size(40.dp)
+                    ) {
+                        Image(
+                            painter = painterResource(id = portraitRes),
+                            contentDescription = portraitDesc,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .padding(2.dp)
+                                .fillMaxSize()
+                                .clip(CircleShape)
+                        )
+                    }
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = collection.tamilTitle,
-                            fontFamily = TamilSerifFontFamily,
+                            text = collectionLocalizedTitle(collection, uiStrings),
+                            fontFamily = serifFontFamilyFor(LocalAppLanguage.current),
                             fontWeight = FontWeight.Bold,
                             style = MaterialTheme.typography.labelLarge,
-                            color = if (selected) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                MaterialTheme.colorScheme.onSurface
-                            },
+                            color = titleColor,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
-                        Spacer(modifier = Modifier.height(2.dp))
-                        Text(
-                            text = stringResource(R.string.collection_count_badge, count),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = if (selected) {
-                                olaColors.authenticSealText
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant
-                            },
-                            fontWeight = FontWeight.SemiBold
-                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = badgeBg
+                        ) {
+                            Text(
+                                text = String.format(uiStrings.collectionCountFormat, count),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = badgeText,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
+                            )
+                        }
                     }
                 }
             }
@@ -283,10 +362,22 @@ fun OpenKuralListItem(
     onReadClick: () -> Unit,
     onToggleFavourite: () -> Unit,
     onShareImage: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    selectedLanguage: AppLanguage = AppLanguage.TAMIL,
+    translationStatus: TranslationStatus = TranslationStatus.OriginalTamil
 ) {
     val section = remember(kural.sectionId) { KuralSection.fromId(kural.sectionId) }
     val olaColors = LocalOlaichuvadiColors.current
+    val uiStrings = LocalAppUiStrings.current
+    val availableEntry = (translationStatus as? TranslationStatus.Available)?.entry
+    val displayLine1 = availableEntry?.line1?.takeIf { it.isNotBlank() } ?: kural.line1
+    val displayLine2 = availableEntry?.line2?.takeIf { it.isNotBlank() } ?: kural.line2
+    val displayMeaning = availableEntry?.meaning?.takeIf { it.isNotBlank() } ?: kural.meaning
+    val isTranslated = availableEntry != null
+    val verseFont = if (isTranslated) serifFontFamilyFor(selectedLanguage) else TamilSerifFontFamily
+    val bodyFont = if (isTranslated) sansFontFamilyFor(selectedLanguage) else TamilSerifFontFamily
+    val textDirection = if (isTranslated && selectedLanguage.isRtl) TextDirection.ContentOrRtl else TextDirection.Ltr
+    val textAlign = if (isTranslated && selectedLanguage.isRtl) TextAlign.End else TextAlign.Start
 
     Column(
         modifier = modifier
@@ -309,7 +400,7 @@ fun OpenKuralListItem(
                     color = MaterialTheme.colorScheme.primaryContainer
                 ) {
                     Text(
-                        text = "${stringResource(R.string.label_kural_number_prefix)} ${kural.kuralNumber}",
+                        text = "${uiStrings.kuralNumberPrefix} ${kural.kuralNumber}",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                         fontWeight = FontWeight.Bold,
@@ -317,7 +408,7 @@ fun OpenKuralListItem(
                     )
                 }
                 Text(
-                    text = section.tamilTitle,
+                    text = sectionLocalizedTitle(section, selectedLanguage, availableEntry),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.secondary,
                     fontWeight = FontWeight.SemiBold
@@ -336,9 +427,9 @@ fun OpenKuralListItem(
                             Icons.Filled.FavoriteBorder
                         },
                         contentDescription = if (kural.isFavourite) {
-                            stringResource(R.string.action_remove_favourite)
+                            uiStrings.actionRemoveFavourite
                         } else {
-                            stringResource(R.string.action_add_favourite)
+                            uiStrings.actionAddFavourite
                         },
                         tint = if (kural.isFavourite) {
                             MaterialTheme.colorScheme.primary
@@ -354,7 +445,7 @@ fun OpenKuralListItem(
                 ) {
                     Icon(
                         imageVector = Icons.Filled.Share,
-                        contentDescription = stringResource(R.string.action_share_image),
+                        contentDescription = uiStrings.actionShareImage,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(20.dp)
                     )
@@ -364,23 +455,54 @@ fun OpenKuralListItem(
 
         Spacer(modifier = Modifier.height(4.dp))
 
+        if (translationStatus is TranslationStatus.NotAvailable) {
+            Surface(
+                shape = RoundedCornerShape(50),
+                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.85f),
+                modifier = Modifier
+                    .padding(bottom = 6.dp)
+                    .testTag("card_translation_unavailable_${kural.collectionId}_${kural.kuralNumber}")
+            ) {
+                Text(
+                    text = "${translationStatus.language.englishName}: ${uiStrings.translationUnavailableShort}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                )
+            }
+        }
+
         Text(
-            text = "${kural.line1}\n${kural.line2}",
-            fontFamily = TamilSerifFontFamily,
-            fontWeight = FontWeight.Bold,
-            fontSize = 17.sp,
-            lineHeight = 27.sp,
-            color = MaterialTheme.colorScheme.onSurface
+            text = "$displayLine1\n$displayLine2",
+            style = MaterialTheme.typography.titleMedium.copy(
+                fontFamily = verseFont,
+                fontWeight = FontWeight.Bold,
+                fontSize = 17.sp,
+                lineHeight = 27.sp,
+                color = MaterialTheme.colorScheme.onSurface,
+                textDirection = textDirection
+            ),
+            textAlign = textAlign,
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("card_verse_${kural.collectionId}_${kural.kuralNumber}")
         )
 
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = kural.meaning,
-            style = MaterialTheme.typography.bodyMedium,
+            text = displayMeaning,
+            style = MaterialTheme.typography.bodyMedium.copy(
+                fontFamily = bodyFont,
+                textDirection = textDirection
+            ),
+            textAlign = textAlign,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 2,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("card_meaning_${kural.collectionId}_${kural.kuralNumber}")
         )
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -390,14 +512,19 @@ fun OpenKuralListItem(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
+            val cardChapterName = if (selectedLanguage != AppLanguage.TAMIL) {
+                availableEntry?.chapterName?.takeIf { it.isNotBlank() } ?: kural.chapterName
+            } else {
+                kural.chapterName
+            }
             Text(
-                text = "${stringResource(R.string.label_chapter_prefix)}: ${kural.chapterName}",
+                text = "${uiStrings.chapterLabel}: $cardChapterName",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = stringResource(R.string.action_read_full),
+                    text = uiStrings.actionReadFull,
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.SemiBold

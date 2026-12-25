@@ -47,12 +47,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.data.AppLanguage
 import com.example.data.KuralCollection
 import com.example.data.KuralEntity
+import com.example.data.TranslationStatus
 import com.example.ui.SearchUiState
 import com.example.ui.components.CollectionSelectorBar
 import com.example.ui.components.OpenKuralListItem
 import com.example.ui.components.palmLeafScrollGrain
+import com.example.ui.i18n.LocalAppUiStrings
+import com.example.ui.i18n.serifFontFamilyFor
 import com.example.ui.theme.LocalOlaichuvadiColors
 import com.example.ui.theme.TamilSerifFontFamily
 
@@ -90,9 +94,12 @@ fun SearchScreen(
     onOpenKural: (KuralCollection, Int) -> Unit,
     onToggleFavourite: (KuralEntity) -> Unit,
     onShareImage: (KuralEntity) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    selectedLanguage: AppLanguage = AppLanguage.TAMIL,
+    translationStatusFor: (KuralEntity) -> TranslationStatus = { TranslationStatus.OriginalTamil }
 ) {
     val olaColors = LocalOlaichuvadiColors.current
+    val uiStrings = LocalAppUiStrings.current
     val quickTerms = if (activeCollection == KuralCollection.ORIGINAL_KAADHAL) {
         ORIGINAL_QUICK_SEARCH_TERMS
     } else {
@@ -120,8 +127,8 @@ fun SearchScreen(
         ) {
             Column(modifier = Modifier.padding(horizontal = 20.dp)) {
                 Text(
-                    text = stringResource(R.string.nav_search),
-                    fontFamily = TamilSerifFontFamily,
+                    text = uiStrings.navSearch,
+                    fontFamily = serifFontFamilyFor(selectedLanguage),
                     fontWeight = FontWeight.Bold,
                     style = MaterialTheme.typography.headlineMedium,
                     color = MaterialTheme.colorScheme.primary
@@ -142,7 +149,7 @@ fun SearchScreen(
                     onValueChange = onQueryChange,
                     placeholder = {
                         Text(
-                            text = stringResource(R.string.search_placeholder),
+                            text = uiStrings.searchPlaceholder,
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -150,7 +157,7 @@ fun SearchScreen(
                     leadingIcon = {
                         Icon(
                             imageVector = Icons.Filled.Search,
-                            contentDescription = stringResource(R.string.nav_search),
+                            contentDescription = uiStrings.navSearch,
                             tint = MaterialTheme.colorScheme.primary
                         )
                     },
@@ -162,7 +169,7 @@ fun SearchScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.Filled.Close,
-                                    contentDescription = stringResource(R.string.action_clear_search)
+                                    contentDescription = uiStrings.actionClearSearch
                                 )
                             }
                         }
@@ -216,7 +223,7 @@ fun SearchScreen(
                         )
                         Spacer(modifier = Modifier.height(14.dp))
                         Text(
-                            text = stringResource(R.string.search_empty_prompt),
+                            text = uiStrings.searchEmptyPrompt,
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -267,7 +274,9 @@ fun SearchScreen(
                                     kural = kural,
                                     onReadClick = { onOpenKural(kural.collection, kural.kuralNumber) },
                                     onToggleFavourite = { onToggleFavourite(kural) },
-                                    onShareImage = { onShareImage(kural) }
+                                    onShareImage = { onShareImage(kural) },
+                                    selectedLanguage = selectedLanguage,
+                                    translationStatus = translationStatusFor(kural)
                                 )
                             }
                         }
@@ -286,7 +295,7 @@ fun SearchScreen(
                             )
                             Spacer(modifier = Modifier.height(12.dp))
                             Text(
-                                text = stringResource(R.string.search_loading),
+                                text = uiStrings.searchLoading,
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 textAlign = TextAlign.Center
@@ -311,7 +320,7 @@ fun SearchScreen(
                         )
                         Spacer(modifier = Modifier.height(12.dp))
                         Text(
-                            text = stringResource(R.string.search_no_results),
+                            text = uiStrings.searchNoResults,
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center
@@ -338,7 +347,9 @@ fun SearchScreen(
                                 kural = kural,
                                 onReadClick = { onOpenKural(kural.collection, kural.kuralNumber) },
                                 onToggleFavourite = { onToggleFavourite(kural) },
-                                onShareImage = { onShareImage(kural) }
+                                onShareImage = { onShareImage(kural) },
+                                selectedLanguage = selectedLanguage,
+                                translationStatus = translationStatusFor(kural)
                             )
                         }
                     }

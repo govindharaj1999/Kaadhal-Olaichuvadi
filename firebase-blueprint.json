@@ -194,6 +194,78 @@
         "importedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["periodLabel", "source", "totalInstalls", "totalOpens", "importedAt"]
+    },
+    "OwnerReleaseMetadata": {
+      "title": "Owner Release Metadata",
+      "description": "Owner-only private APK release metadata pointing to a protected Firebase Storage path. Read-only for verified owner; never written by clients.",
+      "type": "object",
+      "properties": {
+        "versionName": { "type": "string" },
+        "versionCode": { "type": "integer" },
+        "fileName": { "type": "string" },
+        "storagePath": { "type": "string" },
+        "sha256": { "type": "string" },
+        "sizeBytes": { "type": "integer" },
+        "notes": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["versionName", "versionCode", "fileName", "storagePath"]
+    },
+    "UserActivitySession": {
+      "title": "User Activity Session",
+      "description": "Individual authenticated user login/logout session record with pseudonymous ID and explicit interrupted/estimated duration markers. Readable only by verified Owner/Admin.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string" },
+        "userId": { "type": "string" },
+        "pseudonymousId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "loginDate": { "type": "string" },
+        "loginAt": { "type": "string", "format": "date-time" },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "logoutDate": { "type": "string" },
+        "logoutAt": { "type": "string", "format": "date-time" },
+        "sessionStatus": { "type": "string", "enum": ["active", "logged_out", "interrupted"] },
+        "durationSeconds": { "type": "integer" },
+        "isEstimatedDuration": { "type": "boolean" },
+        "isHistorical": { "type": "boolean" },
+        "appVersion": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "userId", "pseudonymousId", "loginDate", "loginAt", "sessionStatus", "updatedAt"]
+    },
+    "UserActivityEvent": {
+      "title": "User Activity Event",
+      "description": "Append-only event log for Kural copy, share initiation, login, and logout. Strictly excludes clipboard text. Readable only by verified Owner/Admin.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string" },
+        "userId": { "type": "string" },
+        "pseudonymousId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "eventType": { "type": "string", "enum": ["copy", "share_initiated", "login", "logout"] },
+        "kuralId": { "type": "string" },
+        "kuralNumber": { "type": "integer" },
+        "collectionId": { "type": "string", "enum": ["thiruvalluvar", "original_kaadhal", ""] },
+        "eventDate": { "type": "string" },
+        "eventAt": { "type": "string", "format": "date-time" },
+        "deliveryStatus": { "type": "string", "enum": ["completed", "initiated", "none"] },
+        "isHistorical": { "type": "boolean" },
+        "sessionId": { "type": "string" }
+      },
+      "required": ["eventId", "userId", "pseudonymousId", "eventType", "eventDate", "eventAt", "deliveryStatus", "isHistorical"]
+    },
+    "AnalyticsRetentionConfig": {
+      "title": "Analytics Retention Policy",
+      "description": "Configurable retention window (7..730 days) and display name privacy toggle. Owner/Admin only.",
+      "type": "object",
+      "properties": {
+        "retentionDays": { "type": "integer" },
+        "showDisplayNames": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string" }
+      },
+      "required": ["retentionDays", "showDisplayNames", "updatedAt", "updatedBy"]
     }
   },
   "firestore": {
@@ -211,11 +283,27 @@
     },
     "/analytics_installs/{userId}": {
       "schema": { "$ref": "#/entities/AnalyticsInstallRecord" },
-      "description": "Owner-writable anonymous install/session heartbeat. Listing and aggregate reading strictly restricted to verified admin email govindharaj716@gmail.com."
+      "description": "Owner-writable anonymous install/session heartbeat. Listing and aggregate reading strictly restricted to verified admin email."
     },
     "/analytics_historical/{docId}": {
       "schema": { "$ref": "#/entities/AnalyticsHistoricalSummary" },
-      "description": "Optional historical analytics summary records. Read-only for verified admin email govindharaj716@gmail.com; client writes forbidden."
+      "description": "Optional historical analytics summary records. Read-only for verified admin email; client writes forbidden."
+    },
+    "/owner_releases/{releaseId}": {
+      "schema": { "$ref": "#/entities/OwnerReleaseMetadata" },
+      "description": "Owner-only private APK release metadata. Readable strictly by verified Owner email; client writes forbidden."
+    },
+    "/user_activity_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/UserActivitySession" },
+      "description": "Individual user sessions. Readable/listable strictly by verified Owner/Admin; users can only start and finalize their own active session."
+    },
+    "/user_activity_events/{eventId}": {
+      "schema": { "$ref": "#/entities/UserActivityEvent" },
+      "description": "Append-only Copy/Share-initiated/Login/Logout events (zero clipboard contents). Readable/listable strictly by verified Owner/Admin; no updates or deletes."
+    },
+    "/analytics_config/{docId}": {
+      "schema": { "$ref": "#/entities/AnalyticsRetentionConfig" },
+      "description": "Owner/Admin configurable data retention policy and display name privacy setting."
     }
   }
 }

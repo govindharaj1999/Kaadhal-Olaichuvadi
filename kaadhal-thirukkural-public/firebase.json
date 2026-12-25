@@ -11,10 +11,7 @@
       ".nojekyll",
       "_headers",
       "DEPLOY.md",
-      "qr-code/*.java",
-      "qr-code/*.class",
-      "qr-code/*.py",
-      "qr-code/README.md",
+      "wrangler.jsonc",
       "**/.*"
     ],
     "headers": [

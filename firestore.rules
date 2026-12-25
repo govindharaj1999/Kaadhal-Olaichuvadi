@@ -222,5 +222,179 @@ service cloud.firestore {
       allow list: if isAdmin();
       allow create, update, delete: if false;
     }
+
+    // Owner-only private APK release metadata (server/console authored only).
+    // Non-owners and unauthenticated users cannot read, list, or obtain release paths.
+    match /owner_releases/{releaseId} {
+      allow get: if isAdmin() && isValidId(releaseId);
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // ---------- Private User Activity Tracking & Copy/Share Audit ----------
+
+    function isValidSessionStatus(status) {
+      return status == 'active' || status == 'logged_out' || status == 'interrupted';
+    }
+
+    function isValidPseudonymousId(pid) {
+      return pid is string && pid.size() >= 4 && pid.size() <= 40 && pid.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidDisplayName(name) {
+      return name is string && name.size() <= 80;
+    }
+
+    function isValidActivitySession(data, sessionId) {
+      return data.sessionId is string &&
+             data.sessionId == sessionId &&
+             data.userId is string &&
+             data.userId == request.auth.uid &&
+             isValidPseudonymousId(data.pseudonymousId) &&
+             isValidDisplayName(data.displayName) &&
+             isValidDateKey(data.loginDate) &&
+             data.loginAt is timestamp &&
+             data.loginAt <= request.time &&
+             data.lastSeenAt is timestamp &&
+             data.lastSeenAt <= request.time &&
+             ((data.logoutDate is string && data.logoutDate == '' && data.logoutAt == null) ||
+              (isValidDateKey(data.logoutDate) && data.logoutAt is timestamp && data.logoutAt <= request.time)) &&
+             data.sessionStatus is string &&
+             isValidSessionStatus(data.sessionStatus) &&
+             data.durationSeconds is int &&
+             data.durationSeconds >= 0 &&
+             data.durationSeconds <= 604800 &&
+             data.isEstimatedDuration is bool &&
+             data.isHistorical is bool &&
+             data.appVersion is string &&
+             data.appVersion.size() >= 1 &&
+             data.appVersion.size() <= 32 &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    // Individual login/logout sessions.
+    // Users may ONLY create their own active session and transition it while still active;
+    // completed/interrupted sessions are immutable. ONLY verified Owner/Admin can read or list.
+    match /user_activity_sessions/{sessionId} {
+      allow get: if isAdmin() && isValidId(sessionId);
+      allow list: if isAdmin();
+
+      allow create: if isSignedIn() &&
+                       isValidId(sessionId) &&
+                       incoming().keys().hasAll([
+                         'sessionId', 'userId', 'pseudonymousId', 'displayName',
+                         'loginDate', 'loginAt', 'lastSeenAt', 'logoutDate', 'logoutAt',
+                         'sessionStatus', 'durationSeconds', 'isEstimatedDuration',
+                         'isHistorical', 'appVersion', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'sessionId', 'userId', 'pseudonymousId', 'displayName',
+                         'loginDate', 'loginAt', 'lastSeenAt', 'logoutDate', 'logoutAt',
+                         'sessionStatus', 'durationSeconds', 'isEstimatedDuration',
+                         'isHistorical', 'appVersion', 'updatedAt'
+                       ]) &&
+                       isValidActivitySession(incoming(), sessionId) &&
+                       incoming().sessionStatus == 'active' &&
+                       incoming().logoutAt == null &&
+                       incoming().logoutDate == '' &&
+                       incoming().isHistorical == false;
+
+      allow update: if isSignedIn() &&
+                       isValidId(sessionId) &&
+                       existing().userId == request.auth.uid &&
+                       existing().sessionStatus == 'active' &&
+                       isValidActivitySession(incoming(), sessionId) &&
+                       incoming().sessionId == existing().sessionId &&
+                       incoming().userId == existing().userId &&
+                       incoming().pseudonymousId == existing().pseudonymousId &&
+                       incoming().displayName == existing().displayName &&
+                       incoming().loginDate == existing().loginDate &&
+                       incoming().loginAt == existing().loginAt &&
+                       incoming().isHistorical == existing().isHistorical &&
+                       incoming().appVersion == existing().appVersion &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'lastSeenAt', 'logoutDate', 'logoutAt',
+                         'sessionStatus', 'durationSeconds', 'isEstimatedDuration', 'updatedAt'
+                       ]);
+
+      allow delete: if false;
+    }
+
+    function isValidActivityEventPayload(data, eventId) {
+      return data.eventId is string &&
+             data.eventId == eventId &&
+             data.userId is string &&
+             data.userId == request.auth.uid &&
+             isValidPseudonymousId(data.pseudonymousId) &&
+             isValidDisplayName(data.displayName) &&
+             isValidDateKey(data.eventDate) &&
+             data.eventAt is timestamp &&
+             data.eventAt <= request.time &&
+             data.isHistorical == false &&
+             data.sessionId is string &&
+             data.sessionId.size() <= 160 &&
+             (
+               (data.eventType == 'copy' &&
+                data.kuralId is string && data.kuralId.size() >= 1 && data.kuralId.size() <= 80 &&
+                data.kuralNumber is int && data.kuralNumber >= 1 && data.kuralNumber <= 1330 &&
+                isValidCollectionId(data.collectionId) &&
+                data.deliveryStatus == 'completed') ||
+               (data.eventType == 'share_initiated' &&
+                data.kuralId is string && data.kuralId.size() >= 1 && data.kuralId.size() <= 80 &&
+                data.kuralNumber is int && data.kuralNumber >= 1 && data.kuralNumber <= 1330 &&
+                isValidCollectionId(data.collectionId) &&
+                data.deliveryStatus == 'initiated') ||
+               ((data.eventType == 'login' || data.eventType == 'logout') &&
+                data.kuralId == '' &&
+                data.kuralNumber == 0 &&
+                data.collectionId == '' &&
+                data.deliveryStatus == 'none')
+             );
+    }
+
+    // Append-only Kural Copy, Share-initiated, Login & Logout events.
+    // Clipboard text fields are STRICTLY disallowed by hasOnly().
+    // Users CANNOT read, list, update, or delete events (even their own).
+    match /user_activity_events/{eventId} {
+      allow get: if isAdmin() && isValidId(eventId);
+      allow list: if isAdmin();
+
+      allow create: if isSignedIn() &&
+                       isValidId(eventId) &&
+                       incoming().keys().hasAll([
+                         'eventId', 'userId', 'pseudonymousId', 'displayName',
+                         'eventType', 'kuralId', 'kuralNumber', 'collectionId',
+                         'eventDate', 'eventAt', 'deliveryStatus', 'isHistorical', 'sessionId'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'eventId', 'userId', 'pseudonymousId', 'displayName',
+                         'eventType', 'kuralId', 'kuralNumber', 'collectionId',
+                         'eventDate', 'eventAt', 'deliveryStatus', 'isHistorical', 'sessionId'
+                       ]) &&
+                       isValidActivityEventPayload(incoming(), eventId);
+
+      allow update, delete: if false;
+    }
+
+    // Configurable retention policy & display-name privacy setting (Owner/Admin only)
+    match /analytics_config/{docId} {
+      allow get: if isAdmin() && docId == 'retention';
+      allow list: if false;
+
+      allow create, update: if isAdmin() &&
+                               docId == 'retention' &&
+                               incoming().keys().hasAll(['retentionDays', 'showDisplayNames', 'updatedAt', 'updatedBy']) &&
+                               incoming().keys().hasOnly(['retentionDays', 'showDisplayNames', 'updatedAt', 'updatedBy']) &&
+                               incoming().retentionDays is int &&
+                               incoming().retentionDays >= 7 &&
+                               incoming().retentionDays <= 730 &&
+                               incoming().showDisplayNames is bool &&
+                               incoming().updatedAt is timestamp &&
+                               incoming().updatedAt <= request.time &&
+                               incoming().updatedBy == request.auth.uid;
+
+      allow delete: if false;
+    }
   }
 }

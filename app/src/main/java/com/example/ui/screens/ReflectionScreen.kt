@@ -45,6 +45,9 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.ui.ReflectionUiState
 import com.example.ui.components.palmLeafScrollGrain
+import com.example.ui.i18n.LocalAppLanguage
+import com.example.ui.i18n.LocalAppUiStrings
+import com.example.ui.i18n.serifFontFamilyFor
 import com.example.ui.theme.LocalOlaichuvadiColors
 import com.example.ui.theme.TamilSerifFontFamily
 
@@ -63,9 +66,12 @@ fun ReflectionScreen(
     onPromptChange: (String) -> Unit,
     onSubmit: () -> Unit,
     onClear: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onRetry: () -> Unit = onSubmit
 ) {
     val olaColors = LocalOlaichuvadiColors.current
+    val uiStrings = LocalAppUiStrings.current
+    val appLanguage = LocalAppLanguage.current
 
     Box(
         modifier = modifier
@@ -84,15 +90,15 @@ fun ReflectionScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(
-                text = stringResource(R.string.reflection_title),
-                fontFamily = TamilSerifFontFamily,
+                text = uiStrings.reflectionTitle,
+                fontFamily = serifFontFamilyFor(appLanguage),
                 fontWeight = FontWeight.Bold,
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.primary
             )
 
             Text(
-                text = stringResource(R.string.reflection_subtitle),
+                text = uiStrings.reflectionSubtitle,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -102,7 +108,7 @@ fun ReflectionScreen(
                 onValueChange = onPromptChange,
                 placeholder = {
                     Text(
-                        text = stringResource(R.string.reflection_input_hint),
+                        text = uiStrings.reflectionInputHint,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -140,7 +146,7 @@ fun ReflectionScreen(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = stringResource(R.string.reflection_submit),
+                    text = uiStrings.reflectionSubmit,
                     style = MaterialTheme.typography.labelLarge
                 )
             }
@@ -157,7 +163,7 @@ fun ReflectionScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Text(
-                            text = stringResource(R.string.reflection_offline_note),
+                            text = uiStrings.reflectionOfflineNote,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -201,7 +207,7 @@ fun ReflectionScreen(
                             color = MaterialTheme.colorScheme.primary
                         )
                         Text(
-                            text = stringResource(R.string.reflection_loading),
+                            text = uiStrings.reflectionLoading,
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -224,7 +230,7 @@ fun ReflectionScreen(
                             .testTag("reflection_clear_button")
                     ) {
                         Text(
-                            text = stringResource(R.string.action_clear_reflection),
+                            text = uiStrings.actionClearReflection,
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.SemiBold
@@ -252,6 +258,24 @@ fun ReflectionScreen(
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                         }
+                        if (uiState.canRetry) {
+                            Button(
+                                onClick = onRetry,
+                                shape = RoundedCornerShape(50),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = MaterialTheme.colorScheme.primary
+                                ),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(48.dp)
+                                    .testTag("reflection_retry_button")
+                            ) {
+                                Text(
+                                    text = uiStrings.reflectionRetry,
+                                    style = MaterialTheme.typography.labelLarge
+                                )
+                            }
+                        }
                         TextButton(
                             onClick = onClear,
                             shape = RoundedCornerShape(50),
@@ -261,7 +285,7 @@ fun ReflectionScreen(
                                 .testTag("reflection_retry_clear_button")
                         ) {
                             Text(
-                                text = stringResource(R.string.action_clear_reflection),
+                                text = uiStrings.actionClearReflection,
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.SemiBold
@@ -289,7 +313,7 @@ private fun OpenReflectionResultSection(text: String) {
             color = MaterialTheme.colorScheme.secondaryContainer
         ) {
             Text(
-                text = stringResource(R.string.reflection_badge),
+                text = LocalAppUiStrings.current.reflectionBadge,
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                 fontWeight = FontWeight.SemiBold,

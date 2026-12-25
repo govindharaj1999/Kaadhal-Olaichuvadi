@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -23,6 +24,7 @@ import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -31,6 +33,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -43,19 +46,31 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
+import com.example.data.AppLanguage
 import com.example.data.KuralCollection
 import com.example.data.KuralEntity
 import com.example.data.KuralSection
+import com.example.data.TranslationFailureReason
+import com.example.data.TranslationSource
+import com.example.data.TranslationStatus
+import com.example.ui.KuralTranslationActionState
 import com.example.ui.components.AuthenticSealPill
 import com.example.ui.components.CollectionPortraitBackdrop
+import com.example.ui.i18n.LocalAppUiStrings
+import com.example.ui.i18n.collectionLocalizedTitle
+import com.example.ui.i18n.sansFontFamilyFor
+import com.example.ui.i18n.sectionLocalizedTitle
+import com.example.ui.i18n.serifFontFamilyFor
 import com.example.ui.theme.LocalOlaichuvadiColors
 import com.example.ui.theme.TamilSerifFontFamily
 
@@ -73,12 +88,25 @@ fun KuralReaderScreen(
     onCopyKural: (KuralEntity) -> Unit,
     onDeepReflection: (KuralEntity) -> Unit,
     modifier: Modifier = Modifier,
-    isLoading: Boolean = false
+    isLoading: Boolean = false,
+    selectedLanguage: AppLanguage = AppLanguage.TAMIL,
+    translationStatus: TranslationStatus = TranslationStatus.OriginalTamil,
+    translationActionState: KuralTranslationActionState = KuralTranslationActionState.Idle,
+    onTranslateKural: (() -> Unit)? = null
 ) {
     val section = remember(kural?.sectionId) {
         kural?.let { KuralSection.fromId(it.sectionId) }
     }
     val olaColors = LocalOlaichuvadiColors.current
+    val uiStrings = LocalAppUiStrings.current
+    val haloColor = MaterialTheme.colorScheme.background
+    val isDarkBackdrop = haloColor.luminance() < 0.5f
+    val readabilityHalo = remember(haloColor) {
+        Shadow(
+            color = haloColor.copy(alpha = 0.88f),
+            blurRadius = 14f
+        )
+    }
 
     Box(modifier = modifier.fillMaxSize()) {
         // Collection-specific portrait:
@@ -95,10 +123,15 @@ fun KuralReaderScreen(
             topBar = {
                 TopAppBar(
                     title = {
+                        val availableEntry = (translationStatus as? TranslationStatus.Available)?.entry
                         Text(
-                            text = section?.tamilTitle ?: collection.tamilTitle,
-                            fontFamily = TamilSerifFontFamily,
-                            fontWeight = FontWeight.Bold
+                            text = section?.let { sectionLocalizedTitle(it, selectedLanguage, availableEntry) }
+                                ?: collectionLocalizedTitle(collection, uiStrings),
+                            style = MaterialTheme.typography.titleLarge.copy(
+                                fontFamily = serifFontFamilyFor(selectedLanguage),
+                                fontWeight = FontWeight.Bold,
+                                shadow = if (isDarkBackdrop) readabilityHalo else null
+                            )
                         )
                     },
                     navigationIcon = {
@@ -106,10 +139,24 @@ fun KuralReaderScreen(
                             onClick = onBack,
                             modifier = Modifier.testTag("reader_back_button")
                         ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = stringResource(R.string.action_back)
-                            )
+                            if (isDarkBackdrop) {
+                                Surface(
+                                    shape = CircleShape,
+                                    color = haloColor.copy(alpha = 0.60f)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                        contentDescription = uiStrings.actionBack,
+                                        tint = MaterialTheme.colorScheme.onBackground,
+                                        modifier = Modifier.padding(6.dp)
+                                    )
+                                }
+                            } else {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = uiStrings.actionBack
+                                )
+                            }
                         }
                     },
                     actions = {
@@ -118,23 +165,46 @@ fun KuralReaderScreen(
                                 onClick = { onToggleFavourite(kural) },
                                 modifier = Modifier.testTag("reader_favourite_button")
                             ) {
-                                Icon(
-                                    imageVector = if (kural.isFavourite) {
-                                        Icons.Filled.Favorite
-                                    } else {
-                                        Icons.Filled.FavoriteBorder
-                                    },
-                                    contentDescription = if (kural.isFavourite) {
-                                        stringResource(R.string.action_remove_favourite)
-                                    } else {
-                                        stringResource(R.string.action_add_favourite)
-                                    },
-                                    tint = if (kural.isFavourite) {
-                                        MaterialTheme.colorScheme.primary
-                                    } else {
-                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                val favIconTint = if (kural.isFavourite) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                }
+                                if (isDarkBackdrop) {
+                                    Surface(
+                                        shape = CircleShape,
+                                        color = haloColor.copy(alpha = 0.60f)
+                                    ) {
+                                        Icon(
+                                            imageVector = if (kural.isFavourite) {
+                                                Icons.Filled.Favorite
+                                            } else {
+                                                Icons.Filled.FavoriteBorder
+                                            },
+                                            contentDescription = if (kural.isFavourite) {
+                                                uiStrings.actionRemoveFavourite
+                                            } else {
+                                                uiStrings.actionAddFavourite
+                                            },
+                                            tint = favIconTint,
+                                            modifier = Modifier.padding(6.dp)
+                                        )
                                     }
-                                )
+                                } else {
+                                    Icon(
+                                        imageVector = if (kural.isFavourite) {
+                                            Icons.Filled.Favorite
+                                        } else {
+                                            Icons.Filled.FavoriteBorder
+                                        },
+                                        contentDescription = if (kural.isFavourite) {
+                                            uiStrings.actionRemoveFavourite
+                                        } else {
+                                            uiStrings.actionAddFavourite
+                                        },
+                                        tint = favIconTint
+                                    )
+                                }
                             }
                         }
                     },
@@ -161,7 +231,7 @@ fun KuralReaderScreen(
                         )
                         Spacer(modifier = Modifier.height(12.dp))
                         Text(
-                            text = stringResource(R.string.search_loading),
+                            text = uiStrings.searchLoading,
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center
@@ -176,7 +246,7 @@ fun KuralReaderScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = stringResource(R.string.search_no_results),
+                            text = uiStrings.searchNoResults,
                             style = MaterialTheme.typography.bodyLarge
                         )
                     }
@@ -205,11 +275,14 @@ fun KuralReaderScreen(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = kural.collection.tamilTitle,
-                            fontFamily = TamilSerifFontFamily,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 22.sp,
-                            color = MaterialTheme.colorScheme.primary,
+                            text = collectionLocalizedTitle(kural.collection, uiStrings),
+                            style = MaterialTheme.typography.titleLarge.copy(
+                                fontFamily = serifFontFamilyFor(selectedLanguage),
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 22.sp,
+                                color = MaterialTheme.colorScheme.primary,
+                                shadow = if (isDarkBackdrop) readabilityHalo else null
+                            ),
                             textAlign = TextAlign.Center
                         )
 
@@ -224,7 +297,7 @@ fun KuralReaderScreen(
                                 color = MaterialTheme.colorScheme.primaryContainer
                             ) {
                                 Text(
-                                    text = "${stringResource(R.string.label_kural_number_prefix)}: ${kural.kuralNumber}",
+                                    text = "${uiStrings.kuralNumberPrefix}: ${kural.kuralNumber}",
                                     style = MaterialTheme.typography.labelLarge,
                                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                                     fontWeight = FontWeight.Bold,
@@ -233,24 +306,41 @@ fun KuralReaderScreen(
                             }
                             AuthenticSealPill(
                                 text = if (kural.collection == KuralCollection.ORIGINAL_KAADHAL) {
-                                    stringResource(R.string.collection_original_badge)
+                                    uiStrings.originalCollectionBadge
                                 } else {
-                                    stringResource(R.string.label_authentic_badge)
+                                    uiStrings.authenticBadge
                                 }
                             )
                         }
 
                         Spacer(modifier = Modifier.height(8.dp))
 
+                        val readerEntry = (translationStatus as? TranslationStatus.Available)?.entry
+                        val displayChapterName = if (selectedLanguage != AppLanguage.TAMIL) {
+                            readerEntry?.chapterName?.takeIf { it.isNotBlank() } ?: kural.chapterName
+                        } else {
+                            kural.chapterName
+                        }
+                        val displayPaalOrSection = if (selectedLanguage != AppLanguage.TAMIL) {
+                            sectionLocalizedTitle(
+                                section = KuralSection.fromId(kural.sectionId),
+                                language = selectedLanguage,
+                                translationEntry = readerEntry
+                            )
+                        } else {
+                            kural.paalName
+                        }
                         Text(
-                            text = if (kural.paalName.isNotBlank()) {
-                                "${kural.paalName}  •  ${stringResource(R.string.label_chapter_prefix)}: ${kural.chapterName}"
+                            text = if (displayPaalOrSection.isNotBlank()) {
+                                "$displayPaalOrSection  •  ${uiStrings.chapterLabel}: $displayChapterName"
                             } else {
-                                "${stringResource(R.string.label_chapter_prefix)}: ${kural.chapterName}"
+                                "${uiStrings.chapterLabel}: $displayChapterName"
                             },
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.secondary,
-                            fontWeight = FontWeight.SemiBold,
+                            style = MaterialTheme.typography.labelLarge.copy(
+                                color = MaterialTheme.colorScheme.secondary,
+                                fontWeight = FontWeight.SemiBold,
+                                shadow = if (isDarkBackdrop) readabilityHalo else null
+                            ),
                             textAlign = TextAlign.Center
                         )
                     }
@@ -260,162 +350,413 @@ fun KuralReaderScreen(
                         color = olaColors.hairline
                     )
 
-                    val haloColor = MaterialTheme.colorScheme.background
-                    val readabilityHalo = remember(haloColor) {
-                        Shadow(
-                            color = haloColor.copy(alpha = 0.88f),
-                            blurRadius = 14f
-                        )
-                    }
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 4.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Text(
-                            text = kural.line1,
-                            style = TextStyle(
-                                fontFamily = TamilSerifFontFamily,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 20.sp,
-                                lineHeight = 34.sp,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                shadow = readabilityHalo
-                            ),
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier
-                                .padding(horizontal = 10.dp, vertical = 4.dp)
-                                .testTag("kural_line_1")
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = kural.line2,
-                            style = TextStyle(
-                                fontFamily = TamilSerifFontFamily,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 20.sp,
-                                lineHeight = 34.sp,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                shadow = readabilityHalo
-                            ),
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier
-                                .padding(horizontal = 10.dp, vertical = 4.dp)
-                                .testTag("kural_line_2")
-                        )
-                    }
+                    val targetSerif = serifFontFamilyFor(selectedLanguage)
+                    val targetSans = sansFontFamilyFor(selectedLanguage)
+                    val targetDirection = if (selectedLanguage.isRtl) TextDirection.ContentOrRtl else TextDirection.Ltr
+                    val targetAlign = if (selectedLanguage.isRtl) TextAlign.End else TextAlign.Start
 
-                    HorizontalDivider(
-                        thickness = 1.2.dp,
-                        color = olaColors.hairline
-                    )
-
-                    Column(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Surface(
-                            shape = RoundedCornerShape(50),
-                            color = MaterialTheme.colorScheme.secondaryContainer
-                        ) {
-                            Text(
-                                text = stringResource(R.string.label_commentary_badge),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSecondaryContainer,
-                                fontWeight = FontWeight.SemiBold,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                            )
-                        }
-
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 8.dp, vertical = 6.dp)
-                                .testTag("kural_meaning_section"),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Text(
-                                text = stringResource(R.string.label_meaning_heading),
-                                fontFamily = TamilSerifFontFamily,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 19.sp,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                            Text(
-                                text = kural.meaning,
-                                style = MaterialTheme.typography.bodyLarge.copy(shadow = readabilityHalo),
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium
-                            )
-                        }
-
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 8.dp, vertical = 6.dp)
-                                .testTag("kural_explanation_section"),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Text(
-                                text = stringResource(R.string.label_explanation_heading),
-                                fontFamily = TamilSerifFontFamily,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 18.sp,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                            Text(
-                                text = kural.explanation,
-                                style = MaterialTheme.typography.bodyLarge.copy(shadow = readabilityHalo),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-
-                        if (kural.realLifeExample.isNotBlank()) {
+                    when (translationStatus) {
+                        is TranslationStatus.Available -> {
+                            val tr = translationStatus.entry
+                            // 1. Primary Translated Verse View
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(horizontal = 8.dp, vertical = 6.dp)
-                                    .testTag("kural_example_section"),
-                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                                    .testTag("kural_translation_available_card"),
+                                verticalArrangement = Arrangement.spacedBy(12.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally
                             ) {
-                                Text(
-                                    text = stringResource(R.string.label_example_heading),
-                                    fontFamily = TamilSerifFontFamily,
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 18.sp,
-                                    color = MaterialTheme.colorScheme.primary
+                                Row(
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Surface(
+                                        shape = RoundedCornerShape(50),
+                                        color = MaterialTheme.colorScheme.primaryContainer
+                                    ) {
+                                        Text(
+                                            text = String.format(
+                                                uiStrings.translationAvailableLabel,
+                                                selectedLanguage.displayLabel
+                                            ),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            fontFamily = targetSans,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                        )
+                                    }
+                                    val provenanceText = when {
+                                        tr.needsReview -> uiStrings.translationNeedsReviewBadge
+                                        tr.sourceType == TranslationSource.ON_DEVICE_CACHE -> uiStrings.translationCachedBadge
+                                        else -> uiStrings.translationBundledBadge
+                                    }
+                                    Surface(
+                                        shape = RoundedCornerShape(50),
+                                        color = MaterialTheme.colorScheme.secondaryContainer
+                                    ) {
+                                        Text(
+                                            text = provenanceText,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            fontFamily = targetSans,
+                                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                            modifier = Modifier
+                                                .padding(horizontal = 10.dp, vertical = 4.dp)
+                                                .testTag("kural_translation_provenance_badge")
+                                        )
+                                    }
+                                }
+
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(vertical = 4.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    if (tr.line1.isNotBlank()) {
+                                        Text(
+                                            text = tr.line1,
+                                            style = TextStyle(
+                                                fontFamily = targetSerif,
+                                                fontWeight = FontWeight.Bold,
+                                                fontSize = 20.sp,
+                                                lineHeight = 34.sp,
+                                                color = MaterialTheme.colorScheme.onSurface,
+                                                shadow = readabilityHalo,
+                                                textDirection = targetDirection
+                                            ),
+                                            textAlign = TextAlign.Center,
+                                            modifier = Modifier
+                                                .padding(horizontal = 10.dp, vertical = 4.dp)
+                                                .testTag("translated_kural_line_1")
+                                        )
+                                    }
+                                    if (tr.line2.isNotBlank()) {
+                                        Spacer(modifier = Modifier.height(4.dp))
+                                        Text(
+                                            text = tr.line2,
+                                            style = TextStyle(
+                                                fontFamily = targetSerif,
+                                                fontWeight = FontWeight.Bold,
+                                                fontSize = 20.sp,
+                                                lineHeight = 34.sp,
+                                                color = MaterialTheme.colorScheme.onSurface,
+                                                shadow = readabilityHalo,
+                                                textDirection = targetDirection
+                                            ),
+                                            textAlign = TextAlign.Center,
+                                            modifier = Modifier
+                                                .padding(horizontal = 10.dp, vertical = 4.dp)
+                                                .testTag("translated_kural_line_2")
+                                        )
+                                    }
+                                }
+
+                                HorizontalDivider(
+                                    thickness = 1.dp,
+                                    color = olaColors.hairline.copy(alpha = 0.7f)
                                 )
-                                Text(
-                                    text = kural.realLifeExample,
-                                    style = MaterialTheme.typography.bodyLarge.copy(shadow = readabilityHalo),
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+
+                                if (tr.meaning.isNotBlank()) {
+                                    Column(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = 8.dp, vertical = 4.dp)
+                                            .testTag("translated_kural_meaning_section"),
+                                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                                    ) {
+                                        Text(
+                                            text = uiStrings.meaningLabel,
+                                            fontFamily = targetSerif,
+                                            fontWeight = FontWeight.Bold,
+                                            fontSize = 18.sp,
+                                            color = MaterialTheme.colorScheme.primary,
+                                            textAlign = targetAlign,
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                        Text(
+                                            text = tr.meaning,
+                                            style = MaterialTheme.typography.bodyLarge.copy(
+                                                fontFamily = targetSans,
+                                                shadow = readabilityHalo,
+                                                textDirection = targetDirection
+                                            ),
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            fontWeight = FontWeight.Medium,
+                                            textAlign = targetAlign,
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                    }
+                                }
+
+                                if (tr.explanation.isNotBlank()) {
+                                    Column(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = 8.dp, vertical = 4.dp)
+                                            .testTag("translated_kural_explanation_section"),
+                                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                                    ) {
+                                        Text(
+                                            text = uiStrings.explanationLabel,
+                                            fontFamily = targetSerif,
+                                            fontWeight = FontWeight.Bold,
+                                            fontSize = 17.sp,
+                                            color = MaterialTheme.colorScheme.primary,
+                                            textAlign = targetAlign,
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                        Text(
+                                            text = tr.explanation,
+                                            style = MaterialTheme.typography.bodyLarge.copy(
+                                                fontFamily = targetSans,
+                                                shadow = readabilityHalo,
+                                                textDirection = targetDirection
+                                            ),
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            textAlign = targetAlign,
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                    }
+                                }
+
+                                if (tr.realLifeExample.isNotBlank()) {
+                                    Column(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = 8.dp, vertical = 4.dp),
+                                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                                    ) {
+                                        Text(
+                                            text = uiStrings.exampleLabel,
+                                            fontFamily = targetSerif,
+                                            fontWeight = FontWeight.Bold,
+                                            fontSize = 17.sp,
+                                            color = MaterialTheme.colorScheme.primary,
+                                            textAlign = targetAlign,
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                        Text(
+                                            text = tr.realLifeExample,
+                                            style = MaterialTheme.typography.bodyLarge.copy(
+                                                fontFamily = targetSans,
+                                                shadow = readabilityHalo,
+                                                textDirection = targetDirection
+                                            ),
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            textAlign = targetAlign,
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                    }
+                                }
+
+                                if (tr.lifeLesson.isNotBlank()) {
+                                    Column(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = 8.dp, vertical = 4.dp),
+                                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                                    ) {
+                                        Text(
+                                            text = uiStrings.lessonLabel,
+                                            fontFamily = targetSerif,
+                                            fontWeight = FontWeight.Bold,
+                                            fontSize = 17.sp,
+                                            color = MaterialTheme.colorScheme.primary,
+                                            textAlign = targetAlign,
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                        Text(
+                                            text = tr.lifeLesson,
+                                            style = MaterialTheme.typography.bodyLarge.copy(
+                                                fontFamily = targetSans,
+                                                shadow = readabilityHalo,
+                                                textDirection = targetDirection
+                                            ),
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            fontWeight = FontWeight.Medium,
+                                            textAlign = targetAlign,
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                    }
+                                }
+                            }
+
+                            // 2. Preserved Original Tamil Reference Card
+                            Surface(
+                                shape = RoundedCornerShape(16.dp),
+                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .testTag("original_tamil_reference_card")
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(14.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    Text(
+                                        text = uiStrings.originalTamilHeading,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.secondary
+                                    )
+                                    Text(
+                                        text = kural.line1,
+                                        style = TextStyle(
+                                            fontFamily = TamilSerifFontFamily,
+                                            fontWeight = FontWeight.SemiBold,
+                                            fontSize = 16.sp,
+                                            lineHeight = 26.sp,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            textDirection = TextDirection.Ltr
+                                        ),
+                                        textAlign = TextAlign.Center,
+                                        modifier = Modifier.testTag("kural_line_1")
+                                    )
+                                    Text(
+                                        text = kural.line2,
+                                        style = TextStyle(
+                                            fontFamily = TamilSerifFontFamily,
+                                            fontWeight = FontWeight.SemiBold,
+                                            fontSize = 16.sp,
+                                            lineHeight = 26.sp,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            textDirection = TextDirection.Ltr
+                                        ),
+                                        textAlign = TextAlign.Center,
+                                        modifier = Modifier.testTag("kural_line_2")
+                                    )
+                                    Text(
+                                        text = kural.meaning,
+                                        style = MaterialTheme.typography.bodySmall.copy(
+                                            fontFamily = TamilSerifFontFamily,
+                                            textDirection = TextDirection.Ltr
+                                        ),
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        textAlign = TextAlign.Center
+                                    )
+                                }
                             }
                         }
 
-                        if (kural.lifeLesson.isNotBlank()) {
-                            Column(
+                        is TranslationStatus.NotAvailable -> {
+                            Surface(
+                                shape = RoundedCornerShape(14.dp),
+                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.90f),
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(horizontal = 8.dp, vertical = 6.dp)
-                                    .testTag("kural_lesson_section"),
-                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                                    .testTag("kural_translation_unavailable_banner")
                             ) {
-                                Text(
-                                    text = stringResource(R.string.label_lesson_heading),
-                                    fontFamily = TamilSerifFontFamily,
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 18.sp,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                                Text(
-                                    text = kural.lifeLesson,
-                                    style = MaterialTheme.typography.bodyLarge.copy(shadow = readabilityHalo),
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium
-                                )
+                                Column(
+                                    modifier = Modifier.padding(14.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Text(
+                                        text = String.format(
+                                            uiStrings.translationUnavailableBannerTitle,
+                                            translationStatus.language.displayLabel
+                                        ),
+                                        style = MaterialTheme.typography.labelLarge,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                    Text(
+                                        text = String.format(
+                                            uiStrings.translationUnavailableBannerBody,
+                                            translationStatus.language.displayLabel
+                                        ),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                    when (translationActionState) {
+                                        KuralTranslationActionState.Translating -> {
+                                            Row(
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                                modifier = Modifier
+                                                    .padding(top = 4.dp)
+                                                    .testTag("translate_kural_loading")
+                                            ) {
+                                                CircularProgressIndicator(
+                                                    strokeWidth = 2.dp,
+                                                    color = MaterialTheme.colorScheme.primary,
+                                                    modifier = Modifier.size(18.dp)
+                                                )
+                                                Text(
+                                                    text = uiStrings.translatingLabel,
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    color = MaterialTheme.colorScheme.primary
+                                                )
+                                            }
+                                        }
+                                        is KuralTranslationActionState.Error -> {
+                                            val errMsg = when (translationActionState.reason) {
+                                                TranslationFailureReason.OFFLINE -> uiStrings.translationErrorOffline
+                                                TranslationFailureReason.TIMEOUT -> uiStrings.translationErrorTimeout
+                                                else -> uiStrings.translationErrorGeneric
+                                            }
+                                            Text(
+                                                text = errMsg,
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.error,
+                                                modifier = Modifier.testTag("translate_kural_error")
+                                            )
+                                            if (onTranslateKural != null) {
+                                                OutlinedButton(
+                                                    onClick = onTranslateKural,
+                                                    shape = RoundedCornerShape(50),
+                                                    modifier = Modifier
+                                                        .height(48.dp)
+                                                        .testTag("translate_kural_button")
+                                                ) {
+                                                    Icon(
+                                                        imageVector = Icons.Filled.Translate,
+                                                        contentDescription = null,
+                                                        modifier = Modifier.size(18.dp)
+                                                    )
+                                                    Spacer(modifier = Modifier.width(8.dp))
+                                                    Text(text = uiStrings.translationRetryAction)
+                                                }
+                                            }
+                                        }
+                                        KuralTranslationActionState.Idle -> {
+                                            if (onTranslateKural != null) {
+                                                Button(
+                                                    onClick = onTranslateKural,
+                                                    shape = RoundedCornerShape(50),
+                                                    modifier = Modifier
+                                                        .height(48.dp)
+                                                        .testTag("translate_kural_button")
+                                                ) {
+                                                    Icon(
+                                                        imageVector = Icons.Filled.Translate,
+                                                        contentDescription = null,
+                                                        modifier = Modifier.size(18.dp)
+                                                    )
+                                                    Spacer(modifier = Modifier.width(8.dp))
+                                                    Text(text = uiStrings.translateNowAction)
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
                             }
+
+                            // Preserved Original Tamil Kural & Commentary
+                            OriginalTamilVerseSection(
+                                kural = kural,
+                                readabilityHalo = readabilityHalo,
+                                hairlineColor = olaColors.hairline
+                            )
+                        }
+
+                        TranslationStatus.OriginalTamil -> {
+                            OriginalTamilVerseSection(
+                                kural = kural,
+                                readabilityHalo = readabilityHalo,
+                                hairlineColor = olaColors.hairline
+                            )
                         }
                     }
 
@@ -446,7 +787,7 @@ fun KuralReaderScreen(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = stringResource(R.string.action_share_image),
+                                text = uiStrings.actionShareImage,
                                 style = MaterialTheme.typography.labelLarge
                             )
                         }
@@ -470,7 +811,7 @@ fun KuralReaderScreen(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = stringResource(R.string.action_copy_kural),
+                                text = uiStrings.actionCopyKural,
                                 style = MaterialTheme.typography.labelLarge
                             )
                         }
@@ -492,7 +833,7 @@ fun KuralReaderScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = stringResource(R.string.action_deep_reflection),
+                            text = uiStrings.actionDeepReflection,
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.secondary
                         )
@@ -517,7 +858,7 @@ fun KuralReaderScreen(
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
-                                    text = stringResource(R.string.action_previous_kural),
+                                    text = uiStrings.actionPreviousKural,
                                     style = MaterialTheme.typography.labelLarge
                                 )
                             }
@@ -530,7 +871,7 @@ fun KuralReaderScreen(
                                     .testTag("next_kural_button")
                             ) {
                                 Text(
-                                    text = stringResource(R.string.action_next_kural),
+                                    text = uiStrings.actionNextKural,
                                     style = MaterialTheme.typography.labelLarge
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
@@ -545,6 +886,179 @@ fun KuralReaderScreen(
 
                     Spacer(modifier = Modifier.height(14.dp))
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun OriginalTamilVerseSection(
+    kural: KuralEntity,
+    readabilityHalo: Shadow,
+    hairlineColor: Color
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            text = kural.line1,
+            style = TextStyle(
+                fontFamily = TamilSerifFontFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = 20.sp,
+                lineHeight = 34.sp,
+                color = MaterialTheme.colorScheme.onSurface,
+                shadow = readabilityHalo,
+                textDirection = TextDirection.Ltr
+            ),
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .padding(horizontal = 10.dp, vertical = 4.dp)
+                .testTag("kural_line_1")
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = kural.line2,
+            style = TextStyle(
+                fontFamily = TamilSerifFontFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = 20.sp,
+                lineHeight = 34.sp,
+                color = MaterialTheme.colorScheme.onSurface,
+                shadow = readabilityHalo,
+                textDirection = TextDirection.Ltr
+            ),
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .padding(horizontal = 10.dp, vertical = 4.dp)
+                .testTag("kural_line_2")
+        )
+    }
+
+    HorizontalDivider(
+        thickness = 1.2.dp,
+        color = hairlineColor
+    )
+
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Surface(
+            shape = RoundedCornerShape(50),
+            color = MaterialTheme.colorScheme.secondaryContainer
+        ) {
+            Text(
+                text = stringResource(R.string.label_commentary_badge),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+            )
+        }
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 6.dp)
+                .testTag("kural_meaning_section"),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Text(
+                text = stringResource(R.string.label_meaning_heading),
+                fontFamily = TamilSerifFontFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = 19.sp,
+                color = MaterialTheme.colorScheme.primary
+            )
+            Text(
+                text = kural.meaning,
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    shadow = readabilityHalo,
+                    textDirection = TextDirection.Ltr
+                ),
+                color = MaterialTheme.colorScheme.onSurface,
+                fontWeight = FontWeight.Medium
+            )
+        }
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 6.dp)
+                .testTag("kural_explanation_section"),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Text(
+                text = stringResource(R.string.label_explanation_heading),
+                fontFamily = TamilSerifFontFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = 18.sp,
+                color = MaterialTheme.colorScheme.primary
+            )
+            Text(
+                text = kural.explanation,
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    shadow = readabilityHalo,
+                    textDirection = TextDirection.Ltr
+                ),
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+
+        if (kural.realLifeExample.isNotBlank()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 6.dp)
+                    .testTag("kural_example_section"),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.label_example_heading),
+                    fontFamily = TamilSerifFontFamily,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 18.sp,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    text = kural.realLifeExample,
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        shadow = readabilityHalo,
+                        textDirection = TextDirection.Ltr
+                    ),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+
+        if (kural.lifeLesson.isNotBlank()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 6.dp)
+                    .testTag("kural_lesson_section"),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.label_lesson_heading),
+                    fontFamily = TamilSerifFontFamily,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 18.sp,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    text = kural.lifeLesson,
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        shadow = readabilityHalo,
+                        textDirection = TextDirection.Ltr
+                    ),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontWeight = FontWeight.Medium
+                )
             }
         }
     }

@@ -14,13 +14,18 @@ import android.graphics.Shader
 import android.graphics.Typeface
 import android.text.Layout
 import android.text.StaticLayout
+import android.text.TextDirectionHeuristics
 import android.text.TextPaint
 import androidx.core.content.FileProvider
 import androidx.core.content.res.ResourcesCompat
 import com.example.R
+import com.example.data.AppLanguage
 import com.example.data.KuralCollection
 import com.example.data.KuralEntity
 import com.example.data.KuralSection
+import com.example.data.KuralTranslationEntry
+import com.example.ui.i18n.sectionLocalizedTitle
+import com.example.ui.i18n.uiStringsFor
 import java.io.File
 import java.io.FileOutputStream
 import kotlinx.coroutines.Dispatchers
@@ -28,31 +33,54 @@ import kotlinx.coroutines.withContext
 
 object KuralImageSharer {
 
-    suspend fun shareDashboardAsImage(context: Context, kural: KuralEntity): Result<Unit> =
+    suspend fun shareDashboardAsImage(
+        context: Context,
+        kural: KuralEntity,
+        language: AppLanguage = AppLanguage.TAMIL,
+        translation: KuralTranslationEntry? = null
+    ): Result<Unit> =
         shareInternal(
             context = context,
             kural = kural,
+            language = language,
+            translation = translation,
             isDashboardShare = true,
-            outputFileName = "dashboard_${kural.collectionId}_kural_${kural.kuralNumber}.png"
+            outputFileName = "dashboard_${kural.collectionId}_kural_${kural.kuralNumber}_${language.code}.png"
         )
 
-    suspend fun shareKuralAsImage(context: Context, kural: KuralEntity): Result<Unit> =
+    suspend fun shareKuralAsImage(
+        context: Context,
+        kural: KuralEntity,
+        language: AppLanguage = AppLanguage.TAMIL,
+        translation: KuralTranslationEntry? = null
+    ): Result<Unit> =
         shareInternal(
             context = context,
             kural = kural,
+            language = language,
+            translation = translation,
             isDashboardShare = false,
-            outputFileName = "${kural.collectionId}_kural_${kural.kuralNumber}.png"
+            outputFileName = "${kural.collectionId}_kural_${kural.kuralNumber}_${language.code}.png"
         )
 
     internal fun buildShareCaption(
         context: Context,
         kural: KuralEntity,
-        isDashboardShare: Boolean = false
-    ): String = KuralShareTemplate.buildShareText(context, kural)
+        isDashboardShare: Boolean = false,
+        language: AppLanguage = AppLanguage.TAMIL,
+        translation: KuralTranslationEntry? = null
+    ): String = KuralShareTemplate.buildShareText(
+        context = context,
+        kural = kural,
+        language = language,
+        translation = translation
+    )
 
     private suspend fun shareInternal(
         context: Context,
         kural: KuralEntity,
+        language: AppLanguage,
+        translation: KuralTranslationEntry?,
         isDashboardShare: Boolean,
         outputFileName: String
     ): Result<Unit> {
@@ -61,7 +89,9 @@ object KuralImageSharer {
                 val bitmap = renderKuralScrollBitmap(
                     context = context,
                     kural = kural,
-                    isDashboardShare = isDashboardShare
+                    isDashboardShare = isDashboardShare,
+                    language = language,
+                    translation = translation
                 )
                 val outDir = File(context.cacheDir, "shared_kurals").apply { mkdirs() }
                 val outFile = File(outDir, outputFileName)
@@ -83,14 +113,20 @@ object KuralImageSharer {
                 putExtra(Intent.EXTRA_STREAM, uri)
                 putExtra(
                     Intent.EXTRA_TEXT,
-                    buildShareCaption(context, kural, isDashboardShare = isDashboardShare)
+                    buildShareCaption(
+                        context = context,
+                        kural = kural,
+                        isDashboardShare = isDashboardShare,
+                        language = language,
+                        translation = translation
+                    )
                 )
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
 
             val chooser = Intent.createChooser(
                 shareIntent,
-                context.getString(R.string.msg_share_chooser_title)
+                uiStringsFor(language).msgShareChooserTitle
             ).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
@@ -101,17 +137,30 @@ object KuralImageSharer {
     internal fun renderKuralScrollBitmap(
         context: Context,
         kural: KuralEntity,
-        isDashboardShare: Boolean = false
+        isDashboardShare: Boolean = false,
+        language: AppLanguage = AppLanguage.TAMIL,
+        translation: KuralTranslationEntry? = null
     ): Bitmap {
         val width = 1080
         val height = 1350
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
 
-        val serifTypeface = ResourcesCompat.getFont(context, R.font.noto_serif_tamil)
+        val tamilSerif = ResourcesCompat.getFont(context, R.font.noto_serif_tamil)
             ?: Typeface.SERIF
-        val sansTypeface = ResourcesCompat.getFont(context, R.font.noto_sans_tamil)
+        val tamilSans = ResourcesCompat.getFont(context, R.font.noto_sans_tamil)
             ?: Typeface.SANS_SERIF
+
+        val hasTranslation = language != AppLanguage.TAMIL && translation != null &&
+            (translation.line1.isNotBlank() || translation.meaning.isNotBlank())
+        val verseSerif = if (hasTranslation) Typeface.SERIF else tamilSerif
+        val verseSans = if (hasTranslation) Typeface.SANS_SERIF else tamilSans
+        val textDirHeuristic = if (hasTranslation && language.isRtl) {
+            TextDirectionHeuristics.RTL
+        } else {
+            TextDirectionHeuristics.FIRSTSTRONG_LTR
+        }
+        val uiStrings = uiStringsFor(language)
 
         // Warm palm-leaf parchment canvas
         val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -178,21 +227,16 @@ object KuralImageSharer {
         }
         canvas.drawLine(120f, 84f, width - 120f, 84f, hairlinePaint)
 
-        val metaY: Float
-        val chapterY: Float
-        val dividerBelowHeaderY: Float
-        val sealY: Float
-
-        // Unified editorial header used for BOTH dashboard and individual Kural shares:
-        // காதல் திருக்குறள் (bold crimson serif)
-        // சு. கோவிந்தராஜன் (Govindharaj) (antique bronze-gold sans-serif with flanking hairlines)
-        // தர்மபுரி, தமிழ்நாடு, இந்தியா
-        val projectTitle = context.getString(R.string.shared_dashboard_title)
+        val projectTitle = if (language == AppLanguage.TAMIL) {
+            context.getString(R.string.shared_dashboard_title)
+        } else {
+            uiStrings.shareProjectTitle
+        }
         val creatorName = context.getString(R.string.official_creator_display)
         val creatorLocation = context.getString(R.string.about_location_value)
 
         val headerPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            typeface = Typeface.create(serifTypeface, Typeface.BOLD)
+            typeface = Typeface.create(if (language == AppLanguage.TAMIL) tamilSerif else Typeface.SERIF, Typeface.BOLD)
             color = 0xFF8C1D18.toInt()
             textSize = 46f
             textAlign = Paint.Align.CENTER
@@ -201,7 +245,7 @@ object KuralImageSharer {
         canvas.drawText(projectTitle, width / 2f, 142f, headerPaint)
 
         val creatorPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            typeface = Typeface.create(sansTypeface, Typeface.NORMAL)
+            typeface = Typeface.create(tamilSans, Typeface.NORMAL)
             color = 0xFF966014.toInt()
             textSize = 27f
             letterSpacing = 0.04f
@@ -228,7 +272,7 @@ object KuralImageSharer {
         canvas.drawText(creatorName, width / 2f, creatorY, creatorPaint)
 
         val locationPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            typeface = sansTypeface
+            typeface = tamilSans
             color = 0xFF6B4E2E.toInt()
             textSize = 21f
             textAlign = Paint.Align.CENTER
@@ -236,62 +280,73 @@ object KuralImageSharer {
         }
         canvas.drawText(creatorLocation, width / 2f, 222f, locationPaint)
 
-        metaY = 270f
-        chapterY = 310f
-        dividerBelowHeaderY = 346f
-        sealY = 394f
+        val metaY = 270f
+        val chapterY = 310f
+        val dividerBelowHeaderY = 346f
+        val sealY = 394f
 
-        // Section & Kural Number
-        val sectionTitle = KuralSection.fromId(kural.sectionId).tamilTitle
+        val sectionTitle = sectionLocalizedTitle(
+            section = KuralSection.fromId(kural.sectionId),
+            language = language,
+            translationEntry = if (hasTranslation) translation else null
+        )
         val metaPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            typeface = Typeface.create(sansTypeface, Typeface.BOLD)
+            typeface = Typeface.create(if (language == AppLanguage.TAMIL) tamilSans else Typeface.SANS_SERIF, Typeface.BOLD)
             color = 0xFF5D442F.toInt()
             textSize = 29f
             textAlign = Paint.Align.CENTER
         }
         canvas.drawText(
-            "குறள் எண்: ${kural.kuralNumber}  •  $sectionTitle",
+            "${uiStrings.kuralNumberPrefix}: ${kural.kuralNumber}  •  $sectionTitle",
             width / 2f,
             metaY,
             metaPaint
         )
 
         val chapterPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            typeface = sansTypeface
+            typeface = if (language == AppLanguage.TAMIL) tamilSans else Typeface.SANS_SERIF
             color = 0xFFB87918.toInt()
             textSize = 25f
             textAlign = Paint.Align.CENTER
         }
-        canvas.drawText("அதிகாரம்: ${kural.chapterName}", width / 2f, chapterY, chapterPaint)
+        val shareChapterName = if (language != AppLanguage.TAMIL) {
+            translation?.chapterName?.takeIf { it.isNotBlank() } ?: kural.chapterName
+        } else {
+            kural.chapterName
+        }
+        canvas.drawText("${uiStrings.chapterLabel}: $shareChapterName", width / 2f, chapterY, chapterPaint)
 
         canvas.drawLine(160f, dividerBelowHeaderY, width - 160f, dividerBelowHeaderY, hairlinePaint)
 
-        // Collection seal label (explicitly preserving classical Thiruvalluvar authorship)
         val sealPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            typeface = Typeface.create(sansTypeface, Typeface.BOLD)
+            typeface = Typeface.create(if (language != AppLanguage.TAMIL) Typeface.SANS_SERIF else tamilSans, Typeface.BOLD)
             color = 0xFF3E5A2B.toInt()
-            textSize = 24f
+            textSize = 23f
             textAlign = Paint.Align.CENTER
         }
-        val sealText = if (kural.collection == KuralCollection.ORIGINAL_KAADHAL) {
-            "• நம்முடைய காதல் திருக்குறள் •"
-        } else {
-            "• மூலத் திருக்குறள் • ${context.getString(R.string.label_classical_author_thiruvalluvar)} •"
+        val sealText = when {
+            hasTranslation -> "• ${language.displayLabel} • ${if (kural.collection == KuralCollection.ORIGINAL_KAADHAL) uiStrings.originalCollectionTitle else uiStrings.thiruvalluvarCollectionTitle} •"
+            language != AppLanguage.TAMIL -> "• ${language.englishName}: ${uiStrings.translationUnavailableShort} •"
+            kural.collection == KuralCollection.ORIGINAL_KAADHAL -> uiStrings.shareOriginalSealLabel
+            else -> uiStrings.shareClassicSealLabel
         }
         canvas.drawText(sealText, width / 2f, sealY, sealPaint)
 
-        // Authentic Two-Line Couplet directly on scroll
+        // Primary couplet (translated when available, else original Tamil)
+        val coupletLine1 = if (hasTranslation && translation.line1.isNotBlank()) translation.line1 else kural.line1
+        val coupletLine2 = if (hasTranslation && translation.line2.isNotBlank()) translation.line2 else kural.line2
+        val coupletText = "$coupletLine1\n$coupletLine2"
         val coupletPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            typeface = Typeface.create(serifTypeface, Typeface.BOLD)
+            typeface = Typeface.create(verseSerif, Typeface.BOLD)
             color = 0xFF21140B.toInt()
-            textSize = 40f
+            textSize = if (hasTranslation) 38f else 40f
             setShadowLayer(10f, 0f, 0f, 0xE8F8F0DC.toInt())
         }
-        val coupletText = "${kural.line1}\n${kural.line2}"
         val coupletLayout = StaticLayout.Builder
             .obtain(coupletText, 0, coupletText.length, coupletPaint, width - 160)
             .setAlignment(Layout.Alignment.ALIGN_CENTER)
-            .setLineSpacing(18f, 1.15f)
+            .setTextDirection(textDirHeuristic)
+            .setLineSpacing(16f, 1.15f)
             .build()
 
         canvas.save()
@@ -302,41 +357,64 @@ object KuralImageSharer {
 
         canvas.drawLine(160f, 700f, width - 160f, 700f, hairlinePaint)
 
-        // Meaning Heading: பொருள்
+        val meaningHeading = if (hasTranslation) uiStrings.meaningLabel else "பொருள்"
+        val meaningBody = if (hasTranslation && translation.meaning.isNotBlank()) translation.meaning else kural.meaning
+
         val meaningHeadingPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            typeface = Typeface.create(serifTypeface, Typeface.BOLD)
+            typeface = Typeface.create(verseSerif, Typeface.BOLD)
             color = 0xFF8C1D18.toInt()
-            textSize = 35f
+            textSize = 34f
             textAlign = Paint.Align.CENTER
         }
-        canvas.drawText("பொருள்", width / 2f, 772f, meaningHeadingPaint)
+        canvas.drawText(meaningHeading, width / 2f, 766f, meaningHeadingPaint)
 
         val meaningPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            typeface = sansTypeface
+            typeface = verseSans
             color = 0xFF2A1B10.toInt()
-            textSize = 31f
+            textSize = 30f
         }
         val meaningLayout = StaticLayout.Builder
-            .obtain(kural.meaning, 0, kural.meaning.length, meaningPaint, width - 180)
+            .obtain(meaningBody, 0, meaningBody.length, meaningPaint, width - 180)
             .setAlignment(Layout.Alignment.ALIGN_CENTER)
+            .setTextDirection(textDirHeuristic)
             .setLineSpacing(12f, 1.18f)
             .build()
 
         canvas.save()
-        canvas.translate(90f, 822f)
+        canvas.translate(90f, 816f)
         meaningLayout.draw(canvas)
         canvas.restore()
+
+        // When showing a translation, also keep a compact original Tamil line preserved near bottom
+        if (hasTranslation) {
+            val refPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+                typeface = tamilSans
+                color = 0xFF5D442F.toInt()
+                textSize = 22f
+            }
+            val tamilRef = "${kural.line1}\n${kural.line2}"
+            val refLayout = StaticLayout.Builder
+                .obtain(tamilRef, 0, tamilRef.length, refPaint, width - 180)
+                .setAlignment(Layout.Alignment.ALIGN_CENTER)
+                .setTextDirection(TextDirectionHeuristics.LTR)
+                .setLineSpacing(6f, 1.1f)
+                .build()
+            canvas.save()
+            canvas.translate(90f, (height - 250f).coerceAtLeast(816f + meaningLayout.height + 24f))
+            refLayout.draw(canvas)
+            canvas.restore()
+        }
 
         canvas.drawLine(120f, height - 155f, width - 120f, height - 155f, hairlinePaint)
 
         // Bottom app signature
         val footerPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            typeface = Typeface.create(serifTypeface, Typeface.BOLD)
+            typeface = Typeface.create(if (language == AppLanguage.TAMIL) tamilSerif else Typeface.SERIF, Typeface.BOLD)
             color = 0xFF8C1D18.toInt()
             textSize = 33f
             textAlign = Paint.Align.CENTER
         }
-        canvas.drawText("காதல் ஓலைச்சுவடி", width / 2f, height - 96f, footerPaint)
+        canvas.drawText(uiStrings.shareAppFooter, width / 2f, height - 96f, footerPaint)
 
         return bitmap
     }

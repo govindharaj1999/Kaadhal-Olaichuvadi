@@ -82,6 +82,13 @@ class KuralRepository(
     fun searchKurals(collection: KuralCollection, query: String): Flow<List<KuralEntity>> =
         kuralDao.searchKurals(collection.id, query.trim())
 
+    suspend fun getKuralsByNumbers(collection: KuralCollection, numbers: List<Int>): List<KuralEntity> {
+        if (numbers.isEmpty()) return emptyList()
+        return numbers.chunked(500).flatMap { chunk ->
+            kuralDao.getKuralsByNumbers(collection.id, chunk)
+        }.sortedBy { it.kuralNumber }
+    }
+
     suspend fun toggleFavourite(kural: KuralEntity) {
         kuralDao.updateFavourite(kural.uid, !kural.isFavourite)
     }

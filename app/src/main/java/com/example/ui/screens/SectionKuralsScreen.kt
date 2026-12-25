@@ -17,6 +17,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Translate
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -39,11 +41,20 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
+import com.example.data.AppLanguage
 import com.example.data.KuralEntity
 import com.example.data.KuralSection
+import com.example.data.TranslationFailureReason
+import com.example.data.TranslationStatus
+import com.example.ui.BatchTranslationState
 import com.example.ui.components.OpenKuralListItem
 import com.example.ui.components.palmLeafScrollGrain
 import com.example.ui.components.sectionIcon
+import com.example.ui.i18n.LocalAppUiStrings
+import com.example.ui.i18n.sectionLocalizedChapterSummary
+import com.example.ui.i18n.sectionLocalizedSubtitle
+import com.example.ui.i18n.sectionLocalizedTitle
+import com.example.ui.i18n.serifFontFamilyFor
 import com.example.ui.theme.LocalOlaichuvadiColors
 import com.example.ui.theme.TamilSerifFontFamily
 
@@ -57,9 +68,14 @@ fun SectionKuralsScreen(
     onToggleFavourite: (KuralEntity) -> Unit,
     onShareImage: (KuralEntity) -> Unit,
     modifier: Modifier = Modifier,
-    isLoading: Boolean = false
+    isLoading: Boolean = false,
+    selectedLanguage: AppLanguage = AppLanguage.TAMIL,
+    translationStatusFor: (KuralEntity) -> TranslationStatus = { TranslationStatus.OriginalTamil },
+    batchTranslationState: BatchTranslationState = BatchTranslationState.Idle,
+    onTranslateBatch: ((List<KuralEntity>) -> Unit)? = null
 ) {
     val olaColors = LocalOlaichuvadiColors.current
+    val uiStrings = LocalAppUiStrings.current
 
     Scaffold(
         modifier = modifier
@@ -70,8 +86,8 @@ fun SectionKuralsScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = section.tamilTitle,
-                        fontFamily = TamilSerifFontFamily,
+                        text = sectionLocalizedTitle(section, selectedLanguage),
+                        fontFamily = serifFontFamilyFor(selectedLanguage),
                         fontWeight = FontWeight.Bold
                     )
                 },
@@ -82,7 +98,7 @@ fun SectionKuralsScreen(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.action_back)
+                            contentDescription = uiStrings.actionBack
                         )
                     }
                 },
@@ -121,24 +137,85 @@ fun SectionKuralsScreen(
                         Spacer(modifier = Modifier.width(14.dp))
                         Column {
                             Text(
-                                text = section.tamilTitle,
-                                fontFamily = TamilSerifFontFamily,
+                                text = sectionLocalizedTitle(section, selectedLanguage),
+                                fontFamily = serifFontFamilyFor(selectedLanguage),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 21.sp,
                                 color = MaterialTheme.colorScheme.primary
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = section.poeticSubtitle,
+                                text = sectionLocalizedSubtitle(section, selectedLanguage),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = "${stringResource(R.string.label_chapter_prefix)}: ${section.chapterSummary}",
+                                text = "${uiStrings.chapterLabel}: ${sectionLocalizedChapterSummary(section, selectedLanguage)}",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
+                        }
+                    }
+                    if (selectedLanguage != AppLanguage.TAMIL && kurals.isNotEmpty() && onTranslateBatch != null) {
+                        val missingCount = kurals.count { translationStatusFor(it) is TranslationStatus.NotAvailable }
+                        if (missingCount > 0) {
+                            Spacer(modifier = Modifier.height(10.dp))
+                            when (batchTranslationState) {
+                                is BatchTranslationState.Translating -> {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        CircularProgressIndicator(
+                                            strokeWidth = 2.dp,
+                                            color = MaterialTheme.colorScheme.primary,
+                                            modifier = Modifier.size(16.dp)
+                                        )
+                                        Text(
+                                            text = uiStrings.translatingLabel,
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = MaterialTheme.colorScheme.primary
+                                        )
+                                    }
+                                }
+                                is BatchTranslationState.Error -> {
+                                    val msg = when (batchTranslationState.reason) {
+                                        TranslationFailureReason.OFFLINE -> uiStrings.translationErrorOffline
+                                        TranslationFailureReason.TIMEOUT -> uiStrings.translationErrorTimeout
+                                        else -> uiStrings.translationErrorGeneric
+                                    }
+                                    Text(
+                                        text = msg,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.error
+                                    )
+                                    Spacer(modifier = Modifier.height(6.dp))
+                                    Button(
+                                        onClick = { onTranslateBatch(kurals) },
+                                        modifier = Modifier
+                                            .height(48.dp)
+                                            .testTag("section_translate_batch_button")
+                                    ) {
+                                        Icon(Icons.Filled.Translate, contentDescription = null, modifier = Modifier.size(18.dp))
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Text(text = uiStrings.translationRetryAction)
+                                    }
+                                }
+                                else -> {
+                                    val batchSize = missingCount.coerceAtMost(5)
+                                    Button(
+                                        onClick = { onTranslateBatch(kurals) },
+                                        modifier = Modifier
+                                            .height(48.dp)
+                                            .testTag("section_translate_batch_button")
+                                    ) {
+                                        Icon(Icons.Filled.Translate, contentDescription = null, modifier = Modifier.size(18.dp))
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Text(text = String.format(uiStrings.translateNextBatchAction, batchSize))
+                                    }
+                                }
+                            }
                         }
                     }
                     Spacer(modifier = Modifier.height(14.dp))
@@ -162,7 +239,7 @@ fun SectionKuralsScreen(
                             modifier = Modifier.size(34.dp)
                         )
                         Text(
-                            text = stringResource(R.string.search_loading),
+                            text = uiStrings.searchLoading,
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center
@@ -179,7 +256,7 @@ fun SectionKuralsScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = stringResource(R.string.search_no_results),
+                            text = uiStrings.searchNoResults,
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center
@@ -196,7 +273,9 @@ fun SectionKuralsScreen(
                         kural = kural,
                         onReadClick = { onOpenKural(kural.kuralNumber) },
                         onToggleFavourite = { onToggleFavourite(kural) },
-                        onShareImage = { onShareImage(kural) }
+                        onShareImage = { onShareImage(kural) },
+                        selectedLanguage = selectedLanguage,
+                        translationStatus = translationStatusFor(kural)
                     )
                 }
             }

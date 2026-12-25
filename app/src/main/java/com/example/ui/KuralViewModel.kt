@@ -3,10 +3,13 @@ package com.example.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.example.data.AppLanguage
 import com.example.data.KuralCollection
 import com.example.data.KuralEntity
 import com.example.data.KuralRepository
 import com.example.data.KuralSection
+import com.example.data.KuralTranslationRepository
+import com.example.data.PreferencesRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -51,14 +54,18 @@ sealed interface KuralDetailUiState {
 
 private data class SearchRequest(
     val collection: KuralCollection,
-    val normalizedQuery: String
+    val normalizedQuery: String,
+    val language: AppLanguage = AppLanguage.TAMIL,
+    val cacheVersion: Long = 0L
 )
 
 private const val MAX_CACHED_DETAIL_FLOWS = 48
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class KuralViewModel(
-    private val repository: KuralRepository
+    private val repository: KuralRepository,
+    private val translationRepository: KuralTranslationRepository? = null,
+    private val preferencesRepository: PreferencesRepository? = null
 ) : ViewModel() {
 
     val activeCollection: StateFlow<KuralCollection> = repository.observeActiveCollection()
@@ -119,11 +126,25 @@ class KuralViewModel(
         ): Boolean = size > MAX_CACHED_DETAIL_FLOWS
     }
 
+    private val activeLanguageFlow = preferencesRepository?.appSettings
+        ?.map { it.language }
+        ?.distinctUntilChanged()
+        ?: flowOf(AppLanguage.TAMIL)
+
+    private val translationVersionFlow = translationRepository?.cacheVersion ?: flowOf(0L)
+
     val searchUiState: StateFlow<SearchUiState> = combine(
         activeCollection,
-        _searchQuery
-    ) { collection, rawQuery ->
-        SearchRequest(collection = collection, normalizedQuery = rawQuery.trim())
+        _searchQuery,
+        activeLanguageFlow,
+        translationVersionFlow
+    ) { collection, rawQuery, language, cacheVersion ->
+        SearchRequest(
+            collection = collection,
+            normalizedQuery = rawQuery.trim(),
+            language = language,
+            cacheVersion = cacheVersion
+        )
     }
         .distinctUntilChanged()
         .flatMapLatest { request ->
@@ -144,15 +165,37 @@ class KuralViewModel(
                     if (!isCollectionChange) {
                         delay(SEARCH_DEBOUNCE_MS)
                     }
+                    val translatedMatchedNumbers = if (request.language != AppLanguage.TAMIL) {
+                        translationRepository?.searchMatchingKuralNumbers(
+                            language = request.language,
+                            collectionId = request.collection.id,
+                            query = request.normalizedQuery
+                        ).orEmpty()
+                    } else {
+                        emptySet()
+                    }
+                    val translatedEntities = if (translatedMatchedNumbers.isNotEmpty()) {
+                        repository.getKuralsByNumbers(
+                            request.collection,
+                            translatedMatchedNumbers.toList()
+                        )
+                    } else {
+                        emptyList()
+                    }
                     emitAll(
                         repository.searchKurals(request.collection, request.normalizedQuery)
-                            .map { matches ->
+                            .map { roomMatches ->
+                                val merged = mergeSearchResults(
+                                    roomMatches = roomMatches,
+                                    translatedMatches = translatedEntities,
+                                    query = request.normalizedQuery
+                                )
                                 lastSearchCollection = request.collection
-                                lastSearchResults = matches
-                                if (matches.isEmpty()) {
+                                lastSearchResults = merged
+                                if (merged.isEmpty()) {
                                     SearchUiState.Empty(request.normalizedQuery)
                                 } else {
-                                    SearchUiState.Success(request.normalizedQuery, matches)
+                                    SearchUiState.Success(request.normalizedQuery, merged)
                                 }
                             }
                     )
@@ -164,6 +207,23 @@ class KuralViewModel(
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = SearchUiState.Idle
         )
+
+    private fun mergeSearchResults(
+        roomMatches: List<KuralEntity>,
+        translatedMatches: List<KuralEntity>,
+        query: String
+    ): List<KuralEntity> {
+        if (translatedMatches.isEmpty()) return roomMatches
+        val byUid = LinkedHashMap<String, KuralEntity>(roomMatches.size + translatedMatches.size)
+        translatedMatches.forEach { byUid[it.uid] = it }
+        roomMatches.forEach { byUid[it.uid] = it }
+        return byUid.values.sortedWith(
+            compareBy<KuralEntity>(
+                { if (it.kuralNumber.toString() == query) 0 else 1 },
+                { it.kuralNumber }
+            )
+        ).take(150)
+    }
 
     init {
         viewModelScope.launch {
@@ -250,10 +310,14 @@ class KuralViewModel(
         }
     }
 
-    class Factory(private val repository: KuralRepository) : ViewModelProvider.Factory {
+    class Factory(
+        private val repository: KuralRepository,
+        private val translationRepository: KuralTranslationRepository? = null,
+        private val preferencesRepository: PreferencesRepository? = null
+    ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return KuralViewModel(repository) as T
+            return KuralViewModel(repository, translationRepository, preferencesRepository) as T
         }
     }
 }

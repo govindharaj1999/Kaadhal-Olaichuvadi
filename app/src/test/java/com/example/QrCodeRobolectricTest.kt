@@ -193,9 +193,12 @@ class QrCodeRobolectricTest {
             }
         }
 
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("settings_about_item"))
         composeRule.onNodeWithTag("settings_about_item").assertIsDisplayed()
-        composeRule.onNodeWithTag("settings_qr_code_item").assertIsDisplayed()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("settings_admin_item"))
         composeRule.onNodeWithTag("settings_admin_item").assertIsDisplayed()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("settings_qr_code_item"))
+        composeRule.onNodeWithTag("settings_qr_code_item").assertIsDisplayed()
         composeRule.onNodeWithText("QR Code").assertIsDisplayed()
         composeRule.onNodeWithText("காதல் திருக்குறளை மற்றவர்களுடன் பகிருங்கள்.").assertIsDisplayed()
         composeRule.onNodeWithTag("settings_qr_code_item").performClick()

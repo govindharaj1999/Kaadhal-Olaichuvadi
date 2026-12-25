@@ -1,0 +1,63 @@
+KAADHAL THIRUKKURAL (காதல் ஓலைச்சுவடி) — BUILD VERIFICATION REPORT
+Status: BUILD SUCCESS (Debug APK + Complete Source Project ZIP)
+Generated: 2026-12-25
+
+1. FRESH DEBUG-INSTALLABLE APK
+- Exact Path: release-artifacts/FINAL-DELIVERY-20261225-NEW/Kaadhal-Thirukkural-Final-Debug.apk
+- File Size: 36,989,457 bytes (36.99 MB decimal / 35.28 MiB binary)
+- SHA-256: 8bd5481f942ef84863d375cb5a2a489e3390f642cbb501e0cb2f9f20cb23a07c
+- Build Type: Debug ONLY (signed with debugConfig / CN=Android Debug; NOT a Release APK)
+- APK Signature (apksigner): VERIFIED (APK Signature Scheme v2: true, 1 signer, cert SHA-256 4b8a522dddd891d6c894a15acd6379815c7565ed85f07c544535f3bb37aab795)
+- Package ID: com.aistudio.kaadhalolai.tvmkqz
+- Application Label: காதல் ஓலைச்சுவடி
+- Namespace: com.example
+- versionName: 1.0
+- versionCode: 1
+- minSdkVersion: 24
+- targetSdkVersion: 37
+- ZIP Integrity: PASSED (zipfile.testzip() = None)
+- DEX Count: 14
+- Translation Manager DEX Check:
+  - AdminTranslationManagerScreen: ['classes10.dex', 'classes6.dex']
+  - TranslationBatchManager: ['classes10.dex', 'classes6.dex']
+  - TranslationGenerationStore: ['classes10.dex', 'classes6.dex']
+  - TranslationQualityChecker: ['classes6.dex']
+  - KuralAiTranslator: ['classes10.dex', 'classes6.dex']
+  - admin_translations: ['classes10.dex']
+- Original Tamil Datasets inside APK:
+  - assets/thirukkural_1330.json: 1330 records, SHA-256 fec01a27efa9bb6409962511755cabbd2b9d4893ff21c31f93d3ad03f3c2c0f0
+  - assets/original_kaadhal_1330.json: 1330 records, SHA-256 b32c8fa98c49e2a67653c1f19138d237a5a2910f6bdb9b2e9d1d050cb6971cbd
+- Physical-Device Testing: NOT PERFORMED (no physical device / ADB in container)
+
+2. COMPLETE ANDROID SOURCE PROJECT ZIP
+- Exact Path: release-artifacts/FINAL-DELIVERY-20261225-NEW/Kaadhal-Thirukkural-Final-Source.zip
+- File Size: 5,756,965 bytes (5.76 MB decimal / 5.49 MiB binary)
+- SHA-256: 0ba65230229a61834532eca52fa11be97c12f77d3757dbfd4f89c001241861cd
+- ZIP Integrity: PASSED (zipfile.testzip() = None)
+- Entry Count: 167
+- Required Files Check: ALL PRESENT (including all 5 Translation Manager & test files, both Tamil datasets, portraits, Gradle, Firebase config/rules)
+- Excluded Unwanted Export Script / Notes: .github/workflows/build-apk-zip.yml, DOWNLOADS.md (excluded from ZIP without altering project files on disk)
+- Forbidden Files (keystores, .env, local.properties, *.jks, *.apk): 0
+- Original Tamil Datasets inside ZIP:
+  - app/src/main/assets/thirukkural_1330.json: 1330 records, SHA-256 fec01a27efa9bb6409962511755cabbd2b9d4893ff21c31f93d3ad03f3c2c0f0
+  - app/src/main/assets/original_kaadhal_1330.json: 1330 records, SHA-256 b32c8fa98c49e2a67653c1f19138d237a5a2910f6bdb9b2e9d1d050cb6971cbd
+
+3. BUILD & TEST RESULTS
+- Command: ./gradlew --no-configuration-cache :app:clean :app:assembleDebug :app:testDebugUnitTest
+- Result: BUILD SUCCESSFUL
+- Unit & Robolectric Tests: 79 passed, 0 failed, 0 errors, 0 skipped (10 suites)
+  - TranslationManagerPipelineRobolectricTest: 8/8 passed
+  - NineLanguageAuditRobolectricTest: 7/7 passed
+  - MultiLanguageUpgradeRobolectricTest: 13/13 passed
+  - SettingsAndAdminRobolectricTest: 11/11 passed
+  - OwnerAccessSecurityRobolectricTest: 8/8 passed
+  - AppCheckSecurityRobolectricTest: 6/6 passed
+  - FirstOpenTimestampRobolectricTest: 6/6 passed
+  - ReflectionErrorHandlingRobolectricTest: 11/11 passed
+  - HumanAudioUnitTest: 8/8 passed
+  - ExampleUnitTest: 1/1 passed
+
+4. PRESERVATION & SAFETY CHECKS
+- Pre-build vs Post-build SHA-256 on all 9 protected files: ALL 9 EXACT MATCH
+- Bulk Translation Generation: NOT STARTED
+- Previous Verified Exports in release-artifacts/: UNTOUCHED (no overwrites)

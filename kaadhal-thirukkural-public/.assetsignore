@@ -1,0 +1,7 @@
+DEPLOY.md
+firebase.json
+.firebaserc
+.firebaserc.example
+.nojekyll
+wrangler.jsonc
+.assetsignore

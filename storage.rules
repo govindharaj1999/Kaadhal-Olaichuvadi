@@ -10,6 +10,12 @@ service firebase.storage {
       return request.auth != null;
     }
 
+    function isAdmin() {
+      return isSignedIn() &&
+             request.auth.token.email_verified == true &&
+             request.auth.token.email == 'govindharaj716@gmail.com';
+    }
+
     function isValidCollection(collectionId) {
       return collectionId == 'thiruvalluvar' || collectionId == 'original_kaadhal';
     }
@@ -26,6 +32,14 @@ service firebase.storage {
                      isValidVoice(voiceId) &&
                      verseFolder.matches('^verse_[0-9]{4}$') &&
                      fileName.matches('^(couplet|meaning)_[a-f0-9]{16}\\.mp3$');
+      allow write: if false;
+    }
+
+    // Owner-only private APK binaries (read strictly restricted to verified Owner Gmail).
+    // Uploads are strictly server-side / Firebase Console Admin SDK only.
+    match /owner_releases/{fileName} {
+      allow read: if isAdmin() &&
+                     fileName.matches('^[a-zA-Z0-9._\\-]+\\.apk$');
       allow write: if false;
     }
   }

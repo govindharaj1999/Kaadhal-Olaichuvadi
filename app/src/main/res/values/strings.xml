@@ -59,6 +59,13 @@
     <string name="reflection_error_network">இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும். மற்ற குறள் வாசிப்பு முழுமையாக இணையமின்றி இயங்கும்.</string>
     <string name="reflection_error_empty">பதில் பெற முடியவில்லை. உங்கள் கேள்வியைச் சற்று மாற்றி மீண்டும் முயற்சிக்கவும்.</string>
     <string name="reflection_error_offline">இணைய இணைப்பு இல்லை. அனைத்துத் திருக்குறள்களும் விளக்கங்களும் இணையமின்றி இயங்கும்.</string>
+    <string name="reflection_error_service_auth">AI சேவை அங்கீகாரத்தை (App Check / அணுகல்) உறுதிப்படுத்த முடியவில்லை. தயவுசெய்து பிறகு முயற்சிக்கவும். மற்ற குறள் வாசிப்பு முழுமையாக இணையமின்றி இயங்கும்.</string>
+    <string name="reflection_error_quota">இப்போது AI சேவையில் அதிக கோரிக்கைகள் உள்ளன. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="reflection_error_server">AI சேவை தற்காலிகமாகக் கிடைக்கவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும். மற்ற குறள் வாசிப்பு முழுமையாக இணையமின்றி இயங்கும்.</string>
+    <string name="reflection_error_blocked">இந்தக் கேள்விக்குப் பாதுகாப்பான பதில் உருவாக்க முடியவில்லை. உங்கள் கேள்வியைச் சற்று மாற்றி மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="reflection_error_region">உங்கள் பகுதியில் AI சேவை தற்போது கிடைக்கவில்லை. மற்ற குறள் வாசிப்பு முழுமையாக இணையமின்றி இயங்கும்.</string>
+    <string name="reflection_error_invalid_request">இந்தக் கேள்வியைச் செயலாக்க முடியவில்லை. கேள்வியைச் சற்று மாற்றி மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="reflection_retry">மீண்டும் முயற்சி</string>
     <string name="action_clear_reflection">புதிய கேள்வி</string>
     <string name="cd_hero_banner">பழமையான தமிழ் ஓலைச்சுவடி மற்றும் எழுத்தாணி</string>
     <string name="audio_section_title">மனிதக் குரல் ஒலிப்பதிவு</string>
@@ -194,6 +201,22 @@
     <string name="admin_trends_legend_active">செயலிலுள்ளோர்</string>
     <string name="admin_trends_legend_new">புதிய நிறுவல்கள்</string>
     <string name="admin_trends_empty">இன்னும் போக்குத் தரவு இல்லை.</string>
+    <string name="admin_neutral_signin_prompt">தொடர Google கணக்கில் உள்நுழையவும்</string>
+    <string name="owner_install_title">உரிமையாளர் மட்டும் — APK நிறுவல் &amp; பதிவிறக்கம்</string>
+    <string name="owner_install_subtitle">அங்கீகரிக்கப்பட்ட உரிமையாளர் கணக்கிற்கு மட்டும் பாதுகாப்பான Firebase சேமிப்பகத்திலிருந்து பதிவிறக்கம்</string>
+    <string name="owner_install_checking">வெளியீட்டு விவரங்கள் சரிபார்க்கப்படுகின்றன…</string>
+    <string name="owner_install_no_release">தற்போது தனிப்பட்ட சேமிப்பகத்தில் புதிய APK வெளியீடு எதுவும் பதிவேற்றப்படவில்லை.</string>
+    <string name="owner_install_version_format">பதிப்பு %1$s (உருவாக்கம் %2$d)</string>
+    <string name="owner_install_size_format">அளவு: %1$.2f MB</string>
+    <string name="owner_install_sha_verified">SHA-256 ஒருமைப்பாடு சரிபார்க்கப்பட்டது</string>
+    <string name="owner_install_download_button">APK பதிவிறக்கு</string>
+    <string name="owner_install_downloading_format">பதிவிறக்கப்படுகிறது… %1$d%%</string>
+    <string name="owner_install_open_button">நிறுவ / திற (APK)</string>
+    <string name="owner_install_save_button">சாதனத்தில் சேமி</string>
+    <string name="owner_install_saved_msg">APK கோப்பு பாதுகாப்பாகச் சேமிக்கப்பட்டது.</string>
+    <string name="owner_install_open_error">நேரடியாகத் திறக்க இயலவில்லை. சாதனத்தில் சேமித்து கோப்பு மேலாளர் வழியாகத் திறக்கவும்.</string>
+    <string name="owner_install_error_prefix">பதிவிறக்கம் / சரிபார்ப்பு தோல்வி: %1$s</string>
+    <string name="owner_install_security_note">பொதுவான URL பயன்படுத்தப்படவில்லை. பதிவிறக்கக் கோரிக்கை ஒவ்வொன்றும் Firebase பாதுகாப்பு விதிகளால் உரிமையாளர் அனுமதியைச் சரிபார்க்கும்.</string>
 
     <!-- QR Code Sharing -->
     <string name="settings_qr_title">QR Code</string>
@@ -233,4 +256,149 @@
     <string name="qr_share_text_body">காதல் திருக்குறள்\nபடைப்பாளர்: கோவிந்தராஜ் – தர்மபுரி, தமிழ்நாடு\n%1$s</string>
     <string name="qr_cd_image">காதல் திருக்குறள் அதிகாரப்பூர்வ QR Code</string>
     <string name="qr_generating">QR Code உருவாக்கப்படுகிறது…</string>
+
+    <!-- Official Website WebView Integration -->
+    <string name="official_website_url">https://ancient-mountain-5bb4.govindharaj716.workers.dev/</string>
+    <string name="official_website_host">ancient-mountain-5bb4.govindharaj716.workers.dev</string>
+    <string name="home_read_online_title">காதல் திருக்குறள் — முழு இணையதளம்</string>
+    <string name="home_read_online_subtitle">நேரடி இணையதளத்தை செயலியிலேயே திறக்கவும்</string>
+    <string name="home_read_online_desc">அதிகாரப்பூர்வ பொது இணையதளத்தை செயலியிலேயே நேரடியாகத் திறந்து படிக்கலாம். உள்நுழைவு தேவையில்லை.</string>
+    <string name="home_read_online_cta">திற</string>
+    <string name="website_screen_title">காதல் திருக்குறள் — முழு இணையதளம்</string>
+    <string name="website_loading">முழு இணையதளம் ஏற்றப்படுகிறது…</string>
+    <string name="website_refresh">புதுப்பி</string>
+    <string name="website_open_browser">உலாவியில் திற</string>
+    <string name="website_share_link">இணைப்பைப் பகிர்</string>
+    <string name="website_share_chooser">காதல் திருக்குறள் இணையதளத்தைப் பகிர்க</string>
+    <string name="website_share_text">காதல் திருக்குறள்\nபடைப்பாளர்: சு. கோவிந்தராஜன் (Govindharaj)\nதர்மபுரி, தமிழ்நாடு, இந்தியா\n%1$s</string>
+    <string name="website_error_title">இணையதளத்தைத் திறக்க முடியவில்லை</string>
+    <string name="website_error_desc">உங்கள் இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும். நீங்கள் எப்போதும் செயலியின் உள்ளே உள்ள 2,660 குறள்களை இணையமின்றிப் படிக்கலாம்.</string>
+    <string name="website_ssl_error_desc">பாதுகாப்பான HTTPS இணைப்பைச் சரிபார்க்க முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="website_retry">மீண்டும் முயற்சி</string>
+    <string name="website_info_title">இணையதளம் &amp; படைப்பாளர் விவரங்கள்</string>
+    <string name="website_info_button">தகவல்</string>
+    <string name="website_attribution_project_label">Project / திட்டம்</string>
+    <string name="website_attribution_creator_label">Creator / படைப்பாளர்</string>
+    <string name="website_attribution_location_label">Location / இடம்</string>
+    <string name="website_attribution_location_en">Dharmapuri, Tamil Nadu, India.</string>
+    <string name="website_attribution_url_label">Official Website / இணையதளம்</string>
+    <string name="website_attribution_copyright">© காதல் திருக்குறள் — சு. கோவிந்தராஜன் (Govindharaj).</string>
+    <string name="website_no_browser_error">இந்த இணைப்பைத் திறக்க உலாவி கிடைக்கவில்லை.</string>
+    <string name="website_live_updates_note">நேரடி இணையதள இணைப்பு — புதிய இணையதளப் புதுப்பிப்புகள் தானாகத் தோன்றும்.</string>
+    <string name="about_official_website_label">Official Website / அதிகாரப்பூர்வ இணையதளம்</string>
+    <string name="about_open_website_action">முழு இணையதளத்தைத் திற →</string>
+
+    <!-- Privacy Policy -->
+    <string name="privacy_policy_heading">காதல் ஓலைச்சுவடி — தனியுரிமைக் கொள்கை</string>
+    <string name="privacy_policy_intro">உங்கள் வாசிப்பு அனுபவம் மற்றும் தனியுரிமைக்கு நாங்கள் முழு மதிப்பளிக்கிறோம். இந்தச் செயலி அனைவரும் உள்நுழைவு இன்றிப் பயன்படுத்தக்கூடிய வகையில் வடிவமைக்கப்பட்டுள்ளது.</string>
+    <string name="privacy_offline_title">உள்ளூர் சேமிப்பு (Offline &amp; Settings)</string>
+    <string name="privacy_offline_body">விருப்பக் குறள்கள், தேர்ந்தெடுத்த மொழி, எழுத்து அளவு மற்றும் தீம் அமைப்புகள் உங்கள் சாதனத்திலேயே (DataStore / Room) பாதுகாப்பாகச் சேமிக்கப்படும். அவை மூன்றாம் தரப்பினருடன் பகிரப்படுவதில்லை.</string>
+    <string name="privacy_firebase_title">Firebase மற்றும் நிர்வாக அணுகல்</string>
+    <string name="privacy_firebase_body">சாதாரண வாசிப்புக்கு Google உள்நுழைவு தேவையில்லை. Firebase சேவைகள் அடிப்படை பயன்பாட்டு நிலைத்தன்மை மற்றும் அங்கீகரிக்கப்பட்ட நிர்வாகி கட்டுப்பாட்டுப் பலகைக்கு மட்டுமே பயன்படுத்தப்படுகின்றன. உங்கள் தனிப்பட்ட தரவுகள் விற்கப்படுவதில்லை.</string>
+    <string name="privacy_translations_title">மொழிபெயர்ப்புத் தரவு வெளிப்படைத்தன்மை</string>
+    <string name="privacy_translations_body">இந்திய அரசியலமைப்பின் 8-வது அட்டவணையில் உள்ள 22 மொழிகளில் UI ஆதரவு வழங்கப்படுகிறது. 1,330 காதல் திருக்குறள்களுக்குச் சரிபார்க்கப்பட்ட மொழிபெயர்ப்பு தரவு கிடைக்கும்போது மட்டுமே அது காட்டப்படும்; இல்லாத மொழிபெயர்ப்புகள் உருவாக்கப்பட்டுக் காட்டப்படமாட்டாது.</string>
+    <string name="privacy_contact_title">தொடர்பு &amp; அதிகாரப்பூர்வ இணையதளம்</string>
+
+    <!-- Individual Account & Logout -->
+    <string name="settings_account_section_title">கணக்கு &amp; வெளியேறு (Account)</string>
+    <string name="settings_account_signed_out_title">உள்நுழையவில்லை</string>
+    <string name="settings_account_signed_out_desc">வாசிப்புக்கு உள்நுழைவு தேவையில்லை. விரும்பினால் உங்கள் Google கணக்குடன் உள்நுழையலாம்.</string>
+    <string name="settings_account_signin_button">Google மூலம் உள்நுழை</string>
+    <string name="settings_account_signed_in_label">உள்நுழைந்த கணக்கு</string>
+    <string name="settings_account_signed_in_desc">வெளியேறும்போது உங்கள் கணக்கு மட்டுமே இந்தச் சாதனத்திலிருந்து வெளியேறும். பிற பயனர்கள் பாதிக்கப்பட மாட்டார்கள்; விருப்பக் குறள்கள் பாதுகாக்கப்படும்.</string>
+    <string name="settings_logout_button">வெளியேறு</string>
+    <string name="settings_logout_dialog_title">உங்கள் கணக்கிலிருந்து வெளியேறவா?</string>
+    <string name="settings_logout_dialog_body">இந்தச் சாதனத்தில் உங்கள் அமர்வு மட்டுமே முடிவடையும். பிற பயனர்களின் அமர்வுகள் வெளியேற்றப்படாது, யாருக்கும் அறிவிப்பு அனுப்பப்படாது, நிர்வாகி ஒப்புதல் தேவையில்லை. உங்கள் விருப்பக் குறள்கள் மற்றும் அமைப்புகள் அப்படியே பாதுகாக்கப்படும்.</string>
+    <string name="settings_logout_confirm">ஆம், வெளியேறு</string>
+    <string name="settings_logout_cancel">ரத்து செய்</string>
+    <string name="settings_logout_success_msg">உங்கள் கணக்கிலிருந்து பாதுகாப்பாக வெளியேறிவிட்டீர்கள். விருப்பக் குறள்கள் பாதுகாக்கப்பட்டுள்ளன.</string>
+    <string name="settings_account_admin_signed_in_label">நிர்வாகி கணக்கு (Admin)</string>
+    <string name="settings_account_admin_signed_in_desc">சரிபார்க்கப்பட்ட நிர்வாகி அமர்வில் உள்ளீர்கள். வெளியேறும்போது நிர்வாக அணுகல் உடனே முடிவடைந்து பழைய நிர்வாகத் தரவுகள் அழிக்கப்படும்.</string>
+    <string name="settings_admin_logout_button">நிர்வாகி வெளியேறு</string>
+    <string name="settings_admin_logout_dialog_title">நிர்வாகி கணக்கிலிருந்து வெளியேறவா?</string>
+    <string name="settings_admin_logout_dialog_body">உங்கள் நிர்வாகி அமர்வு உடனே முடிவடையும். நிர்வாகப் பலகை மூடப்பட்டு பழைய நிர்வாகத் தரவுகள் அழிக்கப்படும். விருப்பக் குறள்கள் மற்றும் அமைப்புகள் பாதுகாக்கப்படும்.</string>
+
+    <!-- Non-Admin Kaadhal Thirukkural Info View -->
+    <string name="non_admin_info_title">காதல் திருக்குறள்</string>
+    <string name="non_admin_info_subtitle">செயலி அறிமுகம் மற்றும் சிறப்புகள்</string>
+    <string name="non_admin_info_desc">காதல் திருக்குறள் என்பது அன்பு, நெறி மற்றும் வாழ்வியல் உணர்வுகளை எளிய தமிழில் இணையமின்றிப் படிப்பதற்காக உருவாக்கப்பட்ட திருக்குறள் செயலியாகும்.</string>
+    <string name="non_admin_info_purpose_title">செயலியின் நோக்கம்</string>
+    <string name="non_admin_info_purpose_body">காதலின் ஆழத்தையும், திருவள்ளுவரின் காலத்தால் அழியாத அறக்கருத்துகளையும் அனைவரும் எளிமையாகவும் அமைதியாகவும் தினசரி வாசிக்கச் செய்வதே இதன் நோக்கம்.</string>
+    <string name="non_admin_info_features_title">முக்கியச் சிறப்புகள்</string>
+    <string name="non_admin_info_features_body">• காதல் திருக்குறள் (1,330) மற்றும் திருவள்ளுவர் திருக்குறள் (1,330) என இரு தனித்தனித் தொகுப்புகள்\n• இணையமின்றி (Offline) எளிய தமிழ் விளக்கங்களுடன் வாசிக்கும் வசதி\n• விருப்பக் குறள்களைச் சேமித்தல், தேடல் மற்றும் படமாகப் பகிரும் வசதி\n• எழுத்து அளவு, தீம் (Light / Dark) மற்றும் பல மொழி UI ஆதரவு</string>
+    <string name="non_admin_info_updates_title">புதிய அறிவிப்புகள்</string>
+
+    <!-- Privacy Notice for Activity Tracking -->
+    <string name="privacy_activity_title">செயல்பாட்டுப் பதிவு &amp; தனியுரிமை அறிவிப்பு</string>
+    <string name="privacy_activity_collected_title">சேகரிக்கப்படும் அடிப்படை விவரங்கள்</string>
+    <string name="privacy_activity_collected_body">• உள்நுழைந்த பயனரின் புனைப்பெயர் அடையாளக் குறியீடு (USR-XXXX) மற்றும் விருப்பப் பெயர் (இருப்பின்)\n• உள்நுழைவு / வெளியேறு தேதி, நேரம் மற்றும் தோராய அமர்வுக் காலம்\n• குறள் Copy செய்யப்பட்ட குறள் எண், தொகுப்பு வகை மற்றும் நேரம்\n• குறள் Share தொடங்கப்பட்ட குறள் எண், தொகுப்பு வகை மற்றும் நேரம் (“தொடங்கப்பட்டது” நிலை மட்டுமே)</string>
+    <string name="privacy_activity_never_title">எப்போதும் சேகரிக்கப்படாதவை</string>
+    <string name="privacy_activity_never_body">• உங்கள் Clipboard உள்ளடக்கம் அல்லது ஒட்டிய (pasted) உரை\n• கடவுச்சொற்கள் (Passwords)\n• தனிப்பட்ட செய்திகள் (Private Messages)\n• தேவையற்ற தனிப்பட்ட விவரங்கள்</string>
+    <string name="privacy_activity_retention_note">அனைத்து செயல்பாட்டுப் பதிவுகளும் சரிபார்க்கப்பட்ட திட்ட உரிமையாளர் / நிர்வாகிக்கு மட்டுமே தெரியும். சாதாரண பயனர்கள் பிறரது செயல்பாடுகளைப் பார்க்கவோ மாற்றவோ நீக்கவோ முடியாது. தரவு சேமிப்புக் காலம் (Retention Policy) நிர்வாகியால் கட்டமைக்கக்கூடியது (இயல்புநிலை: 90 நாட்கள்).</string>
+
+    <!-- Private Admin Activity Dashboard -->
+    <string name="admin_activity_history_title">பயனர் செயல்பாட்டு வரலாறு</string>
+    <string name="admin_activity_history_subtitle">அங்கீகரிக்கப்பட்ட உரிமையாளர் / நிர்வாகிக்கு மட்டுமே</string>
+    <string name="admin_activity_loading">செயல்பாட்டுப் பதிவுகள் ஏற்றப்படுகின்றன…</string>
+    <string name="admin_activity_error_title">செயல்பாட்டுப் பதிவுகளைப் பெற முடியவில்லை</string>
+    <string name="admin_activity_kpi_unique_users">மொத்த தனிப்பட்ட பயனர்கள்</string>
+    <string name="admin_activity_kpi_total_visits">மொத்த வருகைகள்</string>
+    <string name="admin_activity_kpi_active_sessions">செயலில் உள்ள அமர்வுகள்</string>
+    <string name="admin_activity_kpi_historical_users">பழைய பதிவுப் பயனர்கள்</string>
+    <string name="admin_activity_historical_missing">பழைய பதிவு கிடைக்கவில்லை</string>
+    <string name="admin_activity_historical_badge">பழைய பதிவு</string>
+    <string name="admin_activity_new_badge">புதிய பதிவு</string>
+    <string name="admin_activity_login_label">உள்நுழைவு:</string>
+    <string name="admin_activity_logout_label">வெளியேறு:</string>
+    <string name="admin_activity_logout_active">இன்னும் செயலில் உள்ளது</string>
+    <string name="admin_activity_logout_interrupted">இடையூறாக முடிந்தது (வெளியேறு நேரம் உறுதிப்படுத்தப்படவில்லை)</string>
+    <string name="admin_activity_duration_label">அமர்வுக் காலம்:</string>
+    <string name="admin_activity_status_active">செயலில் உள்ளது</string>
+    <string name="admin_activity_status_logged_out">வெளியேறினார்</string>
+    <string name="admin_activity_status_interrupted">இடையூறாக முடிந்தது (மதிப்பீடு)</string>
+    <string name="admin_activity_no_sessions">தேர்ந்தெடுத்த வடிகட்டிக்குப் பொருந்தும் அமர்வுப் பதிவுகள் இல்லை.</string>
+    <string name="admin_activity_login_logout_title">சமீபத்திய உள்நுழைவு / வெளியேறு நிகழ்வுகள்</string>
+    <string name="admin_activity_event_login">உள்நுழைவு</string>
+    <string name="admin_activity_event_logout">வெளியேறு</string>
+
+    <!-- Copy & Share Tracking Sections -->
+    <string name="admin_copy_section_title">யார் எந்தக் குறளை Copy செய்தார்கள்</string>
+    <string name="admin_copy_privacy_note">குறிப்பு: குறள் எண், தொகுப்பு மற்றும் நேரம் மட்டுமே பதிவாகிறது. Clipboard உள்ளடக்கம் ஒருபோதும் சேகரிக்கப்படுவதில்லை.</string>
+    <string name="admin_copy_empty">தேர்ந்தெடுத்த வடிகட்டிக்கு Copy பதிவுகள் இல்லை.</string>
+    <string name="admin_share_section_title">யார் எந்தக் குறளை Share செய்தார்கள்</string>
+    <string name="admin_share_accuracy_note">குறிப்பு: Share பகிர்வு தொடங்கப்பட்ட நிலை (“தொடங்கப்பட்டது”) மட்டுமே பதிவாகிறது; வெளிப்புற செயலியில் அனுப்பப்பட்டதா என்பது உறுதிப்படுத்தப்படுவதில்லை.</string>
+    <string name="admin_share_status_initiated">தொடங்கப்பட்டது (வெளிப்புற அனுப்புகை உறுதிப்படுத்தப்படவில்லை)</string>
+    <string name="admin_share_empty">தேர்ந்தெடுத்த வடிகட்டிக்கு Share பதிவுகள் இல்லை.</string>
+    <string name="admin_collection_kaadhal">காதல் திருக்குறள்</string>
+    <string name="admin_collection_thiruvalluvar">திருவள்ளுவர் திருக்குறள்</string>
+    <string name="admin_kural_number_format">குறள் எண் %1$d</string>
+
+    <!-- Filters -->
+    <string name="admin_filter_title">வடிகட்டிகள் &amp; தேடல்</string>
+    <string name="admin_filter_today">இன்று</string>
+    <string name="admin_filter_yesterday">நேற்று</string>
+    <string name="admin_filter_7d">கடந்த 7 நாட்கள்</string>
+    <string name="admin_filter_30d">கடந்த 30 நாட்கள்</string>
+    <string name="admin_filter_custom">தனிப்பயன் தேதி</string>
+    <string name="admin_filter_start_date_hint">தொடக்கத் தேதி (YYYY-MM-DD)</string>
+    <string name="admin_filter_end_date_hint">முடிவுத் தேதி (YYYY-MM-DD)</string>
+    <string name="admin_filter_user_search">பயனர் பெயர் / USR குறியீடு தேடுக</string>
+    <string name="admin_filter_kural_search">குறள் எண் தேடுக (1–1330)</string>
+    <string name="admin_filter_type_all">அனைத்தும்</string>
+    <string name="admin_filter_type_copy">Copy மட்டும்</string>
+    <string name="admin_filter_type_share">Share மட்டும்</string>
+    <string name="admin_filter_type_auth">உள்நுழைவு / வெளியேறு</string>
+    <string name="admin_filter_clear">வடிகட்டியை அழி</string>
+    <string name="admin_filter_range_summary">காலம்: %1$s → %2$s</string>
+
+    <!-- Retention Policy Card -->
+    <string name="admin_retention_title">தரவு சேமிப்புக் கொள்கை &amp; தனியுரிமை</string>
+    <string name="admin_retention_subtitle">செயல்பாட்டுப் பதிவுகள் எத்தனை நாட்கள் சேமிக்கப்பட வேண்டும் என்பதை அமைக்கவும்.</string>
+    <string name="admin_retention_days_format">%1$d நாட்கள்</string>
+    <string name="admin_retention_show_names_label">பயனர் விருப்பப் பெயரைக் காட்டு (இயலும் போது)</string>
+    <string name="admin_retention_show_names_desc">நிறுத்தப்பட்டால் புனைப்பெயர் அடையாளக் குறியீடு (USR-XXXX) மட்டுமே காட்டப்படும்.</string>
+    <string name="admin_retention_save">கொள்கையைச் சேமி</string>
+    <string name="admin_retention_saved_msg">தரவு சேமிப்புக் கொள்கை புதுப்பிக்கப்பட்டது.</string>
 </resources>
+
+

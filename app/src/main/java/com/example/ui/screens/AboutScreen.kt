@@ -18,9 +18,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AutoStories
+import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Verified
+import androidx.compose.foundation.clickable
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -45,6 +47,9 @@ import androidx.compose.ui.unit.sp
 import com.example.BuildConfig
 import com.example.R
 import com.example.ui.components.palmLeafScrollGrain
+import com.example.ui.i18n.LocalAppLanguage
+import com.example.ui.i18n.LocalAppUiStrings
+import com.example.ui.i18n.serifFontFamilyFor
 import com.example.ui.theme.LocalOlaichuvadiColors
 import com.example.ui.theme.TamilSerifFontFamily
 
@@ -52,9 +57,12 @@ import com.example.ui.theme.TamilSerifFontFamily
 @Composable
 fun AboutScreen(
     onBack: () -> Unit,
+    onOpenWebsite: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val olaColors = LocalOlaichuvadiColors.current
+    val uiStrings = LocalAppUiStrings.current
+    val appLanguage = LocalAppLanguage.current
 
     Scaffold(
         modifier = modifier
@@ -65,8 +73,8 @@ fun AboutScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = stringResource(R.string.about_title),
-                        fontFamily = TamilSerifFontFamily,
+                        text = uiStrings.aboutTitle,
+                        fontFamily = serifFontFamilyFor(appLanguage),
                         fontWeight = FontWeight.Bold,
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.primary
@@ -79,7 +87,7 @@ fun AboutScreen(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.action_back),
+                            contentDescription = uiStrings.actionBack,
                             tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
@@ -127,8 +135,8 @@ fun AboutScreen(
                         }
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = stringResource(R.string.about_project_name),
-                            fontFamily = TamilSerifFontFamily,
+                            text = uiStrings.aboutProjectName,
+                            fontFamily = serifFontFamilyFor(appLanguage),
                             fontWeight = FontWeight.Bold,
                             fontSize = 26.sp,
                             color = MaterialTheme.colorScheme.primary
@@ -139,8 +147,8 @@ fun AboutScreen(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = stringResource(
-                                R.string.about_version_value,
+                            text = String.format(
+                                uiStrings.aboutVersionValueFormat,
                                 BuildConfig.VERSION_NAME,
                                 BuildConfig.VERSION_CODE
                             ),
@@ -167,8 +175,8 @@ fun AboutScreen(
                     ) {
                         AboutDetailRow(
                             icon = Icons.Filled.AutoStories,
-                            label = stringResource(R.string.about_project_label),
-                            value = stringResource(R.string.about_project_name)
+                            label = uiStrings.aboutProjectLabel,
+                            value = uiStrings.aboutProjectName
                         )
                         HorizontalDivider(
                             modifier = Modifier.padding(horizontal = 16.dp),
@@ -176,7 +184,7 @@ fun AboutScreen(
                         )
                         AboutDetailRow(
                             icon = Icons.Filled.Person,
-                            label = stringResource(R.string.about_creator_label),
+                            label = uiStrings.aboutCreatorLabel,
                             value = stringResource(R.string.about_creator_value)
                         )
                         HorizontalDivider(
@@ -185,8 +193,20 @@ fun AboutScreen(
                         )
                         AboutDetailRow(
                             icon = Icons.Filled.LocationOn,
-                            label = stringResource(R.string.about_location_label),
-                            value = stringResource(R.string.about_location_value)
+                            label = uiStrings.aboutLocationLabel,
+                            value = "${stringResource(R.string.about_location_value)}\n${stringResource(R.string.website_attribution_location_en)}"
+                        )
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            color = olaColors.hairline.copy(alpha = 0.7f)
+                        )
+                        AboutDetailRow(
+                            icon = Icons.Filled.Language,
+                            label = uiStrings.aboutOfficialWebsiteLabel,
+                            value = stringResource(R.string.official_website_url),
+                            actionHint = uiStrings.aboutOpenWebsiteAction,
+                            onClick = onOpenWebsite,
+                            modifier = Modifier.testTag("about_official_website_row")
                         )
                         HorizontalDivider(
                             modifier = Modifier.padding(horizontal = 16.dp),
@@ -194,9 +214,9 @@ fun AboutScreen(
                         )
                         AboutDetailRow(
                             icon = Icons.Filled.Verified,
-                            label = stringResource(R.string.about_version_label),
-                            value = stringResource(
-                                R.string.about_version_value,
+                            label = uiStrings.aboutVersionLabel,
+                            value = String.format(
+                                uiStrings.aboutVersionValueFormat,
                                 BuildConfig.VERSION_NAME,
                                 BuildConfig.VERSION_CODE
                             )
@@ -221,20 +241,20 @@ fun AboutScreen(
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Text(
-                            text = stringResource(R.string.about_credits_title),
-                            fontFamily = TamilSerifFontFamily,
+                            text = uiStrings.aboutCreditsTitle,
+                            fontFamily = serifFontFamilyFor(appLanguage),
                             fontWeight = FontWeight.Bold,
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.primary
                         )
                         Text(
-                            text = stringResource(R.string.about_copyright),
+                            text = stringResource(R.string.website_attribution_copyright),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = stringResource(R.string.about_credits_body),
+                            text = uiStrings.aboutCreditsBody,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             lineHeight = 20.sp
@@ -250,12 +270,23 @@ fun AboutScreen(
 private fun AboutDetailRow(
     icon: ImageVector,
     label: String,
-    value: String
+    value: String,
+    actionHint: String? = null,
+    onClick: (() -> Unit)? = null,
+    modifier: Modifier = Modifier
 ) {
-    Row(
-        modifier = Modifier
+    val rowModifier = if (onClick != null) {
+        modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 14.dp),
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 14.dp)
+    } else {
+        modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 14.dp)
+    }
+    Row(
+        modifier = rowModifier,
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -279,6 +310,16 @@ private fun AboutDetailRow(
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface
             )
+            if (!actionHint.isNullOrBlank()) {
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = actionHint,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
         }
     }
 }
+

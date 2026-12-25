@@ -27,11 +27,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.data.AppLanguage
 import com.example.data.KuralCollection
 import com.example.data.KuralEntity
+import com.example.data.TranslationStatus
 import com.example.ui.components.CollectionSelectorBar
 import com.example.ui.components.OpenKuralListItem
 import com.example.ui.components.palmLeafScrollGrain
+import com.example.ui.i18n.LocalAppUiStrings
+import com.example.ui.i18n.serifFontFamilyFor
 import com.example.ui.theme.LocalOlaichuvadiColors
 import com.example.ui.theme.TamilSerifFontFamily
 
@@ -44,9 +48,12 @@ fun FavouritesScreen(
     onOpenKural: (KuralCollection, Int) -> Unit,
     onToggleFavourite: (KuralEntity) -> Unit,
     onShareImage: (KuralEntity) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    selectedLanguage: AppLanguage = AppLanguage.TAMIL,
+    translationStatusFor: (KuralEntity) -> TranslationStatus = { TranslationStatus.OriginalTamil }
 ) {
     val olaColors = LocalOlaichuvadiColors.current
+    val uiStrings = LocalAppUiStrings.current
 
     Box(
         modifier = modifier
@@ -62,8 +69,8 @@ fun FavouritesScreen(
                 .padding(top = 12.dp)
         ) {
             Text(
-                text = stringResource(R.string.nav_favourites),
-                fontFamily = TamilSerifFontFamily,
+                text = uiStrings.navFavourites,
+                fontFamily = serifFontFamilyFor(selectedLanguage),
                 fontWeight = FontWeight.Bold,
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.primary,
@@ -102,8 +109,8 @@ fun FavouritesScreen(
                     )
                     Spacer(modifier = Modifier.height(14.dp))
                     Text(
-                        text = stringResource(R.string.favourites_empty_title),
-                        fontFamily = TamilSerifFontFamily,
+                        text = uiStrings.favouritesEmptyTitle,
+                        fontFamily = serifFontFamilyFor(selectedLanguage),
                         fontWeight = FontWeight.Bold,
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -111,7 +118,7 @@ fun FavouritesScreen(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = stringResource(R.string.favourites_empty_desc),
+                        text = uiStrings.favouritesEmptyDesc,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center
@@ -131,7 +138,9 @@ fun FavouritesScreen(
                             kural = kural,
                             onReadClick = { onOpenKural(kural.collection, kural.kuralNumber) },
                             onToggleFavourite = { onToggleFavourite(kural) },
-                            onShareImage = { onShareImage(kural) }
+                            onShareImage = { onShareImage(kural) },
+                            selectedLanguage = selectedLanguage,
+                            translationStatus = translationStatusFor(kural)
                         )
                     }
                 }

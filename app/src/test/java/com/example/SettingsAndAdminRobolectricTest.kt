@@ -3,10 +3,12 @@ package com.example
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import com.example.analytics.ADMIN_EMAIL
 import com.example.analytics.AdminAccessEvaluator
@@ -186,22 +188,31 @@ class SettingsAndAdminRobolectricTest {
     }
 
     @Test
-    fun settingsScreen_hasAboutAndAdminAndNoPrivacyMenu() {
+    fun settingsScreen_hasLanguageFontThemeAboutPrivacyWebsiteAndAdmin() {
         composeRule.setContent {
             KaadhalOlaichuvadiTheme {
                 SettingsScreen(
                     adminAccessState = AdminAccessState.SignedOut,
                     onBack = {},
                     onOpenAbout = {},
-                    onOpenAdminDashboard = {}
+                    onOpenAdminDashboard = {},
+                    onOpenPrivacyPolicy = {},
+                    onOpenWebsite = {}
                 )
             }
         }
 
+        composeRule.onNodeWithTag("settings_language_item").assertIsDisplayed()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("settings_creator_card"))
+        composeRule.onNodeWithTag("settings_creator_card").assertIsDisplayed()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("settings_about_item"))
         composeRule.onNodeWithTag("settings_about_item").assertIsDisplayed()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("settings_privacy_policy_item"))
+        composeRule.onNodeWithTag("settings_privacy_policy_item").assertIsDisplayed()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("settings_official_website_item"))
+        composeRule.onNodeWithTag("settings_official_website_item").assertIsDisplayed()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("settings_admin_item"))
         composeRule.onNodeWithTag("settings_admin_item").assertIsDisplayed()
-        assertEquals(0, composeRule.onAllNodesWithText("தனியுரிமை", substring = true).fetchSemanticsNodes().size)
-        assertEquals(0, composeRule.onAllNodesWithText("Privacy", substring = true, ignoreCase = true).fetchSemanticsNodes().size)
     }
 
     @Test
@@ -228,7 +239,7 @@ class SettingsAndAdminRobolectricTest {
     }
 
     @Test
-    fun adminDashboardScreen_deniesNormalUserAndHidesAllMetrics() {
+    fun adminDashboardScreen_nonOwnerShowsKaadhalInfoWithoutAdminDetailsOrFakeUpdates() {
         composeRule.setContent {
             KaadhalOlaichuvadiTheme {
                 AdminDashboardScreen(
@@ -242,19 +253,31 @@ class SettingsAndAdminRobolectricTest {
                     onBack = {},
                     onGoogleSignIn = {},
                     onSignOut = {},
-                    onRefresh = {}
+                    onRefresh = {},
+                    announcements = emptyList()
                 )
             }
         }
 
-        composeRule.onNodeWithTag("admin_access_denied").assertIsDisplayed()
-        composeRule.onNodeWithText("reader@example.com", substring = true).assertIsDisplayed()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("admin_non_admin_info_view").assertIsDisplayed()
+        composeRule.onNodeWithText("செயலியின் நோக்கம்", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("முக்கியச் சிறப்புகள்", substring = true).assertIsDisplayed()
+        assertEquals(0, composeRule.onAllNodes(hasTestTag("non_admin_updates_card")).fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithText("புதிய அறிவிப்புகள்", substring = true).fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithText("reader@example.com", substring = true).fetchSemanticsNodes().size)
         assertEquals(0, composeRule.onAllNodesWithText("DAU", substring = true).fetchSemanticsNodes().size)
         assertEquals(0, composeRule.onAllNodesWithText("first_open", substring = true).fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithText("நிர்வாகக் கட்டுப்பாட்டுப் பலகை", substring = true).fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithText("APK", substring = true, ignoreCase = true).fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithText("அணுகல் மறுக்கப்பட்டது", substring = true).fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodes(hasTestTag("admin_owner_install_card")).fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodes(hasTestTag("admin_back_button")).fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodes(hasTestTag("admin_signout_button")).fetchSemanticsNodes().size)
     }
 
     @Test
-    fun adminDashboardScreen_showsGoogleSignInWhenSignedOut() {
+    fun adminDashboardScreen_showsNeutralGoogleSignInWithoutAdminDetailsWhenSignedOut() {
         composeRule.setContent {
             KaadhalOlaichuvadiTheme {
                 AdminDashboardScreen(
@@ -270,12 +293,20 @@ class SettingsAndAdminRobolectricTest {
             }
         }
 
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("admin_signed_out_view").assertIsDisplayed()
         composeRule.onNodeWithTag("admin_google_signin_button").assertIsDisplayed()
+        composeRule.onNodeWithTag("admin_signed_out_back_button").assertIsDisplayed()
+        assertEquals(0, composeRule.onAllNodes(hasTestTag("admin_owner_install_card")).fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithText("DAU", substring = true).fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithText("Firebase Analytics", substring = true).fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithText("நிர்வாகக் கட்டுப்பாட்டுப் பலகை", substring = true).fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithText("APK", substring = true, ignoreCase = true).fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithText(ADMIN_EMAIL, substring = true, ignoreCase = true).fetchSemanticsNodes().size)
     }
 
     @Test
-    fun adminDashboardScreen_authorizedShowsRealMetricsAndHistoricalNotice() {
+    fun adminDashboardScreen_authorizedShowsRealMetricsAndOwnerInstallCard() {
         val stats = AnalyticsStatsCalculator.compute(
             records = listOf(
                 AnalyticsInstallRecord(
@@ -308,8 +339,86 @@ class SettingsAndAdminRobolectricTest {
             }
         }
 
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("admin_authorized_dashboard").assertIsDisplayed()
+        composeRule.onNodeWithTag("admin_owner_install_card").assertIsDisplayed()
         composeRule.onNodeWithText(ADMIN_EMAIL, substring = true).assertIsDisplayed()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("DAU", substring = true))
         composeRule.onNodeWithText("DAU", substring = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun settingsScreen_signedOutShowsLoginOption() {
+        var signInClicked = false
+        composeRule.setContent {
+            KaadhalOlaichuvadiTheme {
+                SettingsScreen(
+                    adminAccessState = AdminAccessState.SignedOut,
+                    onBack = {},
+                    onOpenAbout = {},
+                    onOpenAdminDashboard = {},
+                    isUserSignedIn = false,
+                    onSignIn = { signInClicked = true }
+                )
+            }
+        }
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("settings_signin_button"))
+        composeRule.onNodeWithTag("settings_signin_button").assertIsDisplayed().performClick()
+        assertTrue(signInClicked)
+        assertEquals(0, composeRule.onAllNodes(hasTestTag("settings_logout_button")).fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodes(hasTestTag("settings_account_admin_badge")).fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun settingsScreen_ordinaryUserLogoutEndsSessionWithoutAdminBadge() {
+        var logoutConfirmed = false
+        composeRule.setContent {
+            KaadhalOlaichuvadiTheme {
+                SettingsScreen(
+                    adminAccessState = AdminAccessState.Unauthorized("reader@example.com", true),
+                    onBack = {},
+                    onOpenAbout = {},
+                    onOpenAdminDashboard = {},
+                    isUserSignedIn = true,
+                    currentUserLabel = "USR-1234",
+                    onSignOut = { logoutConfirmed = true }
+                )
+            }
+        }
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("settings_logout_button"))
+        assertEquals(0, composeRule.onAllNodes(hasTestTag("settings_account_admin_badge")).fetchSemanticsNodes().size)
+        composeRule.onNodeWithText("வெளியேறு").assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_logout_button").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("உங்கள் கணக்கிலிருந்து வெளியேறவா?").assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_logout_confirm_button").performClick()
+        assertTrue(logoutConfirmed)
+    }
+
+    @Test
+    fun settingsScreen_adminShowsAdminBadgeAndAdminLogoutFlow() {
+        var logoutConfirmed = false
+        composeRule.setContent {
+            KaadhalOlaichuvadiTheme {
+                SettingsScreen(
+                    adminAccessState = AdminAccessState.Authorized(ADMIN_EMAIL),
+                    onBack = {},
+                    onOpenAbout = {},
+                    onOpenAdminDashboard = {},
+                    isUserSignedIn = true,
+                    currentUserLabel = "Owner (USR-ADMIN)",
+                    onSignOut = { logoutConfirmed = true }
+                )
+            }
+        }
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("settings_account_admin_badge"))
+        composeRule.onNodeWithTag("settings_account_admin_badge").assertIsDisplayed()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("settings_logout_button"))
+        composeRule.onNodeWithText("நிர்வாகி வெளியேறு").assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_logout_button").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("நிர்வாகி கணக்கிலிருந்து வெளியேறவா?").assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_logout_confirm_button").performClick()
+        assertTrue(logoutConfirmed)
     }
 }

@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -25,12 +27,12 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -40,24 +42,40 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
+import com.example.data.AppLanguage
 import com.example.data.KuralCollection
 import com.example.data.KuralEntity
 import com.example.data.KuralSection
+import com.example.data.TranslationStatus
 import com.example.ui.components.AuthenticSealPill
 import com.example.ui.components.CollectionSelectorBar
 import com.example.ui.components.palmLeafScrollGrain
 import com.example.ui.components.sectionIcon
+import com.example.ui.i18n.LocalAppLanguage
+import com.example.ui.i18n.LocalAppUiStrings
+import com.example.ui.i18n.collectionLocalizedBadge
+import com.example.ui.i18n.collectionLocalizedTitle
+import com.example.ui.i18n.sansFontFamilyFor
+import com.example.ui.i18n.sectionLocalizedSubtitle
+import com.example.ui.i18n.sectionLocalizedTitle
+import com.example.ui.i18n.serifFontFamilyFor
 import com.example.ui.theme.LocalOlaichuvadiColors
 import com.example.ui.theme.TamilSerifFontFamily
 
@@ -74,15 +92,28 @@ fun HomeScreen(
     onShareDailyImage: (KuralEntity) -> Unit,
     modifier: Modifier = Modifier,
     isLoadingDaily: Boolean = false,
-    onOpenSettings: () -> Unit = {}
+    onOpenSettings: () -> Unit = {},
+    onOpenWebsite: () -> Unit = {},
+    selectedLanguage: AppLanguage = AppLanguage.TAMIL,
+    dailyTranslationStatus: TranslationStatus = TranslationStatus.OriginalTamil
 ) {
+    val olaColors = LocalOlaichuvadiColors.current
+    val uiStrings = LocalAppUiStrings.current
     BoxWithConstraints(
         modifier = modifier
             .fillMaxSize()
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(
+                        olaColors.screenGradientTop,
+                        olaColors.screenGradientMid,
+                        olaColors.screenGradientBottom
+                    )
+                )
+            )
             .palmLeafScrollGrain()
     ) {
         val columns = if (maxWidth >= 680.dp) 4 else 2
-        val olaColors = LocalOlaichuvadiColors.current
         val activeSections = remember(activeCollection) {
             KuralSection.sectionsFor(activeCollection)
         }
@@ -93,7 +124,7 @@ fun HomeScreen(
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp)
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             item(key = "hero", contentType = "hero") {
                 ModernEditorialHeroHeader(
@@ -107,15 +138,13 @@ fun HomeScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 20.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                        .padding(horizontal = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text(
-                        text = stringResource(R.string.label_collections_heading),
-                        fontFamily = TamilSerifFontFamily,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.Bold
+                    OrnamentalSectionHeading(
+                        title = uiStrings.collectionsHeading,
+                        accentStart = olaColors.magenta,
+                        accentEnd = olaColors.goldLeaf
                     )
                     CollectionSelectorBar(
                         activeCollection = activeCollection,
@@ -131,7 +160,9 @@ fun HomeScreen(
                         kural = dailyKural,
                         onOpenKural = { onOpenKural(dailyKural.collection, dailyKural.kuralNumber) },
                         onToggleFavourite = { onToggleFavourite(dailyKural) },
-                        onShareImage = { onShareDailyImage(dailyKural) }
+                        onShareImage = { onShareDailyImage(dailyKural) },
+                        selectedLanguage = selectedLanguage,
+                        translationStatus = dailyTranslationStatus
                     )
                 }
             } else if (isLoadingDaily) {
@@ -145,12 +176,12 @@ fun HomeScreen(
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         CircularProgressIndicator(
-                            color = MaterialTheme.colorScheme.primary,
+                            color = olaColors.magenta,
                             strokeWidth = 2.5.dp,
                             modifier = Modifier.size(22.dp)
                         )
                         Text(
-                            text = stringResource(R.string.search_loading),
+                            text = uiStrings.searchLoading,
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -158,29 +189,39 @@ fun HomeScreen(
                 }
             }
 
+            // Prominent Official Website WebView entry on Home Screen (no login required)
+            item(key = "read_online_website", contentType = "read_online_website") {
+                ReadOnlineWebsiteCard(
+                    onOpenWebsite = onOpenWebsite,
+                    modifier = Modifier.padding(horizontal = 18.dp)
+                )
+            }
+
             item(key = "sections_header", contentType = "sections_header") {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 20.dp)
+                        .padding(horizontal = 18.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Text(
-                        text = if (activeCollection == KuralCollection.ORIGINAL_KAADHAL) {
-                            stringResource(R.string.label_sections_title)
+                    OrnamentalSectionHeading(
+                        title = if (activeCollection == KuralCollection.ORIGINAL_KAADHAL) {
+                            uiStrings.sectionsTitleOriginal
                         } else {
-                            stringResource(R.string.label_classic_sections_title)
+                            uiStrings.sectionsTitleClassic
                         },
-                        fontFamily = TamilSerifFontFamily,
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.Bold
+                        accentStart = if (activeCollection == KuralCollection.ORIGINAL_KAADHAL) {
+                            olaColors.magenta
+                        } else {
+                            olaColors.royalBlue
+                        },
+                        accentEnd = olaColors.emerald
                     )
-                    Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = if (activeCollection == KuralCollection.ORIGINAL_KAADHAL) {
-                            stringResource(R.string.label_sections_subtitle)
+                            uiStrings.sectionsSubtitleOriginal
                         } else {
-                            stringResource(R.string.label_classic_sections_subtitle)
+                            uiStrings.sectionsSubtitleClassic
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -194,38 +235,62 @@ fun HomeScreen(
                 contentType = { "section_row" }
             ) { rowIndex ->
                 val rowSections = rows[rowIndex]
-                Column(
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 20.dp)
+                        .padding(horizontal = 18.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(18.dp)
-                    ) {
-                        rowSections.forEach { section ->
-                            OpenSectionEntry(
-                                section = section,
-                                kuralCount = sectionCounts[section.id] ?: 0,
-                                onClick = { onOpenSection(section) },
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
-                        repeat(columns - rowSections.size) {
-                            Spacer(modifier = Modifier.weight(1f))
-                        }
+                    rowSections.forEachIndexed { colIndex, section ->
+                        val colorIndex = rowIndex * columns + colIndex
+                        OpenSectionEntry(
+                            section = section,
+                            kuralCount = sectionCounts[section.id] ?: 0,
+                            paletteIndex = colorIndex,
+                            onClick = { onOpenSection(section) },
+                            modifier = Modifier.weight(1f)
+                        )
                     }
-                    Spacer(modifier = Modifier.height(14.dp))
-                    HorizontalDivider(
-                        thickness = 1.dp,
-                        color = olaColors.hairline.copy(alpha = 0.55f)
-                    )
+                    repeat(columns - rowSections.size) {
+                        Spacer(modifier = Modifier.weight(1f))
+                    }
                 }
             }
 
             item(key = "bottom_spacer", contentType = "spacer") {
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(10.dp))
             }
+        }
+    }
+}
+
+@Composable
+private fun OrnamentalSectionHeading(
+    title: String,
+    accentStart: Color,
+    accentEnd: Color
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .width(4.dp)
+                .height(22.dp)
+                .clip(RoundedCornerShape(50))
+                .background(Brush.verticalGradient(listOf(accentStart, accentEnd)))
+        )
+        Text(
+            text = title,
+            fontFamily = TamilSerifFontFamily,
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onBackground,
+            fontWeight = FontWeight.Bold
+        )
+        Canvas(modifier = Modifier.size(12.dp)) {
+            drawCircle(color = accentEnd.copy(alpha = 0.85f), radius = size.minDimension * 0.28f)
+            drawCircle(color = accentStart.copy(alpha = 0.45f), radius = size.minDimension * 0.46f)
         }
     }
 }
@@ -235,87 +300,148 @@ private fun ModernEditorialHeroHeader(
     activeCollection: KuralCollection,
     onOpenSettings: () -> Unit
 ) {
-    val bgColor = MaterialTheme.colorScheme.background
-    Box(
+    val olaColors = LocalOlaichuvadiColors.current
+    val uiStrings = LocalAppUiStrings.current
+    val appLanguage = LocalAppLanguage.current
+    val heroShape = RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp)
+    val badgeGradient = if (activeCollection == KuralCollection.ORIGINAL_KAADHAL) {
+        Brush.horizontalGradient(listOf(Color(0xFFC2185B), Color(0xFF7B1FA2), Color(0xFFEC407A)))
+    } else {
+        Brush.horizontalGradient(listOf(Color(0xFF1A36A8), Color(0xFF0A8754)))
+    }
+
+    Surface(
+        shape = heroShape,
+        shadowElevation = 10.dp,
+        color = Color(0xFF1A0933),
+        border = BorderStroke(
+            width = 1.dp,
+            brush = Brush.horizontalGradient(
+                listOf(
+                    olaColors.goldBright.copy(alpha = 0.25f),
+                    olaColors.goldBright.copy(alpha = 0.75f),
+                    olaColors.rosePink.copy(alpha = 0.55f)
+                )
+            )
+        ),
         modifier = Modifier
             .fillMaxWidth()
-            .height(226.dp)
+            .height(206.dp)
             .testTag("home_hero_card")
     ) {
-        Image(
-            painter = painterResource(id = R.drawable.img_palm_hero),
-            contentDescription = stringResource(R.string.cd_hero_banner),
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        0.0f to Color(0x55221208),
-                        0.55f to Color(0x9926140A),
-                        0.88f to bgColor.copy(alpha = 0.92f),
-                        1.0f to bgColor
+        Box(modifier = Modifier.fillMaxSize()) {
+            Image(
+                painter = painterResource(id = R.drawable.img_colorful_hero_palm_1798122377871),
+                contentDescription = uiStrings.cdHeroBanner,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.verticalGradient(
+                            0.0f to Color(0x44190838),
+                            0.42f to Color(0x552E0D57),
+                            0.74f to Color(0xB8200B42),
+                            1.0f to Color(0xEA16072D)
+                        )
+                    )
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.horizontalGradient(
+                            0.0f to Color(0x991E0B42),
+                            0.55f to Color(0x336A1B9A),
+                            1.0f to Color.Transparent
+                        )
+                    )
+            )
+
+            IconButton(
+                onClick = onOpenSettings,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .statusBarsPadding()
+                    .padding(top = 8.dp, end = 12.dp)
+                    .testTag("home_settings_button")
+            ) {
+                Surface(
+                    shape = CircleShape,
+                    color = Color(0x99280E4D),
+                    border = BorderStroke(1.dp, olaColors.goldBright.copy(alpha = 0.75f))
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Settings,
+                        contentDescription = uiStrings.settingsTitle,
+                        tint = Color(0xFFFFF3CC),
+                        modifier = Modifier
+                            .padding(8.dp)
+                            .size(22.dp)
+                    )
+                }
+            }
+
+            Column(
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .statusBarsPadding()
+                    .padding(horizontal = 18.dp, vertical = 14.dp)
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = Color.Transparent,
+                    border = BorderStroke(1.dp, Color(0x99F7C948)),
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .background(badgeGradient)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.AutoAwesome,
+                            contentDescription = null,
+                            tint = Color(0xFFFFE082),
+                            modifier = Modifier.size(13.dp)
+                        )
+                        Text(
+                            text = collectionLocalizedTitle(activeCollection, uiStrings),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = uiStrings.appName,
+                    style = TextStyle(
+                        fontFamily = serifFontFamilyFor(appLanguage),
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 27.sp,
+                        lineHeight = 34.sp,
+                        color = Color(0xFFFFF8EC),
+                        shadow = Shadow(
+                            color = Color(0xB8F7C948),
+                            offset = Offset(0f, 1.5f),
+                            blurRadius = 14f
+                        )
                     )
                 )
-        )
-
-        IconButton(
-            onClick = onOpenSettings,
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .statusBarsPadding()
-                .padding(top = 8.dp, end = 12.dp)
-                .testTag("home_settings_button")
-        ) {
-            Surface(
-                shape = CircleShape,
-                color = Color(0x8826140A)
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.Settings,
-                    contentDescription = stringResource(R.string.nav_settings),
-                    tint = Color.White,
-                    modifier = Modifier
-                        .padding(8.dp)
-                        .size(22.dp)
-                )
-            }
-        }
-
-        Column(
-            modifier = Modifier
-                .align(Alignment.BottomStart)
-                .statusBarsPadding()
-                .padding(horizontal = 20.dp, vertical = 14.dp)
-        ) {
-            Surface(
-                shape = RoundedCornerShape(50),
-                color = MaterialTheme.colorScheme.primary
-            ) {
+                Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = activeCollection.tamilTitle,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onPrimary,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                    text = uiStrings.appSubtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color(0xFFF3DCF8),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = stringResource(R.string.app_name),
-                fontFamily = TamilSerifFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 28.sp,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-            Spacer(modifier = Modifier.height(2.dp))
-            Text(
-                text = stringResource(R.string.app_subtitle),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
         }
     }
 }
@@ -325,213 +451,495 @@ private fun OpenDailyKuralSection(
     kural: KuralEntity,
     onOpenKural: () -> Unit,
     onToggleFavourite: () -> Unit,
-    onShareImage: () -> Unit
+    onShareImage: () -> Unit,
+    selectedLanguage: AppLanguage = AppLanguage.TAMIL,
+    translationStatus: TranslationStatus = TranslationStatus.OriginalTamil
 ) {
     val section = KuralSection.fromId(kural.sectionId)
     val olaColors = LocalOlaichuvadiColors.current
-    val sealText = if (kural.collection == KuralCollection.ORIGINAL_KAADHAL) {
-        stringResource(R.string.collection_original_badge)
-    } else {
-        stringResource(R.string.collection_thiruvalluvar_badge)
-    }
+    val uiStrings = LocalAppUiStrings.current
+    val availableEntry = (translationStatus as? TranslationStatus.Available)?.entry
+    val displayLine1 = availableEntry?.line1?.takeIf { it.isNotBlank() } ?: kural.line1
+    val displayLine2 = availableEntry?.line2?.takeIf { it.isNotBlank() } ?: kural.line2
+    val displayMeaning = availableEntry?.meaning?.takeIf { it.isNotBlank() } ?: kural.meaning
+    val isTranslated = availableEntry != null
+    val verseFont = if (isTranslated) serifFontFamilyFor(selectedLanguage) else TamilSerifFontFamily
+    val bodyFont = if (isTranslated) sansFontFamilyFor(selectedLanguage) else TamilSerifFontFamily
+    val textDirection = if (isTranslated && selectedLanguage.isRtl) TextDirection.ContentOrRtl else TextDirection.Ltr
+    val textAlign = if (isTranslated && selectedLanguage.isRtl) TextAlign.End else TextAlign.Start
+    val meaningLabel = uiStrings.meaningLabel
+    val sealText = collectionLocalizedBadge(kural.collection, uiStrings)
+    val palmGradient = Brush.verticalGradient(
+        colors = listOf(
+            olaColors.dailyPalmTop,
+            olaColors.dailyPalmMid,
+            olaColors.dailyPalmBottom
+        )
+    )
+    val actionGradient = Brush.horizontalGradient(
+        colors = listOf(Color(0xFF2541B2), Color(0xFF6A1B9A), Color(0xFFC2185B))
+    )
 
-    Column(
+    Surface(
+        shape = RoundedCornerShape(26.dp),
+        color = Color.Transparent,
+        shadowElevation = 9.dp,
+        border = BorderStroke(
+            width = 1.8.dp,
+            brush = Brush.linearGradient(
+                listOf(
+                    olaColors.goldBright,
+                    Color(0xFFD4A017),
+                    olaColors.magenta.copy(alpha = 0.72f),
+                    olaColors.goldBright
+                )
+            )
+        ),
         modifier = Modifier
             .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .background(palmGradient)
             .clickable(onClick = onOpenKural)
-            .padding(horizontal = 20.dp)
             .testTag("daily_kural_card")
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.AutoAwesome,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.secondary,
-                    modifier = Modifier.size(20.dp)
-                )
-                Text(
-                    text = stringResource(R.string.label_daily_kural),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-            AuthenticSealPill(text = sealText)
-        }
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Text(
-            text = "${stringResource(R.string.label_kural_number_prefix)}: ${kural.kuralNumber}  •  ${section.tamilTitle}",
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.secondary
-        )
-
-        Spacer(modifier = Modifier.height(10.dp))
-
-        HorizontalDivider(thickness = 1.dp, color = olaColors.hairline)
-
-        Spacer(modifier = Modifier.height(14.dp))
-
-        Text(
-            text = "${kural.line1}\n${kural.line2}",
-            fontFamily = TamilSerifFontFamily,
-            fontWeight = FontWeight.Bold,
-            fontSize = 18.sp,
-            lineHeight = 30.sp,
-            color = MaterialTheme.colorScheme.onSurface
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        Text(
-            text = "${stringResource(R.string.label_meaning_heading)}: ${kural.meaning}",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 3,
-            overflow = TextOverflow.Ellipsis
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(
-                    onClick = onToggleFavourite,
-                    modifier = Modifier.testTag("daily_fav_button")
-                ) {
-                    Icon(
-                        imageVector = if (kural.isFavourite) {
-                            Icons.Filled.Favorite
-                        } else {
-                            Icons.Filled.FavoriteBorder
-                        },
-                        contentDescription = stringResource(R.string.action_add_favourite),
-                        tint = if (kural.isFavourite) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        },
-                        modifier = Modifier.size(22.dp)
+        Box(modifier = Modifier.fillMaxWidth()) {
+            // Subtle golden palm-leaf lines & ornamental floral corner dots
+            Canvas(modifier = Modifier.matchParentSize()) {
+                val fiberColor = if (olaColors.isDark) Color(0x1CF7C948) else Color(0x1FB8860B)
+                val step = 20.dp.toPx()
+                var y = step
+                while (y < size.height) {
+                    drawLine(
+                        color = fiberColor,
+                        start = Offset(12.dp.toPx(), y),
+                        end = Offset(size.width - 12.dp.toPx(), y),
+                        strokeWidth = 1.dp.toPx()
                     )
+                    y += step
                 }
-                IconButton(
-                    onClick = onShareImage,
-                    modifier = Modifier.testTag("daily_share_button")
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.Share,
-                        contentDescription = stringResource(R.string.action_share_image),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(21.dp)
-                    )
+                val dotColor = olaColors.goldLeaf.copy(alpha = 0.65f)
+                val roseDot = olaColors.magenta.copy(alpha = 0.48f)
+                val inset = 10.dp.toPx()
+                val corners = listOf(
+                    Offset(inset, inset),
+                    Offset(size.width - inset, inset),
+                    Offset(inset, size.height - inset),
+                    Offset(size.width - inset, size.height - inset)
+                )
+                corners.forEach { c ->
+                    drawCircle(color = dotColor, radius = 3.2.dp.toPx(), center = c)
+                    drawCircle(color = roseDot, radius = 1.5.dp.toPx(), center = c)
                 }
             }
 
-            Button(
-                onClick = onOpenKural,
-                shape = RoundedCornerShape(50),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.primary
-                ),
-                modifier = Modifier.testTag("daily_read_button")
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 18.dp, vertical = 14.dp)
             ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Surface(
+                            shape = CircleShape,
+                            color = Color(0x38D4A017),
+                            border = BorderStroke(1.dp, olaColors.goldLeaf.copy(alpha = 0.7f))
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.AutoAwesome,
+                                contentDescription = null,
+                                tint = if (olaColors.isDark) olaColors.goldBright else Color(0xFF9C6804),
+                                modifier = Modifier
+                                    .padding(5.dp)
+                                    .size(15.dp)
+                            )
+                        }
+                        Text(
+                            text = uiStrings.dailyKuralLabel,
+                            fontFamily = serifFontFamilyFor(selectedLanguage),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = olaColors.dailyPalmInk,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    AuthenticSealPill(text = sealText)
+                }
+
+                Spacer(modifier = Modifier.height(6.dp))
+
                 Text(
-                    text = stringResource(R.string.action_read_full),
-                    style = MaterialTheme.typography.labelLarge
+                    text = "${uiStrings.kuralNumberPrefix}: ${kural.kuralNumber}  •  ${sectionLocalizedTitle(section, selectedLanguage, availableEntry)}",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = if (olaColors.isDark) olaColors.rosePink else Color(0xFF8C1D50)
                 )
-                Spacer(modifier = Modifier.width(6.dp))
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp)
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                // Golden ornamental divider bar
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(1.5.dp)
+                        .background(
+                            Brush.horizontalGradient(
+                                listOf(
+                                    Color.Transparent,
+                                    olaColors.goldLeaf.copy(alpha = 0.85f),
+                                    olaColors.magenta.copy(alpha = 0.55f),
+                                    olaColors.goldLeaf.copy(alpha = 0.85f),
+                                    Color.Transparent
+                                )
+                            )
+                        )
                 )
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                if (translationStatus is TranslationStatus.NotAvailable) {
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.78f),
+                        modifier = Modifier
+                            .padding(bottom = 6.dp)
+                            .testTag("daily_translation_unavailable_badge")
+                    ) {
+                        Text(
+                            text = "${translationStatus.language.englishName}: ${uiStrings.translationUnavailableShort}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                        )
+                    }
+                }
+
+                Text(
+                    text = "$displayLine1\n$displayLine2",
+                    style = MaterialTheme.typography.titleMedium.copy(
+                        fontFamily = verseFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 17.5.sp,
+                        lineHeight = 28.sp,
+                        color = olaColors.dailyPalmInk,
+                        textDirection = textDirection
+                    ),
+                    textAlign = textAlign,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("daily_kural_verse")
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Text(
+                    text = "$meaningLabel: $displayMeaning",
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        fontFamily = bodyFont,
+                        textDirection = textDirection
+                    ),
+                    textAlign = textAlign,
+                    color = olaColors.dailyPalmSubInk,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("daily_kural_meaning")
+                )
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        IconButton(
+                            onClick = onToggleFavourite,
+                            modifier = Modifier.testTag("daily_fav_button")
+                        ) {
+                            Icon(
+                                imageVector = if (kural.isFavourite) {
+                                    Icons.Filled.Favorite
+                                } else {
+                                    Icons.Filled.FavoriteBorder
+                                },
+                                contentDescription = uiStrings.actionAddFavourite,
+                                tint = if (kural.isFavourite) {
+                                    Color(0xFFD81B60)
+                                } else {
+                                    olaColors.dailyPalmSubInk
+                                },
+                                modifier = Modifier.size(23.dp)
+                            )
+                        }
+                        IconButton(
+                            onClick = onShareImage,
+                            modifier = Modifier.testTag("daily_share_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Share,
+                                contentDescription = uiStrings.actionShareImage,
+                                tint = olaColors.dailyPalmSubInk,
+                                modifier = Modifier.size(21.dp)
+                            )
+                        }
+                    }
+
+                    Button(
+                        onClick = onOpenKural,
+                        shape = RoundedCornerShape(50),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color.Transparent,
+                            contentColor = Color.White
+                        ),
+                        contentPadding = PaddingValues(0.dp),
+                        modifier = Modifier.testTag("daily_read_button")
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(actionGradient)
+                                .padding(horizontal = 16.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = uiStrings.actionReadFull,
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                                contentDescription = null,
+                                tint = Color(0xFFFFE082),
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                    }
+                }
             }
         }
-
-        Spacer(modifier = Modifier.height(14.dp))
-        HorizontalDivider(thickness = 1.dp, color = olaColors.hairline)
     }
 }
+
+private data class SectionPalette(
+    val accent: Color,
+    val lightBg: Color,
+    val darkBg: Color
+)
 
 @Composable
 private fun OpenSectionEntry(
     section: KuralSection,
     kuralCount: Int,
+    paletteIndex: Int,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
+    val olaColors = LocalOlaichuvadiColors.current
+    val uiStrings = LocalAppUiStrings.current
+    val appLanguage = LocalAppLanguage.current
+    val palettes = listOf(
+        SectionPalette(Color(0xFFC2185B), Color(0xFFFCE4EC), Color(0xFF3C1232)), // Magenta / Rose
+        SectionPalette(Color(0xFF2541B2), Color(0xFFE3ECFF), Color(0xFF13224A)), // Royal Blue
+        SectionPalette(Color(0xFF0A8754), Color(0xFFD7F5E8), Color(0xFF0D352B)), // Emerald Green
+        SectionPalette(Color(0xFF6A1B9A), Color(0xFFF1E3FA), Color(0xFF2E124A)), // Deep Purple
+        SectionPalette(Color(0xFFB87907), Color(0xFFFFF3D1), Color(0xFF3D2A0D)), // Burnished Gold
+        SectionPalette(Color(0xFFD81B60), Color(0xFFFDE3EE), Color(0xFF421231))  // Pink
+    )
+    val palette = palettes[paletteIndex % palettes.size]
+    val cardBg = if (olaColors.isDark) {
+        Brush.linearGradient(listOf(palette.darkBg, Color(0xFF201038)))
+    } else {
+        Brush.linearGradient(listOf(palette.lightBg, Color.White))
+    }
+
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = Color.Transparent,
+        shadowElevation = if (olaColors.isDark) 4.dp else 2.dp,
+        border = BorderStroke(
+            width = 1.1.dp,
+            color = palette.accent.copy(alpha = if (olaColors.isDark) 0.55f else 0.30f)
+        ),
         modifier = modifier
+            .clip(RoundedCornerShape(20.dp))
+            .background(cardBg)
             .clickable(onClick = onClick)
-            .padding(vertical = 8.dp)
             .testTag("section_card_${section.id}")
     ) {
+        Column(modifier = Modifier.padding(14.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Surface(
+                    shape = CircleShape,
+                    color = palette.accent.copy(alpha = if (olaColors.isDark) 0.28f else 0.14f),
+                    border = BorderStroke(1.dp, palette.accent.copy(alpha = 0.45f))
+                ) {
+                    Icon(
+                        imageVector = sectionIcon(section),
+                        contentDescription = null,
+                        tint = if (olaColors.isDark) Color(0xFFFFF3E0) else palette.accent,
+                        modifier = Modifier
+                            .padding(9.dp)
+                            .size(20.dp)
+                    )
+                }
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = palette.accent.copy(alpha = if (olaColors.isDark) 0.35f else 0.12f)
+                ) {
+                    Text(
+                        text = String.format(uiStrings.kuralCountShortFormat, kuralCount),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = if (olaColors.isDark) Color(0xFFFFF3CC) else palette.accent,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Text(
+                text = sectionLocalizedTitle(section, appLanguage),
+                fontFamily = serifFontFamilyFor(appLanguage),
+                fontWeight = FontWeight.Bold,
+                fontSize = 17.sp,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            Text(
+                text = sectionLocalizedSubtitle(section, appLanguage),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                minLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+@Composable
+private fun ReadOnlineWebsiteCard(
+    onOpenWebsite: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val olaColors = LocalOlaichuvadiColors.current
+    val uiStrings = LocalAppUiStrings.current
+    val appLanguage = LocalAppLanguage.current
+    Surface(
+        onClick = onOpenWebsite,
+        shape = RoundedCornerShape(22.dp),
+        color = Color.Transparent,
+        shadowElevation = 6.dp,
+        border = BorderStroke(
+            width = 1.2.dp,
+            brush = Brush.horizontalGradient(
+                listOf(
+                    olaColors.goldBright.copy(alpha = 0.85f),
+                    olaColors.rosePink.copy(alpha = 0.65f),
+                    olaColors.emerald.copy(alpha = 0.75f)
+                )
+            )
+        ),
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(22.dp))
+            .background(
+                Brush.horizontalGradient(
+                    listOf(
+                        Color(0xFF1E3A8A),
+                        Color(0xFF4A148C),
+                        Color(0xFF0A7D50)
+                    )
+                )
+            )
+            .testTag("home_read_online_card")
+    ) {
         Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Surface(
                 shape = CircleShape,
-                color = MaterialTheme.colorScheme.primaryContainer
+                color = Color(0x33FFFFFF),
+                border = BorderStroke(1.dp, olaColors.goldBright.copy(alpha = 0.8f))
             ) {
                 Icon(
-                    imageVector = sectionIcon(section),
+                    imageVector = Icons.Filled.Language,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
+                    tint = Color(0xFFFFE082),
                     modifier = Modifier
                         .padding(9.dp)
                         .size(20.dp)
                 )
             }
-            Surface(
-                shape = RoundedCornerShape(50),
-                color = MaterialTheme.colorScheme.secondaryContainer
-            ) {
+
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "$kuralCount குறள்",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                    text = uiStrings.readOnlineTitle,
+                    fontFamily = serifFontFamilyFor(appLanguage),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp,
+                    color = Color.White,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = uiStrings.readOnlineSubtitle,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Medium,
+                    color = Color(0xFFE8DAF9),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
+
+            Surface(
+                shape = RoundedCornerShape(50),
+                color = olaColors.goldBright
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(
+                        text = uiStrings.readOnlineCta,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF281203)
+                    )
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                        contentDescription = null,
+                        tint = Color(0xFF281203),
+                        modifier = Modifier.size(14.dp)
+                    )
+                }
+            }
         }
-
-        Spacer(modifier = Modifier.height(10.dp))
-
-        Text(
-            text = section.tamilTitle,
-            fontFamily = TamilSerifFontFamily,
-            fontWeight = FontWeight.Bold,
-            fontSize = 18.sp,
-            color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-
-        Spacer(modifier = Modifier.height(4.dp))
-
-        Text(
-            text = section.poeticSubtitle,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 2,
-            minLines = 2,
-            overflow = TextOverflow.Ellipsis
-        )
     }
 }
+

@@ -1,0 +1,80 @@
+KAADHAL THIRUKKURAL (காதல் ஓலைச்சுவடி) — FINAL BUILD & DEPLOYMENT REPORT
+Generated: 2026-12-25 (UTC+08/build clock)
+
+========================================================================
+1. FRESH CLEAN DEBUG APK
+========================================================================
+Exact Path: release-artifacts/translation-manager-final-20261225/Kaadhal-Thirukkural-Final-Debug.apk
+Size: 36,989,457 bytes (36.99 MB decimal / 35.28 MiB binary)
+SHA-256: 8bd5481f942ef84863d375cb5a2a489e3390f642cbb501e0cb2f9f20cb23a07c
+Build Command: ./gradlew --no-configuration-cache :app:clean :app:assembleDebug (BUILD SUCCESSFUL)
+ZIP Integrity: PASSED (zipfile.testzip() = None)
+APK Signature (apksigner): VERIFIED
+  - APK Signature Scheme v2: true
+  - Signer DN: CN=Android Debug, O=Android, C=US
+  - Cert SHA-256: 4b8a522dddd891d6c894a15acd6379815c7565ed85f07c544535f3bb37aab795
+Package Metadata (aapt2):
+  - Application Label: காதல் ஓலைச்சுவடி
+  - Package ID: com.aistudio.kaadhalolai.tvmkqz
+  - versionName: 1.0
+  - versionCode: 1
+  - minSdkVersion: 24
+  - targetSdkVersion: 37
+DEX Verification (14 DEX files):
+  - AdminTranslationManagerScreen: classes10.dex, classes6.dex
+  - TranslationBatchManager: classes10.dex, classes6.dex
+  - TranslationGenerationStore: classes10.dex, classes6.dex
+  - TranslationQualityChecker: classes6.dex
+  - KuralAiTranslator: classes10.dex, classes6.dex
+  - admin_translations route: classes10.dex
+Original Tamil Datasets inside APK:
+  - assets/thirukkural_1330.json: PRESENT (1,330 verses, SHA-256 fec01a27efa9bb6409962511755cabbd2b9d4893ff21c31f93d3ad03f3c2c0f0)
+  - assets/original_kaadhal_1330.json: PRESENT (1,330 verses, SHA-256 b32c8fa98c49e2a67653c1f19138d237a5a2910f6bdb9b2e9d1d050cb6971cbd)
+Physical-Device Testing: NOT PERFORMED (no physical device or ADB available in build container)
+Bulk Translation Generation: NOT STARTED
+
+========================================================================
+2. COMPLETE SOURCE PROJECT ZIP
+========================================================================
+Exact Path: release-artifacts/translation-manager-final-20261225/Kaadhal-Thirukkural-Final-Source.zip
+Entry Count: 169
+Size: 5,761,851 bytes (5.49 MiB)
+SHA-256: d62c757f262bad039d4bfc68d491e1bffeaad951f34ce2c0a68f256f49e19e52
+ZIP Integrity: PASSED (zipfile.testzip() = None)
+Forbidden Files (keystores, .env, local.properties, *.jks, *.apk): 0
+Includes: All Android source, Translation Manager files, tests, Gradle files, assets, both 1,330-verse datasets, Firebase config/rules, scripts.
+
+========================================================================
+3. EXISTING OFFICIAL WEBSITE INTEGRATION & BUNDLE
+========================================================================
+Official Website URL: https://ancient-mountain-5bb4.govindharaj716.workers.dev/ (HTTP/2 200 read-only check)
+Updated Website Source Dir: kaadhal-thirukkural-public/
+Website ZIP Path: release-artifacts/translation-manager-final-20261225/Kaadhal-Thirukkural-Final-Website.zip
+Entry Count: 17
+Size: 2,966,625 bytes (2.83 MiB)
+SHA-256: d4ece9b1b5e13f7f91e578df58aa2dbccb6f80114fe190574ea3a8ab6504eb9e
+ZIP Integrity: PASSED (zipfile.testzip() = None)
+JS Syntax Check (node --check): PASSED
+Secret Scan: 0 forbidden tokens
+Added Section:
+  - Heading: காதல் ஓலைச்சுவடி செயலியைப் பதிவிறக்க
+  - English Subtitle: Download Kaadhal Thirukkural Android App
+  - Displays: Tamil/English names, version 1.0 (versionCode: 1), 36.99 MB (35.28 MiB / 36,989,457 bytes), build date 2026-12-25, Package ID, full SHA-256 + Copy button, Download APK button, Android install prompt steps.
+  - Public source ZIP link: Intentionally omitted to avoid exposing internal config.
+
+========================================================================
+4. HOSTING & LIVE DEPLOYMENT STATUS
+========================================================================
+Live Deployment Status: NOT DEPLOYED (credentials & CLI unavailable in this environment)
+Verified APK Download URL: NONE YET (APK_RELEASE.downloadUrl intentionally left blank; never invented or linked to old APK)
+Observed Limitations:
+  1. wrangler, gh, and cloudflared CLIs are absent; CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, GITHUB_TOKEN, GH_TOKEN, and FIREBASE_TOKEN are unset.
+  2. Cloudflare Workers Static Assets has a 25 MiB per-file limit, while this APK is 35.28 MiB (36,989,457 bytes).
+  3. Existing Firebase Storage owner_releases/ rule restricts reads strictly to the verified Owner Gmail and blocks public downloads.
+Remaining Manual Steps to Go Live:
+  1. Upload Kaadhal-Thirukkural-Final-Debug.apk to Cloudflare R2 (public HTTPS bucket/custom domain) or a GitHub Release.
+  2. Copy the verified direct HTTPS download URL and set APK_RELEASE.downloadUrl in kaadhal-thirukkural-public/app.js.
+  3. Deploy kaadhal-thirukkural-public/ to Worker ancient-mountain-5bb4:
+       npx wrangler login
+       npx wrangler deploy --config kaadhal-thirukkural-public/wrangler.jsonc
+  4. Verify on Android: open https://ancient-mountain-5bb4.govindharaj716.workers.dev/, confirm Download APK downloads 36,989,457 bytes matching SHA-256 8bd5481f942ef84863d375cb5a2a489e3390f642cbb501e0cb2f9f20cb23a07c, open APK, and approve Android's normal install prompt.

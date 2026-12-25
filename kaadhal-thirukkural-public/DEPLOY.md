@@ -1,67 +1,52 @@
-# Kaadhal Thirukkural — Isolated Public Deployment Guide
+# Kaadhal Thirukkural — Complete Public Reader Deployment Guide
 
-This folder (`kaadhal-thirukkural-public/`) is a standalone, login-free static web edition containing all **1,330 original Kaadhal Thirukkural couplets**. It contains **no** Firebase keys, **no** credentials, and **no** Android build dependencies.
+This folder (`kaadhal-thirukkural-public/`) is the **complete, login-free static web reader** containing **both** full 1,330-verse collections (**2,660 total verses**):
 
-Deploying this folder will **not** modify the existing Android application, Firestore rules, Storage rules, or existing attribution/privacy pages.
+- `data/original_kaadhal_1330.json` — **நம்முடைய காதல் திருக்குறள் (1,330 verses)**
+- `data/thirukkural_1330.json` — **திருவள்ளுவர் திருக்குறள் (1,330 verses)**
+
+It contains **no** Firebase keys, **no** credentials, and **no** Android build dependencies.
 
 ---
 
-## Option A — Firebase Hosting (Separate Site, Recommended)
+## Option A — Cloudflare Workers Static Assets (Official Live URL: `ancient-mountain-5bb4`)
 
-Using a separate Hosting site (`kaadhal-thirukkural-public`) ensures your root project's Firestore/Storage rules and any existing privacy or attribution site remain untouched.
+Deploy directly to your existing Worker (`https://ancient-mountain-5bb4.govindharaj716.workers.dev/`):
 
-1. Log in to Firebase CLI:
+1. Log in to Cloudflare CLI:
    ```bash
-   firebase login
+   npx wrangler login
    ```
-2. Copy `.firebaserc.example` to `.firebaserc` inside `kaadhal-thirukkural-public/` and replace `YOUR_FIREBASE_PROJECT_ID` with your Firebase project ID.
-3. Create the separate Hosting site (one-time):
+2. Deploy `kaadhal-thirukkural-public/`:
    ```bash
-   firebase hosting:sites:create kaadhal-thirukkural-public --project YOUR_FIREBASE_PROJECT_ID
+   npx wrangler deploy --config kaadhal-thirukkural-public/wrangler.jsonc
    ```
-4. Deploy **only** this folder:
-   ```bash
-   firebase deploy --only hosting:kaadhal-thirukkural-public --config kaadhal-thirukkural-public/firebase.json
-   ```
-5. Expected live URL:
-   `https://kaadhal-thirukkural-public.web.app/`
+3. Or upload the extracted contents of **`Kaadhal-Thirukkural-Updated-Website.zip`** (with `index.html` at the root) directly in the Cloudflare Dashboard for Worker **`ancient-mountain-5bb4`**.
+
+*(Important: Deploy the updated `public/` contents inside `Kaadhal-Thirukkural-Updated-Website.zip` to serve the full 2,660-verse reader with social sharing and Invite Friends.)*
 
 ---
 
-## Option B — Cloudflare Pages (Zero Config)
+## Option B — Firebase Hosting (Separate Site)
 
-1. Push or upload the contents of `kaadhal-thirukkural-public/` directly to Cloudflare Pages (**Direct Upload** or connected repo with build output directory `kaadhal-thirukkural-public`).
-2. Leave build command blank.
-3. `_headers` is applied automatically.
-
----
-
-## Option C — Netlify
-
-1. Drag and drop the `kaadhal-thirukkural-public/` folder into Netlify Drop, or run:
-   ```bash
-   netlify deploy --prod --dir=kaadhal-thirukkural-public
-   ```
-2. `_headers` is applied automatically.
+1. `firebase login`
+2. Copy `.firebaserc.example` to `.firebaserc` inside `kaadhal-thirukkural-public/` and fill in your project ID.
+3. `firebase hosting:sites:create kaadhal-thirukkural-public --project YOUR_FIREBASE_PROJECT_ID`
+4. `firebase deploy --only hosting:kaadhal-thirukkural-public --config kaadhal-thirukkural-public/firebase.json`
 
 ---
 
-## Option D — GitHub Pages (Dedicated Repo or Branch)
+## Option C — Netlify / Cloudflare Pages
 
-To avoid overwriting any existing `docs/` attribution page, deploy `kaadhal-thirukkural-public/` to a **separate repository** (or a dedicated `gh-pages` branch) with `.nojekyll` included.
+Upload the extracted contents of **`Kaadhal-Thirukkural-Public-Website.zip`** (or point the publish directory to `kaadhal-thirukkural-public/`) with no build command. `_headers` is applied automatically.
 
 ---
 
-## Post-Deployment Verification & Official QR Generation
+## Post-Deployment Verification
 
-1. Open the deployed `https://` URL in an **incognito / private browser window** (no login).
-2. Confirm:
-   - All 1,330 Kurals load cleanly (try jumping to `#1`, `#665`, `#1330`).
-   - Tamil search, 10 section pills, and 150-chapter dropdown work smoothly.
-   - Creator attribution is visible:
-     - `கோவிந்தராஜ் – தர்மபுரி, தமிழ்நாடு`
-     - `சு. கோவிந்தராஜன் (Govindharaj) – தர்மபுரி, தமிழ்நாடு, இந்தியா`
-   - Mobile and desktop layouts render properly with zero console errors.
-3. Generate the official QR code files using **that verified live HTTPS URL**:
-   See `qr-code/README.md`.
-4. Scan both `kaadhal-thirukkural-qr.png` and `kaadhal-thirukkural-qr-print.png` with your phone camera or Google Lens to verify live scanning before sharing or printing.
+1. Open `https://ancient-mountain-5bb4.govindharaj716.workers.dev/` in an **incognito / private browser window** (no login).
+2. Confirm both tabs show and load **1,330** verses each (`2,660` total):
+   - **நம்முடைய காதல் திருக்குறள்** (`1–1330`, 10 sections, meaning + explanation + real-life example + life lesson)
+   - **திருவள்ளுவர் திருக்குறள்** (`1–1330`, 3 paals, 133 chapters, meaning + explanation + `மூல ஆசிரியர்: திருவள்ளுவர்`)
+3. Test chapter dropdown, search by number/chapter/Tamil word, verse reading modal, Prev/Next buttons, fresh page reload (`?col=thiruvalluvar`), and the **Copy Link** button.
+4. Confirm creator attribution is visible: `கோவிந்தராஜ் – தர்மபுரி, தமிழ்நாடு.`

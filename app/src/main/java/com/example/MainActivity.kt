@@ -3,12 +3,17 @@ package com.example
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
 import android.graphics.Color as AndroidColor
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -38,6 +43,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -49,6 +55,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.credentials.CredentialManager
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -59,27 +68,48 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.analytics.AdminAccessState
 import com.example.analytics.AdminAnalyticsRepository
 import com.example.analytics.AnalyticsManager
+import com.example.analytics.FirstOpenTimestampTracker
+import com.example.analytics.PseudonymousIdGenerator
+import com.example.analytics.UserActivityRepository
+import com.example.analytics.UserDisplayNameResolver
 import com.example.audio.attemptAutoSignIn
 import com.example.audio.onGoogleSignInClicked
 import com.example.audio.signOutGoogle
+import com.google.firebase.auth.FirebaseAuth
 import com.example.data.AppContainer
+import com.example.data.AppLanguage
 import com.example.data.KuralCollection
 import com.example.data.KuralEntity
 import com.example.data.KuralSection
+import com.example.data.TranslationBatchManager
+import com.example.data.TranslationGenerationStore
+import com.example.data.TranslationStatus
 import com.example.share.KuralImageSharer
 import com.example.share.KuralShareTemplate
 import com.example.ui.AdminDashboardViewModel
 import com.example.ui.KuralDetailUiState
+import com.example.ui.KuralTranslationActionState
 import com.example.ui.KuralViewModel
 import com.example.ui.ReflectionViewModel
 import com.example.ui.SectionUiState
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.core.view.WindowCompat
+import com.example.data.AppThemeMode
+import com.example.ui.SettingsViewModel
+import com.example.ui.i18n.AppUiStrings
+import com.example.ui.i18n.LocalAppUiStrings
+import com.example.ui.i18n.ProvideAppLanguage
 import com.example.ui.screens.AboutScreen
 import com.example.ui.screens.AdminDashboardScreen
+import com.example.ui.screens.AdminTranslationManagerScreen
 import com.example.ui.screens.FavouritesScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.KuralReaderScreen
+import com.example.ui.screens.OfficialWebsiteScreen
+import com.example.ui.screens.PrivacyPolicyScreen
 import com.example.ui.screens.ReflectionScreen
 import com.example.ui.screens.SearchScreen
 import com.example.ui.screens.SectionKuralsScreen
@@ -94,9 +124,12 @@ private const val ROUTE_SEARCH = "search"
 private const val ROUTE_FAVOURITES = "favourites"
 private const val ROUTE_REFLECTION = "reflection"
 private const val ROUTE_SETTINGS = "settings"
+private const val ROUTE_PRIVACY_POLICY = "privacy_policy"
 private const val ROUTE_ABOUT = "about"
+private const val ROUTE_OFFICIAL_WEBSITE = "official_website"
 private const val ROUTE_QR_CODE = "qr_code"
 private const val ROUTE_ADMIN_DASHBOARD = "admin_dashboard"
+private const val ROUTE_ADMIN_TRANSLATIONS = "admin_translations"
 private const val ROUTE_SECTION = "section/{collectionId}/{sectionId}"
 private const val ROUTE_READER = "reader/{collectionId}/{kuralNumber}"
 
@@ -135,28 +168,73 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val kuralViewModel: KuralViewModel = viewModel(
-                factory = KuralViewModel.Factory(appContainer.kuralRepository)
+                factory = KuralViewModel.Factory(
+                    repository = appContainer.kuralRepository,
+                    translationRepository = appContainer.kuralTranslationRepository,
+                    preferencesRepository = appContainer.preferencesRepository
+                )
             )
             val reflectionViewModel: ReflectionViewModel = viewModel()
             val adminDashboardViewModel: AdminDashboardViewModel = viewModel(
-                factory = AdminDashboardViewModel.Factory(appContainer.adminAnalyticsRepository)
+                factory = AdminDashboardViewModel.Factory(
+                    repository = appContainer.adminAnalyticsRepository,
+                    ownerReleaseRepository = appContainer.ownerReleaseRepository,
+                    userActivityRepository = appContainer.userActivityRepository
+                )
             )
             val qrCodeViewModel: QrCodeViewModel = viewModel(
                 factory = QrCodeViewModel.Factory(appContainer.qrCodeRepository)
             )
-
-            KaadhalOlaichuvadiTheme {
-                KaadhalOlaichuvadiApp(
-                    kuralViewModel = kuralViewModel,
-                    reflectionViewModel = reflectionViewModel,
-                    adminDashboardViewModel = adminDashboardViewModel,
-                    qrCodeViewModel = qrCodeViewModel,
-                    analyticsManager = appContainer.analyticsManager,
-                    adminAnalyticsRepository = appContainer.adminAnalyticsRepository
+            val settingsViewModel: SettingsViewModel = viewModel(
+                factory = SettingsViewModel.Factory(
+                    preferencesRepository = appContainer.preferencesRepository,
+                    translationRepository = appContainer.kuralTranslationRepository,
+                    aiTranslator = appContainer.kuralAiTranslator
                 )
+            )
+            val settingsUiState by settingsViewModel.uiState.collectAsStateWithLifecycle()
+            val systemDark = isSystemInDarkTheme()
+            val isDark = when (settingsUiState.themeMode) {
+                AppThemeMode.LIGHT -> false
+                AppThemeMode.DARK -> true
+                AppThemeMode.SYSTEM -> systemDark
+            }
+            LaunchedEffect(isDark) {
+                val controller = WindowCompat.getInsetsController(window, window.decorView)
+                controller.isAppearanceLightStatusBars = !isDark
+                controller.isAppearanceLightNavigationBars = !isDark
+            }
+
+            ProvideAppLanguage(language = settingsUiState.language) {
+                KaadhalOlaichuvadiTheme(
+                    themeMode = settingsUiState.themeMode,
+                    fontScale = settingsUiState.fontScale
+                ) {
+                    KaadhalOlaichuvadiApp(
+                        kuralViewModel = kuralViewModel,
+                        reflectionViewModel = reflectionViewModel,
+                        adminDashboardViewModel = adminDashboardViewModel,
+                        qrCodeViewModel = qrCodeViewModel,
+                        settingsViewModel = settingsViewModel,
+                        analyticsManager = appContainer.analyticsManager,
+                        firstOpenTimestampTracker = appContainer.firstOpenTimestampTracker,
+                        adminAnalyticsRepository = appContainer.adminAnalyticsRepository,
+                        userActivityRepository = appContainer.userActivityRepository,
+                        translationBatchManager = appContainer.translationBatchManager,
+                        translationGenerationStore = appContainer.translationGenerationStore
+                    )
+                }
             }
         }
     }
+}
+
+private fun TopLevelTab.labelFor(strings: AppUiStrings): String = when (route) {
+    ROUTE_HOME -> strings.navHome
+    ROUTE_SEARCH -> strings.navSearch
+    ROUTE_FAVOURITES -> strings.navFavourites
+    ROUTE_REFLECTION -> strings.navReflection
+    else -> strings.navHome
 }
 
 @Composable
@@ -165,9 +243,17 @@ private fun KaadhalOlaichuvadiApp(
     reflectionViewModel: ReflectionViewModel,
     adminDashboardViewModel: AdminDashboardViewModel,
     qrCodeViewModel: QrCodeViewModel,
+    settingsViewModel: SettingsViewModel,
     analyticsManager: AnalyticsManager,
-    adminAnalyticsRepository: AdminAnalyticsRepository
+    firstOpenTimestampTracker: FirstOpenTimestampTracker,
+    adminAnalyticsRepository: AdminAnalyticsRepository,
+    userActivityRepository: UserActivityRepository,
+    translationBatchManager: TranslationBatchManager,
+    translationGenerationStore: TranslationGenerationStore
 ) {
+    val firstOpenTimestampMs by firstOpenTimestampTracker.firstOpenTimestampMs.collectAsStateWithLifecycle(initialValue = null)
+    val uiStrings = LocalAppUiStrings.current
+    val settingsUiState by settingsViewModel.uiState.collectAsStateWithLifecycle()
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
@@ -176,12 +262,76 @@ private fun KaadhalOlaichuvadiApp(
     }
 
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
     val credentialManager = remember(context) { CredentialManager.create(context) }
 
+    var isUserSignedIn by remember {
+        mutableStateOf(runCatching { FirebaseAuth.getInstance().currentUser != null }.getOrDefault(false))
+    }
+    var currentUserLabel by remember { mutableStateOf("") }
+
+    DisposableEffect(Unit) {
+        val auth = runCatching { FirebaseAuth.getInstance() }.getOrNull()
+        val listener = FirebaseAuth.AuthStateListener { firebaseAuth ->
+            val user = firebaseAuth.currentUser
+            isUserSignedIn = user != null
+            currentUserLabel = if (user != null) {
+                val safeName = UserDisplayNameResolver.sanitizeForStorage(user.displayName)
+                val pid = PseudonymousIdGenerator.fromUid(user.uid)
+                if (safeName.isNotEmpty()) "$safeName ($pid)" else pid
+            } else {
+                ""
+            }
+        }
+        auth?.addAuthStateListener(listener)
+        onDispose {
+            auth?.removeAuthStateListener(listener)
+        }
+    }
+
+    // Track foreground heartbeat while user is signed in (used to detect interrupted sessions honestly)
+    DisposableEffect(lifecycleOwner, userActivityRepository) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                scope.launch {
+                    userActivityRepository.recordHeartbeat()
+                }
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+        }
+    }
+
+    val performIndividualLogout: (Boolean) -> Unit = remember(context, credentialManager, scope, snackbarHostState, userActivityRepository, adminDashboardViewModel) {
+        { showSnackbar ->
+            scope.launch {
+                userActivityRepository.recordLogoutForCurrentUser()
+                signOutGoogle(
+                    credentialManager = credentialManager,
+                    scope = scope,
+                    onSignOutComplete = {
+                        adminDashboardViewModel.onAuthStateChangedManually()
+                        if (showSnackbar) {
+                            scope.launch {
+                                snackbarHostState.showSnackbar(
+                                    context.getString(R.string.settings_logout_success_msg)
+                                )
+                            }
+                        }
+                    }
+                )
+            }
+        }
+    }
+
     // Log privacy-minimal app launch / first_open (works for Play & directly shared APKs)
     LaunchedEffect(Unit) {
+        // Record write-once first-open timestamp BEFORE analyticsManager writes local install metadata
+        firstOpenTimestampTracker.recordFirstOpenIfEligible()
         analyticsManager.recordAppLaunch()
         // Non-blocking silent Google Sign-In attempt; offline reading of all 2,660 verses never waits for auth
         attemptAutoSignIn(
@@ -191,6 +341,8 @@ private fun KaadhalOlaichuvadiApp(
                 adminDashboardViewModel.onAuthStateChangedManually()
                 scope.launch {
                     adminAnalyticsRepository.syncCurrentUserSession(incrementOpenCount = true)
+                    firstOpenTimestampTracker.syncFromAuthenticatedFirestoreIfAvailable()
+                    userActivityRepository.recordLogin(markPreviousInterrupted = true)
                 }
             },
             onUnauthenticated = {},
@@ -206,33 +358,87 @@ private fun KaadhalOlaichuvadiApp(
         }
     }
 
-    val shareImageAction: (KuralEntity) -> Unit = remember(context, scope, snackbarHostState) {
+    val currentLanguage = settingsUiState.language
+    val cacheVersion = settingsUiState.translationCacheVersion
+    val translationStatusFor: (KuralEntity) -> TranslationStatus = remember(currentLanguage, cacheVersion) {
+        { kural ->
+            settingsViewModel.getTranslationStatus(
+                language = currentLanguage,
+                collectionId = kural.collectionId,
+                kuralNumber = kural.kuralNumber
+            )
+        }
+    }
+
+    val shareImageAction: (KuralEntity) -> Unit = remember(context, scope, snackbarHostState, currentLanguage, cacheVersion) {
         { kural ->
             scope.launch {
-                val result = KuralImageSharer.shareKuralAsImage(context, kural)
-                if (result.isFailure) {
+                val entry = (settingsViewModel.getTranslationStatus(
+                    language = currentLanguage,
+                    collectionId = kural.collectionId,
+                    kuralNumber = kural.kuralNumber
+                ) as? TranslationStatus.Available)?.entry
+                val result = KuralImageSharer.shareKuralAsImage(
+                    context = context,
+                    kural = kural,
+                    language = currentLanguage,
+                    translation = entry
+                )
+                if (result.isSuccess) {
+                    scope.launch {
+                        userActivityRepository.recordKuralShareInitiated(kural)
+                    }
+                } else {
                     snackbarHostState.showSnackbar(context.getString(R.string.msg_share_error))
                 }
             }
         }
     }
 
-    val shareDashboardImageAction: (KuralEntity) -> Unit = remember(context, scope, snackbarHostState) {
+    val shareDashboardImageAction: (KuralEntity) -> Unit = remember(context, scope, snackbarHostState, currentLanguage, cacheVersion, userActivityRepository) {
         { kural ->
             scope.launch {
-                val result = KuralImageSharer.shareDashboardAsImage(context, kural)
-                if (result.isFailure) {
+                val entry = (settingsViewModel.getTranslationStatus(
+                    language = currentLanguage,
+                    collectionId = kural.collectionId,
+                    kuralNumber = kural.kuralNumber
+                ) as? TranslationStatus.Available)?.entry
+                val result = KuralImageSharer.shareDashboardAsImage(
+                    context = context,
+                    kural = kural,
+                    language = currentLanguage,
+                    translation = entry
+                )
+                if (result.isSuccess) {
+                    scope.launch {
+                        userActivityRepository.recordKuralShareInitiated(kural)
+                    }
+                } else {
                     snackbarHostState.showSnackbar(context.getString(R.string.msg_share_error))
                 }
             }
         }
     }
 
-    val copyKuralAction: (KuralEntity) -> Unit = remember(context, scope, snackbarHostState) {
+    val copyKuralAction: (KuralEntity) -> Unit = remember(context, scope, snackbarHostState, currentLanguage, cacheVersion, userActivityRepository) {
         { kural ->
+            val entry = (settingsViewModel.getTranslationStatus(
+                language = currentLanguage,
+                collectionId = kural.collectionId,
+                kuralNumber = kural.kuralNumber
+            ) as? TranslationStatus.Available)?.entry
             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            val text = KuralShareTemplate.buildShareText(context, kural)
+            val text = KuralShareTemplate.buildShareText(
+                context = context,
+                kural = kural,
+                language = currentLanguage,
+                translation = entry
+            )
             clipboard.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.app_name), text))
+            scope.launch {
+                // Privacy guarantee: passes ONLY Kural metadata, NEVER clipboard text
+                userActivityRepository.recordKuralCopy(kural)
+            }
             scope.launch {
                 snackbarHostState.showSnackbar(context.getString(R.string.msg_copied_kural))
             }
@@ -265,30 +471,73 @@ private fun KaadhalOlaichuvadiApp(
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             bottomBar = {
                 if (showTopLevelNav && !useNavigationRail) {
-                    NavigationBar(
-                        containerColor = MaterialTheme.colorScheme.surface
-                    ) {
-                        TOP_LEVEL_TABS.forEach { tab ->
-                            val selected = currentDestination?.hierarchy?.any {
-                                it.route == tab.route
-                            } == true
-                            NavigationBarItem(
-                                selected = selected,
-                                onClick = { navigateTab(tab.route) },
-                                icon = {
-                                    Icon(
-                                        imageVector = tab.icon,
-                                        contentDescription = stringResource(tab.labelRes)
-                                    )
-                                },
-                                label = {
-                                    Text(
-                                        text = stringResource(tab.labelRes),
-                                        style = MaterialTheme.typography.labelMedium
-                                    )
-                                },
-                                modifier = Modifier.testTag(tab.tag)
+                    val olaColors = com.example.ui.theme.LocalOlaichuvadiColors.current
+                    val navBrush = androidx.compose.ui.graphics.Brush.horizontalGradient(
+                        colors = if (olaColors.isDark) {
+                            listOf(
+                                androidx.compose.ui.graphics.Color(0xFF1D0D3B),
+                                androidx.compose.ui.graphics.Color(0xFF2D1147),
+                                androidx.compose.ui.graphics.Color(0xFF181943)
                             )
+                        } else {
+                            listOf(
+                                androidx.compose.ui.graphics.Color(0xFFFFF7FD),
+                                androidx.compose.ui.graphics.Color(0xFFF6ECFF),
+                                androidx.compose.ui.graphics.Color(0xFFEFF4FF)
+                            )
+                        }
+                    )
+                    androidx.compose.material3.Surface(
+                        shape = androidx.compose.foundation.shape.RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+                        shadowElevation = 10.dp,
+                        color = androidx.compose.ui.graphics.Color.Transparent,
+                        border = androidx.compose.foundation.BorderStroke(
+                            width = 0.9.dp,
+                            color = olaColors.goldLeaf.copy(alpha = 0.35f)
+                        ),
+                        modifier = Modifier.background(
+                            brush = navBrush,
+                            shape = androidx.compose.foundation.shape.RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
+                        )
+                    ) {
+                        NavigationBar(
+                            containerColor = androidx.compose.ui.graphics.Color.Transparent,
+                            tonalElevation = 0.dp
+                        ) {
+                            TOP_LEVEL_TABS.forEach { tab ->
+                                val selected = currentDestination?.hierarchy?.any {
+                                    it.route == tab.route
+                                } == true
+                                NavigationBarItem(
+                                    selected = selected,
+                                    onClick = { navigateTab(tab.route) },
+                                    icon = {
+                                        Icon(
+                                            imageVector = tab.icon,
+                                            contentDescription = tab.labelFor(uiStrings)
+                                        )
+                                    },
+                                    label = {
+                                        Text(
+                                            text = tab.labelFor(uiStrings),
+                                            style = MaterialTheme.typography.labelMedium,
+                                            fontWeight = if (selected) {
+                                                androidx.compose.ui.text.font.FontWeight.Bold
+                                            } else {
+                                                androidx.compose.ui.text.font.FontWeight.Medium
+                                            }
+                                        )
+                                    },
+                                    colors = androidx.compose.material3.NavigationBarItemDefaults.colors(
+                                        selectedIconColor = androidx.compose.ui.graphics.Color.White,
+                                        selectedTextColor = if (olaColors.isDark) olaColors.goldBright else olaColors.magenta,
+                                        indicatorColor = olaColors.magenta,
+                                        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                                    ),
+                                    modifier = Modifier.testTag(tab.tag)
+                                )
+                            }
                         }
                     }
                 }
@@ -300,6 +549,7 @@ private fun KaadhalOlaichuvadiApp(
                     .padding(innerPadding)
             ) {
                 if (showTopLevelNav && useNavigationRail) {
+                    val olaColors = com.example.ui.theme.LocalOlaichuvadiColors.current
                     NavigationRail(
                         containerColor = MaterialTheme.colorScheme.surface,
                         modifier = Modifier.fillMaxHeight()
@@ -314,15 +564,22 @@ private fun KaadhalOlaichuvadiApp(
                                 icon = {
                                     Icon(
                                         imageVector = tab.icon,
-                                        contentDescription = stringResource(tab.labelRes)
+                                        contentDescription = tab.labelFor(uiStrings)
                                     )
                                 },
                                 label = {
                                     Text(
-                                        text = stringResource(tab.labelRes),
+                                        text = tab.labelFor(uiStrings),
                                         style = MaterialTheme.typography.labelMedium
                                     )
                                 },
+                                colors = androidx.compose.material3.NavigationRailItemDefaults.colors(
+                                    selectedIconColor = androidx.compose.ui.graphics.Color.White,
+                                    selectedTextColor = if (olaColors.isDark) olaColors.goldBright else olaColors.magenta,
+                                    indicatorColor = olaColors.magenta,
+                                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                                ),
                                 modifier = Modifier.testTag(tab.tag)
                             )
                         }
@@ -377,7 +634,11 @@ private fun KaadhalOlaichuvadiApp(
                                 onToggleFavourite = kuralViewModel::toggleFavourite,
                                 onShareDailyImage = shareDashboardImageAction,
                                 isLoadingDaily = isInitializing,
-                                onOpenSettings = { navController.navigate(ROUTE_SETTINGS) }
+                                onOpenSettings = { navController.navigate(ROUTE_SETTINGS) },
+                                onOpenWebsite = { navController.navigate(ROUTE_OFFICIAL_WEBSITE) },
+                                selectedLanguage = currentLanguage,
+                                dailyTranslationStatus = dailyKural?.let(translationStatusFor)
+                                    ?: TranslationStatus.OriginalTamil
                             )
                         }
 
@@ -398,7 +659,9 @@ private fun KaadhalOlaichuvadiApp(
                                     navController.navigate("reader/${collection.id}/$kuralNumber")
                                 },
                                 onToggleFavourite = kuralViewModel::toggleFavourite,
-                                onShareImage = shareImageAction
+                                onShareImage = shareImageAction,
+                                selectedLanguage = currentLanguage,
+                                translationStatusFor = translationStatusFor
                             )
                         }
 
@@ -416,7 +679,9 @@ private fun KaadhalOlaichuvadiApp(
                                     navController.navigate("reader/${collection.id}/$kuralNumber")
                                 },
                                 onToggleFavourite = kuralViewModel::toggleFavourite,
-                                onShareImage = shareImageAction
+                                onShareImage = shareImageAction,
+                                selectedLanguage = currentLanguage,
+                                translationStatusFor = translationStatusFor
                             )
                         }
 
@@ -428,11 +693,12 @@ private fun KaadhalOlaichuvadiApp(
                                 promptText = reflectionPrompt,
                                 uiState = reflectionState,
                                 onPromptChange = reflectionViewModel::updatePrompt,
-                                onSubmit = reflectionViewModel::submitUserQuery,
+                                onSubmit = { reflectionViewModel.submitUserQuery(currentLanguage) },
                                 onClear = {
                                     reflectionViewModel.updatePrompt("")
                                     reflectionViewModel.clearReflection()
-                                }
+                                },
+                                onRetry = { reflectionViewModel.retryLastQuery(currentLanguage) }
                             )
                         }
 
@@ -444,7 +710,49 @@ private fun KaadhalOlaichuvadiApp(
                                 onBack = { navController.popBackStack() },
                                 onOpenAbout = { navController.navigate(ROUTE_ABOUT) },
                                 onOpenAdminDashboard = { navController.navigate(ROUTE_ADMIN_DASHBOARD) },
-                                onOpenQrCode = { navController.navigate(ROUTE_QR_CODE) }
+                                onOpenQrCode = { navController.navigate(ROUTE_QR_CODE) },
+                                onOpenPrivacyPolicy = { navController.navigate(ROUTE_PRIVACY_POLICY) },
+                                onOpenWebsite = { navController.navigate(ROUTE_OFFICIAL_WEBSITE) },
+                                selectedLanguage = settingsUiState.language,
+                                kaadhalTranslationAvailableCount = settingsUiState.kaadhalTranslationAvailableCount,
+                                thiruvalluvarTranslationAvailableCount = settingsUiState.thiruvalluvarTranslationAvailableCount,
+                                onSelectLanguage = settingsViewModel::setLanguage,
+                                selectedFontScale = settingsUiState.fontScale,
+                                onSelectFontScale = settingsViewModel::setFontScale,
+                                selectedThemeMode = settingsUiState.themeMode,
+                                onSelectThemeMode = settingsViewModel::setThemeMode,
+                                isUserSignedIn = isUserSignedIn,
+                                currentUserLabel = currentUserLabel,
+                                onSignIn = {
+                                    onGoogleSignInClicked(
+                                        context = context,
+                                        credentialManager = credentialManager,
+                                        onAuthSuccess = {
+                                            adminDashboardViewModel.onAuthStateChangedManually()
+                                            scope.launch {
+                                                adminAnalyticsRepository.syncCurrentUserSession(incrementOpenCount = true)
+                                                firstOpenTimestampTracker.syncFromAuthenticatedFirestoreIfAvailable()
+                                                userActivityRepository.recordLogin(markPreviousInterrupted = true)
+                                            }
+                                        },
+                                        onAuthError = { message ->
+                                            scope.launch {
+                                                snackbarHostState.showSnackbar(message)
+                                            }
+                                        },
+                                        onAuthCancelled = {},
+                                        scope = scope
+                                    )
+                                },
+                                onSignOut = { performIndividualLogout(true) },
+                                firstOpenTimestampMs = firstOpenTimestampMs
+                            )
+                        }
+
+                        composable(ROUTE_PRIVACY_POLICY) {
+                            PrivacyPolicyScreen(
+                                onBack = { navController.popBackStack() },
+                                onOpenWebsite = { navController.navigate(ROUTE_OFFICIAL_WEBSITE) }
                             )
                         }
 
@@ -462,12 +770,35 @@ private fun KaadhalOlaichuvadiApp(
 
                         composable(ROUTE_ABOUT) {
                             AboutScreen(
+                                onBack = { navController.popBackStack() },
+                                onOpenWebsite = { navController.navigate(ROUTE_OFFICIAL_WEBSITE) }
+                            )
+                        }
+
+                        composable(ROUTE_OFFICIAL_WEBSITE) {
+                            OfficialWebsiteScreen(
                                 onBack = { navController.popBackStack() }
                             )
                         }
 
                         composable(ROUTE_ADMIN_DASHBOARD) {
                             val adminUiState by adminDashboardViewModel.uiState.collectAsStateWithLifecycle()
+                            var ownerActionMessage by remember { mutableStateOf<String?>(null) }
+                            val saveApkLauncher = rememberLauncherForActivityResult(
+                                contract = ActivityResultContracts.CreateDocument("application/vnd.android.package-archive")
+                            ) { targetUri ->
+                                if (targetUri != null) {
+                                    scope.launch {
+                                        val res = adminDashboardViewModel.saveDownloadedApkToUri(targetUri)
+                                        ownerActionMessage = if (res.isSuccess) {
+                                            context.getString(R.string.owner_install_saved_msg)
+                                        } else {
+                                            res.exceptionOrNull()?.localizedMessage
+                                                ?: context.getString(R.string.owner_install_open_error)
+                                        }
+                                    }
+                                }
+                            }
 
                             AdminDashboardScreen(
                                 uiState = adminUiState,
@@ -478,9 +809,12 @@ private fun KaadhalOlaichuvadiApp(
                                         context = context,
                                         credentialManager = credentialManager,
                                         onAuthSuccess = {
+                                            ownerActionMessage = null
                                             adminDashboardViewModel.onAuthStateChangedManually()
                                             scope.launch {
                                                 adminAnalyticsRepository.syncCurrentUserSession(incrementOpenCount = true)
+                                                firstOpenTimestampTracker.syncFromAuthenticatedFirestoreIfAvailable()
+                                                userActivityRepository.recordLogin(markPreviousInterrupted = true)
                                             }
                                         },
                                         onAuthError = { message ->
@@ -493,15 +827,88 @@ private fun KaadhalOlaichuvadiApp(
                                     )
                                 },
                                 onSignOut = {
-                                    signOutGoogle(
-                                        credentialManager = credentialManager,
-                                        scope = scope,
-                                        onSignOutComplete = {
-                                            adminDashboardViewModel.onAuthStateChangedManually()
-                                        }
+                                    ownerActionMessage = null
+                                    performIndividualLogout(true)
+                                    navController.popBackStack()
+                                },
+                                onRefresh = adminDashboardViewModel::refreshStats,
+                                onRefreshOwnerRelease = adminDashboardViewModel::refreshOwnerRelease,
+                                onDownloadOwnerApk = { release ->
+                                    ownerActionMessage = null
+                                    adminDashboardViewModel.downloadOwnerApk(release)
+                                },
+                                onOpenDownloadedApk = {
+                                    val opened = adminDashboardViewModel.openDownloadedApk(context)
+                                    if (opened.isFailure) {
+                                        ownerActionMessage = context.getString(R.string.owner_install_open_error)
+                                    }
+                                },
+                                onSaveDownloadedApk = { fileName ->
+                                    saveApkLauncher.launch(fileName)
+                                },
+                                onRefreshActivity = adminDashboardViewModel::refreshActivity,
+                                onUpdateActivityFilter = adminDashboardViewModel::updateActivityFilter,
+                                onResetActivityFilter = adminDashboardViewModel::resetActivityFilter,
+                                onSaveRetentionPolicy = adminDashboardViewModel::saveRetentionPolicy,
+                                ownerActionMessage = ownerActionMessage,
+                                onOpenTranslationManager = {
+                                    if (adminUiState.accessState is AdminAccessState.Authorized) {
+                                        translationBatchManager.syncProgressFromCache()
+                                        navController.navigate(ROUTE_ADMIN_TRANSLATIONS)
+                                    }
+                                }
+                            )
+                        }
+
+                        composable(ROUTE_ADMIN_TRANSLATIONS) {
+                            val adminUiState by adminDashboardViewModel.uiState.collectAsStateWithLifecycle()
+                            if (adminUiState.accessState !is AdminAccessState.Authorized) {
+                                LaunchedEffect(adminUiState.accessState) {
+                                    navController.popBackStack()
+                                }
+                                return@composable
+                            }
+                            val managerState by translationBatchManager.uiState.collectAsStateWithLifecycle()
+                            AdminTranslationManagerScreen(
+                                uiState = managerState,
+                                onBack = { navController.popBackStack() },
+                                onSelectCollection = translationBatchManager::selectCollection,
+                                onSync = translationBatchManager::syncProgressFromCache,
+                                onUpdateBudget = { maxPerRun, dailyLimit ->
+                                    translationBatchManager.updateBudgetConfig(maxPerRun, dailyLimit)
+                                },
+                                onConfirmStart = { language, collection ->
+                                    translationBatchManager.startRun(
+                                        language = language,
+                                        collection = collection,
+                                        userConfirmed = true
                                     )
                                 },
-                                onRefresh = adminDashboardViewModel::refreshStats
+                                onPause = translationBatchManager::pause,
+                                onResume = translationBatchManager::resume,
+                                onCancel = translationBatchManager::cancel,
+                                onClearFailures = translationBatchManager::clearFailuresForTarget,
+                                onExportZip = {
+                                    scope.launch {
+                                        val result = translationBatchManager.exportZipBundle()
+                                        result.onSuccess { (zipFile, _) ->
+                                            runCatching {
+                                                val intent = translationGenerationStore.createShareIntent(zipFile)
+                                                context.startActivity(
+                                                    Intent.createChooser(intent, "Export 16 Translation JSON Files")
+                                                )
+                                            }.onFailure { err ->
+                                                snackbarHostState.showSnackbar(
+                                                    err.localizedMessage ?: "Unable to share translation ZIP."
+                                                )
+                                            }
+                                        }.onFailure { err ->
+                                            snackbarHostState.showSnackbar(
+                                                err.localizedMessage ?: "Export failed."
+                                            )
+                                        }
+                                    }
+                                }
                             )
                         }
 
@@ -525,6 +932,8 @@ private fun KaadhalOlaichuvadiApp(
                             val sectionKurals = (sectionUiState as? SectionUiState.Loaded)?.kurals.orEmpty()
                             val isLoadingSection = sectionUiState is SectionUiState.Loading
 
+                            val batchState by settingsViewModel.batchTranslationState.collectAsStateWithLifecycle()
+
                             SectionKuralsScreen(
                                 section = section,
                                 kurals = sectionKurals,
@@ -534,7 +943,13 @@ private fun KaadhalOlaichuvadiApp(
                                 },
                                 onToggleFavourite = kuralViewModel::toggleFavourite,
                                 onShareImage = shareImageAction,
-                                isLoading = isLoadingSection
+                                isLoading = isLoadingSection,
+                                selectedLanguage = currentLanguage,
+                                translationStatusFor = translationStatusFor,
+                                batchTranslationState = batchState,
+                                onTranslateBatch = { list ->
+                                    settingsViewModel.translateMissingBatch(currentLanguage, list)
+                                }
                             )
                         }
 
@@ -576,6 +991,21 @@ private fun KaadhalOlaichuvadiApp(
                                 sectionKurals[currentIndex + 1].kuralNumber
                             } else null
 
+                            val actionStates by settingsViewModel.translationActionStates.collectAsStateWithLifecycle()
+                            val actionKey = settingsViewModel.translationActionKey(
+                                language = currentLanguage,
+                                collectionId = collection.id,
+                                kuralNumber = kuralNumber
+                            )
+                            val actionState = actionStates[actionKey] ?: KuralTranslationActionState.Idle
+                            val translationStatus = remember(currentLanguage, collection.id, kuralNumber, cacheVersion) {
+                                settingsViewModel.getTranslationStatus(
+                                    language = currentLanguage,
+                                    collectionId = collection.id,
+                                    kuralNumber = kuralNumber
+                                )
+                            }
+
                             KuralReaderScreen(
                                 collection = collection,
                                 kural = kural,
@@ -591,10 +1021,18 @@ private fun KaadhalOlaichuvadiApp(
                                 onShareImage = shareImageAction,
                                 onCopyKural = copyKuralAction,
                                 onDeepReflection = { selectedKural ->
-                                    reflectionViewModel.reflectOnKural(selectedKural)
+                                    reflectionViewModel.reflectOnKural(selectedKural, currentLanguage)
                                     navigateTab(ROUTE_REFLECTION)
                                 },
-                                isLoading = isLoadingKural
+                                isLoading = isLoadingKural,
+                                selectedLanguage = currentLanguage,
+                                translationStatus = translationStatus,
+                                translationActionState = actionState,
+                                onTranslateKural = if (kural != null && currentLanguage != AppLanguage.TAMIL) {
+                                    { settingsViewModel.translateKural(currentLanguage, kural) }
+                                } else {
+                                    null
+                                }
                             )
                         }
                     }

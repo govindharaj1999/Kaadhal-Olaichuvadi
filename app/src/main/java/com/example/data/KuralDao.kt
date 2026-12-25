@@ -72,6 +72,9 @@ interface KuralDao {
     @Query("SELECT kuralNumber FROM kurals WHERE collectionId = :collectionId ORDER BY sortOrder ASC")
     suspend fun getKuralNumbers(collectionId: String): List<Int>
 
+    @Query("SELECT * FROM kurals WHERE collectionId = :collectionId AND kuralNumber IN (:numbers) ORDER BY kuralNumber ASC")
+    suspend fun getKuralsByNumbers(collectionId: String, numbers: List<Int>): List<KuralEntity>
+
     @Query("DELETE FROM kurals WHERE collectionId = :collectionId")
     suspend fun deleteByCollection(collectionId: String)
 

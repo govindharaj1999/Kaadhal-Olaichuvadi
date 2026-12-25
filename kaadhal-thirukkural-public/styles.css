@@ -277,6 +277,17 @@ button {
   font-weight: 700;
 }
 
+.collection-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--gold-tint);
+  color: var(--saffron-gold);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
 /* Hero Card */
 .hero-card {
   background: var(--scroll-surface);
@@ -395,6 +406,82 @@ button {
   font-weight: 700;
   font-size: 1.2rem;
   color: var(--crimson);
+}
+
+/* Collection Switcher Card */
+.collection-card {
+  background: var(--scroll-surface);
+  border: 1px solid var(--hairline);
+  border-radius: 22px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.collection-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.collection-heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.16rem;
+  color: var(--crimson);
+}
+
+.collection-meta {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--sepia-ink);
+}
+
+.collection-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.collection-tab {
+  min-height: 64px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1.5px solid var(--hairline);
+  background: #fffdf8;
+  color: var(--teak-ink);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.collection-tab:hover {
+  border-color: var(--saffron-gold);
+  background: var(--warm-sand);
+}
+
+.collection-tab.active {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #fff8ee;
+  box-shadow: var(--shadow-soft);
+}
+
+.tab-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tab-sub {
+  font-size: 0.8rem;
+  opacity: 0.88;
+  line-height: 1.4;
 }
 
 /* Spotlight Card */
@@ -799,6 +886,14 @@ button {
   padding: 10px 6px;
 }
 
+.dialog-author-line {
+  margin: 0;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--crimson);
+}
+
 .hairline {
   border: 0;
   height: 1px;
@@ -876,8 +971,8 @@ button {
   box-shadow: 0 8px 24px rgba(35, 21, 11, 0.28);
 }
 
-/* QR Code Section */
-.qr-card {
+/* Direct Website URL Section */
+.direct-link-card {
   background: var(--scroll-surface);
   border: 1px solid var(--hairline);
   border-radius: 24px;
@@ -885,134 +980,232 @@ button {
   box-shadow: var(--shadow-soft);
 }
 
-.qr-print-header,
-.qr-print-only {
-  display: none;
-}
-
-.qr-layout {
-  display: grid;
-  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
-  gap: 24px;
-  align-items: center;
-}
-
-.qr-media-col {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.qr-frame {
-  width: 100%;
-  max-width: 268px;
-  padding: 14px;
-  background: #ffffff;
-  border: 2px solid var(--hairline);
-  border-radius: 20px;
-  box-shadow: var(--shadow-card);
-}
-
-.qr-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-}
-
-.qr-scan-tip {
-  margin: 0;
-  font-size: 0.84rem;
-  color: var(--sepia-ink);
-  text-align: center;
-  max-width: 28ch;
-}
-
-.qr-details-col {
+.direct-link-body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
-  min-width: 0;
 }
 
-.qr-heading {
+.direct-link-heading {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.38rem, 3.2vw, 1.85rem);
+  font-size: clamp(1.32rem, 3vw, 1.72rem);
   line-height: 1.3;
   color: var(--crimson);
 }
 
-.qr-desc {
+.direct-link-desc {
   margin: 0;
   color: var(--sepia-ink);
   font-size: 0.96rem;
-  max-width: 62ch;
+  max-width: 66ch;
 }
 
-.qr-url-box {
+.direct-url-row {
   width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.direct-url-box {
+  flex: 1 1 300px;
+  min-width: 0;
   background: var(--warm-sand);
   border: 1px solid var(--hairline);
   border-radius: 14px;
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 4px;
 }
 
-.qr-url-label {
+.direct-url-label {
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--sepia-ink);
 }
 
-.qr-url-link {
+.direct-url-link {
   color: var(--crimson);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   text-decoration: underline;
   text-underline-offset: 3px;
   overflow-wrap: anywhere;
   word-break: break-word;
 }
 
-.qr-url-link:hover,
-.qr-url-link:focus-visible {
+.direct-url-link:hover,
+.direct-url-link:focus-visible {
   color: var(--saffron-gold);
 }
 
-.qr-creator {
+.direct-copy-btn {
+  flex: 0 0 auto;
+  min-height: 48px;
+  white-space: nowrap;
+}
+
+.direct-link-creator {
   margin: 0;
   font-weight: 700;
   font-size: 0.98rem;
   color: var(--saffron-gold);
 }
 
-.qr-actions {
+/* Android App Download Section */
+.download-app-card {
+  background: var(--scroll-surface);
+  border: 2px solid var(--crimson);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+.download-app-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.download-app-heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.32rem, 3vw, 1.78rem);
+  line-height: 1.3;
+  color: var(--crimson);
+}
+
+.download-app-desc {
+  margin: 0;
+  color: var(--sepia-ink);
+  font-size: 0.96rem;
+  max-width: 70ch;
+}
+
+.download-meta-grid {
   width: 100%;
+  margin: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 10px;
-  padding-top: 4px;
 }
 
-.qr-action-link {
-  text-decoration: none;
-  text-align: center;
-}
-
-.qr-actions .btn-primary,
-.qr-actions .btn-outline {
-  width: 100%;
-  min-height: 48px;
+.download-meta-item {
+  background: var(--warm-sand);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
   padding: 10px 14px;
+}
+
+.download-meta-item dt {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sepia-ink);
+}
+
+.download-meta-item dd {
+  margin: 3px 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--teak-ink);
+  overflow-wrap: anywhere;
+}
+
+.download-checksum-box {
+  width: 100%;
+  background: var(--warm-sand);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.download-checksum-text {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.download-checksum-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sepia-ink);
+}
+
+.download-checksum-value {
+  display: block;
+  margin-top: 3px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+  color: var(--teak-ink);
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.download-actions-row {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.download-apk-btn {
+  min-height: 52px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.download-apk-btn.is-pending {
+  opacity: 0.7;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.download-status-note {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--sepia-ink);
+  background: var(--gold-tint);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: 10px 14px;
+  width: 100%;
+}
+
+.download-install-steps {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--teak-ink);
   font-size: 0.92rem;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+@media (max-width: 640px) {
+  .download-app-card {
+    padding: 18px 16px;
+  }
+
+  .download-apk-btn {
+    width: 100%;
+  }
+
+  .download-meta-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Footer */
@@ -1070,32 +1263,12 @@ button {
 }
 
 /* Responsive Adjustments */
-@media (max-width: 760px) {
-  .qr-layout {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    text-align: center;
-  }
-
-  .qr-details-col {
-    align-items: center;
-  }
-
-  .qr-url-box {
-    text-align: center;
-  }
-
-  .qr-actions {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 640px) {
   .header-link {
     display: none;
   }
 
-  .header-link-qr {
+  .header-link-direct {
     display: inline-flex;
     min-height: 44px;
     padding: 8px 10px;
@@ -1105,12 +1278,12 @@ button {
     color: var(--crimson);
   }
 
-  .qr-card {
+  .direct-link-card {
     padding: 18px 16px;
   }
 
-  .qr-frame {
-    max-width: 240px;
+  .direct-copy-btn {
+    width: 100%;
   }
 
   .hero-body {
@@ -1128,6 +1301,10 @@ button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .collection-tabs {
+    grid-template-columns: 1fr;
+  }
+
   .jump-form {
     flex: 1 1 100%;
   }
@@ -1139,7 +1316,7 @@ button {
 }
 
 @media (max-width: 390px) {
-  .header-link-qr {
+  .header-link-direct {
     display: none;
   }
 }
@@ -1151,95 +1328,11 @@ button {
   .pagination-bar,
   .card-actions,
   .spotlight-actions,
-  .qr-screen-only,
+  .direct-copy-btn,
   .toast {
     display: none !important;
   }
-
   body {
     background: #ffffff;
-  }
-
-  .qr-card {
-    break-inside: avoid;
-    page-break-inside: avoid;
-    box-shadow: none;
-    border: 3px solid var(--crimson);
-    background: #fdf8ec !important;
-  }
-
-  .qr-print-header {
-    display: block;
-    text-align: center;
-    margin-bottom: 16px;
-    padding-bottom: 12px;
-    border-bottom: 2px solid var(--hairline);
-  }
-
-  .qr-print-kicker {
-    margin: 0 0 4px;
-    font-size: 0.92rem;
-    color: var(--saffron-gold);
-    font-weight: 600;
-  }
-
-  .qr-print-title {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--crimson);
-  }
-
-  .qr-print-only {
-    display: block;
-  }
-
-  .qr-print-sub {
-    margin: 0;
-    font-size: 0.9rem;
-    color: var(--sepia-ink);
-  }
-
-  .qr-layout {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-  }
-
-  .qr-details-col {
-    align-items: center;
-  }
-
-  .qr-frame {
-    max-width: 300px;
-    box-shadow: none;
-    border: 2px solid var(--hairline);
-  }
-
-  .qr-url-link {
-    text-decoration: none;
-  }
-
-  body.print-qr-only .hero-card,
-  body.print-qr-only #daily-section,
-  body.print-qr-only #status-banner,
-  body.print-qr-only #kurals-container,
-  body.print-qr-only #kural-dialog,
-  body.print-qr-only .site-footer {
-    display: none !important;
-  }
-
-  body.print-qr-only .page-main {
-    padding: 20px;
-    min-height: 92vh;
-    justify-content: center;
-  }
-
-  body.print-qr-only .qr-card {
-    max-width: 560px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 36px 28px;
   }
 }
