@@ -99,6 +99,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.core.view.WindowCompat
 import com.example.data.AppThemeMode
 import com.example.ui.SettingsViewModel
+import com.example.ui.components.SocialShareBottomSheet
 import com.example.ui.i18n.AppUiStrings
 import com.example.ui.i18n.LocalAppUiStrings
 import com.example.ui.i18n.ProvideAppLanguage
@@ -370,53 +371,17 @@ private fun KaadhalOlaichuvadiApp(
         }
     }
 
-    val shareImageAction: (KuralEntity) -> Unit = remember(context, scope, snackbarHostState, currentLanguage, cacheVersion) {
+    var activeShareKural by remember { mutableStateOf<KuralEntity?>(null) }
+
+    val shareImageAction: (KuralEntity) -> Unit = remember {
         { kural ->
-            scope.launch {
-                val entry = (settingsViewModel.getTranslationStatus(
-                    language = currentLanguage,
-                    collectionId = kural.collectionId,
-                    kuralNumber = kural.kuralNumber
-                ) as? TranslationStatus.Available)?.entry
-                val result = KuralImageSharer.shareKuralAsImage(
-                    context = context,
-                    kural = kural,
-                    language = currentLanguage,
-                    translation = entry
-                )
-                if (result.isSuccess) {
-                    scope.launch {
-                        userActivityRepository.recordKuralShareInitiated(kural)
-                    }
-                } else {
-                    snackbarHostState.showSnackbar(context.getString(R.string.msg_share_error))
-                }
-            }
+            activeShareKural = kural
         }
     }
 
-    val shareDashboardImageAction: (KuralEntity) -> Unit = remember(context, scope, snackbarHostState, currentLanguage, cacheVersion, userActivityRepository) {
+    val shareDashboardImageAction: (KuralEntity) -> Unit = remember {
         { kural ->
-            scope.launch {
-                val entry = (settingsViewModel.getTranslationStatus(
-                    language = currentLanguage,
-                    collectionId = kural.collectionId,
-                    kuralNumber = kural.kuralNumber
-                ) as? TranslationStatus.Available)?.entry
-                val result = KuralImageSharer.shareDashboardAsImage(
-                    context = context,
-                    kural = kural,
-                    language = currentLanguage,
-                    translation = entry
-                )
-                if (result.isSuccess) {
-                    scope.launch {
-                        userActivityRepository.recordKuralShareInitiated(kural)
-                    }
-                } else {
-                    snackbarHostState.showSnackbar(context.getString(R.string.msg_share_error))
-                }
-            }
+            activeShareKural = kural
         }
     }
 
@@ -1038,6 +1003,32 @@ private fun KaadhalOlaichuvadiApp(
                     }
                 }
             }
+        }
+
+        activeShareKural?.let { selectedKural ->
+            val shareEntry = remember(selectedKural, currentLanguage, cacheVersion) {
+                (settingsViewModel.getTranslationStatus(
+                    language = currentLanguage,
+                    collectionId = selectedKural.collectionId,
+                    kuralNumber = selectedKural.kuralNumber
+                ) as? TranslationStatus.Available)?.entry
+            }
+            SocialShareBottomSheet(
+                kural = selectedKural,
+                websiteUrl = KuralShareTemplate.OFFICIAL_WEBSITE_URL,
+                language = currentLanguage,
+                translation = shareEntry,
+                onDismiss = { activeShareKural = null },
+                onFeedback = { msg ->
+                    scope.launch { snackbarHostState.showSnackbar(msg) }
+                },
+                onKuralShareInitiated = { sharedKural ->
+                    scope.launch { userActivityRepository.recordKuralShareInitiated(sharedKural) }
+                },
+                onKuralCopied = { copiedKural ->
+                    scope.launch { userActivityRepository.recordKuralCopy(copiedKural) }
+                }
+            )
         }
     }
 }

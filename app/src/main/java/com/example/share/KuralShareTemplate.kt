@@ -23,7 +23,24 @@ object KuralShareTemplate {
     const val CREATOR_LOCATION = "தர்மபுரி, தமிழ்நாடு, இந்தியா"
     const val OFFICIAL_ATTRIBUTION = "சு. கோவிந்தராஜன் (Govindharaj) – தர்மபுரி, தமிழ்நாடு, இந்தியா"
     const val CLASSICAL_AUTHOR_THIRUVALLUVAR = "திருவள்ளுவர்"
-    const val OFFICIAL_WEBSITE_URL = "https://ancient-mountain-5bb4.govindharaj716.workers.dev/"
+    const val OFFICIAL_WEBSITE_URL = "https://sparkling-math-40e5.govindharaj716.workers.dev/"
+    const val OFFICIAL_WEBSITE_HOST = "sparkling-math-40e5.govindharaj716.workers.dev"
+
+    fun buildCollectionUrl(collection: KuralCollection): String {
+        val colParam = when (collection) {
+            KuralCollection.ORIGINAL_KAADHAL -> "original"
+            KuralCollection.THIRUVALLUVAR -> "thiruvalluvar"
+        }
+        return "${OFFICIAL_WEBSITE_URL}?col=$colParam"
+    }
+
+    fun buildKuralUrl(kural: KuralEntity): String {
+        val colParam = when (kural.collection) {
+            KuralCollection.ORIGINAL_KAADHAL -> "original"
+            KuralCollection.THIRUVALLUVAR -> "thiruvalluvar"
+        }
+        return "${OFFICIAL_WEBSITE_URL}?col=$colParam#verse/$colParam/${kural.kuralNumber}"
+    }
 
     /**
      * Builds unified share/copy text using the active language translation when available.

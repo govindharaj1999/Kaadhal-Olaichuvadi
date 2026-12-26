@@ -5,6 +5,8 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.net.Uri
 import android.net.http.SslError
 import android.view.ViewGroup
@@ -37,6 +39,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.OpenInBrowser
 import androidx.compose.material.icons.filled.Refresh
@@ -78,11 +81,27 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.net.toUri
 import com.example.R
+import com.example.share.KuralShareTemplate
+import com.example.share.ShareOutcome
+import com.example.share.SocialShareEngine
+import com.example.ui.components.SocialShareBottomSheet
 import com.example.ui.theme.LocalOlaichuvadiColors
 import com.example.ui.theme.TamilSerifFontFamily
 
-const val OFFICIAL_WEBSITE_URL = "https://ancient-mountain-5bb4.govindharaj716.workers.dev/"
-private const val OFFICIAL_WEBSITE_HOST = "ancient-mountain-5bb4.govindharaj716.workers.dev"
+const val OFFICIAL_WEBSITE_URL = KuralShareTemplate.OFFICIAL_WEBSITE_URL
+private const val OFFICIAL_WEBSITE_HOST = KuralShareTemplate.OFFICIAL_WEBSITE_HOST
+
+private fun isNetworkAvailable(context: Context): Boolean {
+    return try {
+        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+            ?: return true
+        val network = cm.activeNetwork ?: return false
+        val caps = cm.getNetworkCapabilities(network) ?: return false
+        caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+    } catch (_: Exception) {
+        true
+    }
+}
 
 /**
  * Classifies WebView navigation URLs so only the official HTTPS host loads in-app,
@@ -146,20 +165,14 @@ private fun openUrlSafelyInBrowser(context: Context, url: String): Boolean {
     }
 }
 
-private fun shareOfficialWebsite(context: Context, url: String) {
-    val shareBody = context.getString(R.string.website_share_text, url)
-    val intent = Intent(Intent.ACTION_SEND).apply {
-        type = "text/plain"
-        putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.website_screen_title))
-        putExtra(Intent.EXTRA_TEXT, shareBody)
+private fun copyWebsiteLink(context: Context, url: String) {
+    val outcome = SocialShareEngine.copyText(context, url, "Website URL")
+    val msg = if (outcome is ShareOutcome.Copied) {
+        context.getString(R.string.website_link_copied)
+    } else {
+        context.getString(R.string.msg_share_error)
     }
-    try {
-        context.startActivity(
-            Intent.createChooser(intent, context.getString(R.string.website_share_chooser))
-        )
-    } catch (_: ActivityNotFoundException) {
-        // No share handler available
-    }
+    Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -173,12 +186,18 @@ fun OfficialWebsiteScreen(
     val websiteUrl = stringResource(R.string.official_website_url)
 
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
-    var isLoading by remember { mutableStateOf(true) }
+    var isOffline by remember { mutableStateOf(!isNetworkAvailable(context)) }
+    var isLoading by remember { mutableStateOf(!isOffline) }
     var progressPercent by remember { mutableIntStateOf(0) }
-    var errorMessage by remember { mutableStateOf<String?>(null) }
+    var errorMessage by remember {
+        mutableStateOf(
+            if (isOffline) context.getString(R.string.website_offline_desc) else null
+        )
+    }
     var currentUrl by remember { mutableStateOf(websiteUrl) }
     var canGoBackInWeb by remember { mutableStateOf(false) }
     var showAttributionDialog by remember { mutableStateOf(false) }
+    var showShareSheet by remember { mutableStateOf(false) }
 
     // Android back navigation stays inside WebView history before leaving the screen
     BackHandler(enabled = true) {
@@ -204,6 +223,14 @@ fun OfficialWebsiteScreen(
     }
 
     fun reloadLiveWebsite(clearCacheFirst: Boolean = false) {
+        val online = isNetworkAvailable(context)
+        isOffline = !online
+        if (!online) {
+            isLoading = false
+            progressPercent = 0
+            errorMessage = context.getString(R.string.website_offline_desc)
+            return
+        }
         errorMessage = null
         isLoading = true
         progressPercent = 10
@@ -277,7 +304,17 @@ fun OfficialWebsiteScreen(
                         )
                     }
                     IconButton(
-                        onClick = { shareOfficialWebsite(context, currentUrl) },
+                        onClick = { copyWebsiteLink(context, currentUrl) },
+                        modifier = Modifier.testTag("website_copy_link_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.ContentCopy,
+                            contentDescription = stringResource(R.string.website_copy_link),
+                            tint = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                    IconButton(
+                        onClick = { showShareSheet = true },
                         modifier = Modifier.testTag("website_share_button")
                     ) {
                         Icon(
@@ -478,8 +515,10 @@ fun OfficialWebsiteScreen(
                                 }
                             }
                             webViewRef = this
-                            // Load live official website directly each time the screen opens
-                            loadUrl(websiteUrl)
+                            // Load live official website directly when network is available
+                            if (!isOffline) {
+                                loadUrl(websiteUrl)
+                            }
                         }
                     }
                 )
@@ -538,7 +577,10 @@ fun OfficialWebsiteScreen(
                             )
                             Spacer(modifier = Modifier.height(14.dp))
                             Text(
-                                text = stringResource(R.string.website_error_title),
+                                text = stringResource(
+                                    if (isOffline) R.string.website_offline_title
+                                    else R.string.website_error_title
+                                ),
                                 fontFamily = TamilSerifFontFamily,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 20.sp,
@@ -637,6 +679,17 @@ fun OfficialWebsiteScreen(
                 ) {
                     Text(text = stringResource(R.string.website_open_browser))
                 }
+            }
+        )
+    }
+
+    if (showShareSheet) {
+        SocialShareBottomSheet(
+            kural = null,
+            websiteUrl = currentUrl,
+            onDismiss = { showShareSheet = false },
+            onFeedback = { msg ->
+                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
             }
         )
     }

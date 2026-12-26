@@ -521,6 +521,21 @@
 
     const card = document.createElement("article");
     card.className = "kural-card";
+    card.setAttribute("role", "button");
+    card.tabIndex = 0;
+    card.setAttribute("aria-label", `குறள் ${kural.kuralNumber} — ${kural.chapterName} முழு விளக்கம் திறக்க`);
+    const openThisVerse = () => navigateTo(`#verse/${colId}/${kural.kuralNumber}`);
+    card.addEventListener("click", (e) => {
+      if (e.target && e.target.closest && e.target.closest("button, a")) return;
+      openThisVerse();
+    });
+    card.addEventListener("keydown", (e) => {
+      if (e.target !== card) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openThisVerse();
+      }
+    });
 
     const top = document.createElement("div");
     top.className = "card-top";

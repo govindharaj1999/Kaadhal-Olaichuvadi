@@ -1,0 +1,14 @@
+# Kaadhal Thirukkural — Deliverable & Protected Asset SHA-256 Manifest
+# Generated: 2026-12-26T02:34Z
+
+115435ea32740177391adc6ebc07f8976e3fcf95b98226ac120e96fecbd36be9     5818149  backups/incremental-backup-20261226.tar.gz
+b972e8cc3c2d8dc0b319fdf5ff3f18e0705678c04b60fa3b1fcb98c4561c6c26    17171090  Kaadhal-Thirukkural-Approved-Source-20261226.zip
+b3dda4f07211700e837ff151887f643ad5673013af37efae5a6fc5baff4e7290    38151790  Kaadhal-Thirukkural-Social-Debug-20261226.apk
+5a3bdba6974017e7f37caf2cd97e2bb81a6b247c6d13df428595867d486246e9     3965597  Kaadhal-Thirukkural-Pages-DirectUpload-Sparkling-20261226.zip
+fec01a27efa9bb6409962511755cabbd2b9d4893ff21c31f93d3ad03f3c2c0f0     2779027  app/src/main/assets/thirukkural_1330.json
+b32c8fa98c49e2a67653c1f19138d237a5a2910f6bdb9b2e9d1d050cb6971cbd     2585360  app/src/main/assets/original_kaadhal_1330.json
+fec01a27efa9bb6409962511755cabbd2b9d4893ff21c31f93d3ad03f3c2c0f0     2779027  kaadhal-thirukkural-public/data/thirukkural_1330.json
+b32c8fa98c49e2a67653c1f19138d237a5a2910f6bdb9b2e9d1d050cb6971cbd     2585360  kaadhal-thirukkural-public/data/original_kaadhal_1330.json
+585d2a2414d6d95786a005cf7b0d6342545e72496cf9a6da11a56931fce6aa41      934824  app/src/main/res/drawable-nodpi/permanent_love_portrait.png
+22f4c4c5a0ea32594fc603398f9dd52568892583f4144cb8ec15e8a67f0ea852     1047597  app/src/main/res/drawable/img_thiruvalluvar_portrait.jpg
+2576f2d45bdf5cfcd31d6d40e2b89b249e9d8ea8a25621417b6d3d665f8b1d97     1909985  backups/thirukkural_1330_classical_backup.json

@@ -9,9 +9,9 @@ It contains **no** Firebase keys, **no** credentials, and **no** Android build d
 
 ---
 
-## Option A — Cloudflare Workers Static Assets (Official Live URL: `ancient-mountain-5bb4`)
+## Option A — Cloudflare Workers Static Assets (Official Live URL: `sparkling-math-40e5`)
 
-Deploy directly to your existing Worker (`https://ancient-mountain-5bb4.govindharaj716.workers.dev/`):
+Deploy directly to your existing Worker (`https://sparkling-math-40e5.govindharaj716.workers.dev/`):
 
 1. Log in to Cloudflare CLI:
    ```bash
@@ -21,7 +21,7 @@ Deploy directly to your existing Worker (`https://ancient-mountain-5bb4.govindha
    ```bash
    npx wrangler deploy --config kaadhal-thirukkural-public/wrangler.jsonc
    ```
-3. Or upload the extracted contents of **`Kaadhal-Thirukkural-Updated-Website.zip`** (with `index.html` at the root) directly in the Cloudflare Dashboard for Worker **`ancient-mountain-5bb4`**.
+3. Or upload the extracted contents of **`Kaadhal-Thirukkural-Updated-Website.zip`** (with `index.html` at the root) directly in the Cloudflare Dashboard for Worker **`sparkling-math-40e5`**.
 
 *(Important: Deploy the updated `public/` contents inside `Kaadhal-Thirukkural-Updated-Website.zip` to serve the full 2,660-verse reader with social sharing and Invite Friends.)*
 
@@ -44,7 +44,7 @@ Upload the extracted contents of **`Kaadhal-Thirukkural-Public-Website.zip`** (o
 
 ## Post-Deployment Verification
 
-1. Open `https://ancient-mountain-5bb4.govindharaj716.workers.dev/` in an **incognito / private browser window** (no login).
+1. Open `https://sparkling-math-40e5.govindharaj716.workers.dev/` in an **incognito / private browser window** (no login).
 2. Confirm both tabs show and load **1,330** verses each (`2,660` total):
    - **நம்முடைய காதல் திருக்குறள்** (`1–1330`, 10 sections, meaning + explanation + real-life example + life lesson)
    - **திருவள்ளுவர் திருக்குறள்** (`1–1330`, 3 paals, 133 chapters, meaning + explanation + `மூல ஆசிரியர்: திருவள்ளுவர்`)

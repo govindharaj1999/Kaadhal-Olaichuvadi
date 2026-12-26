@@ -34,7 +34,7 @@ class OfficialWebsiteRobolectricTest {
     @Test
     fun classifyWebsiteUrl_allowsOfficialHttpsAndSafelyRoutesOrBlocksOthers() {
         assertEquals(
-            "https://ancient-mountain-5bb4.govindharaj716.workers.dev/",
+            "https://sparkling-math-40e5.govindharaj716.workers.dev/",
             OFFICIAL_WEBSITE_URL
         )
         assertEquals(
@@ -51,11 +51,11 @@ class OfficialWebsiteRobolectricTest {
         )
         assertEquals(
             WebsiteNavigationDecision.OPEN_EXTERNAL_BROWSER,
-            classifyWebsiteUrl("https://ancient-mountain-5bb4.govindharaj716.workers.dev.evil.example/")
+            classifyWebsiteUrl("https://sparkling-math-40e5.govindharaj716.workers.dev.evil.example/")
         )
         assertEquals(
             WebsiteNavigationDecision.OPEN_EXTERNAL_BROWSER,
-            classifyWebsiteUrl("http://ancient-mountain-5bb4.govindharaj716.workers.dev/")
+            classifyWebsiteUrl("http://sparkling-math-40e5.govindharaj716.workers.dev/")
         )
         assertEquals(
             WebsiteNavigationDecision.OPEN_EXTERNAL_BROWSER,

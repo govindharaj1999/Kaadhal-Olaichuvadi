@@ -258,8 +258,8 @@
     <string name="qr_generating">QR Code உருவாக்கப்படுகிறது…</string>
 
     <!-- Official Website WebView Integration -->
-    <string name="official_website_url">https://ancient-mountain-5bb4.govindharaj716.workers.dev/</string>
-    <string name="official_website_host">ancient-mountain-5bb4.govindharaj716.workers.dev</string>
+    <string name="official_website_url">https://sparkling-math-40e5.govindharaj716.workers.dev/</string>
+    <string name="official_website_host">sparkling-math-40e5.govindharaj716.workers.dev</string>
     <string name="home_read_online_title">காதல் திருக்குறள் — முழு இணையதளம்</string>
     <string name="home_read_online_subtitle">நேரடி இணையதளத்தை செயலியிலேயே திறக்கவும்</string>
     <string name="home_read_online_desc">அதிகாரப்பூர்வ பொது இணையதளத்தை செயலியிலேயே நேரடியாகத் திறந்து படிக்கலாம். உள்நுழைவு தேவையில்லை.</string>
@@ -269,9 +269,13 @@
     <string name="website_refresh">புதுப்பி</string>
     <string name="website_open_browser">உலாவியில் திற</string>
     <string name="website_share_link">இணைப்பைப் பகிர்</string>
+    <string name="website_copy_link">இணைப்பை நகலெடு</string>
+    <string name="website_link_copied">இணையதள இணைப்பு நகலெடுக்கப்பட்டது.</string>
     <string name="website_share_chooser">காதல் திருக்குறள் இணையதளத்தைப் பகிர்க</string>
     <string name="website_share_text">காதல் திருக்குறள்\nபடைப்பாளர்: சு. கோவிந்தராஜன் (Govindharaj)\nதர்மபுரி, தமிழ்நாடு, இந்தியா\n%1$s</string>
     <string name="website_error_title">இணையதளத்தைத் திறக்க முடியவில்லை</string>
+    <string name="website_offline_title">இணைய இணைப்பு இல்லை (Offline)</string>
+    <string name="website_offline_desc">உங்கள் சாதனத்தில் தற்போது இணைய இணைப்பு இல்லை. இணையத்தை இயக்கிய பின் மீண்டும் முயற்சிக்கவும். செயலியின் உள்ளே உள்ள 2,660 குறள்களை எப்போதும் இணையமின்றிப் படிக்கலாம்.</string>
     <string name="website_error_desc">உங்கள் இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும். நீங்கள் எப்போதும் செயலியின் உள்ளே உள்ள 2,660 குறள்களை இணையமின்றிப் படிக்கலாம்.</string>
     <string name="website_ssl_error_desc">பாதுகாப்பான HTTPS இணைப்பைச் சரிபார்க்க முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.</string>
     <string name="website_retry">மீண்டும் முயற்சி</string>
@@ -287,6 +291,34 @@
     <string name="website_live_updates_note">நேரடி இணையதள இணைப்பு — புதிய இணையதளப் புதுப்பிப்புகள் தானாகத் தோன்றும்.</string>
     <string name="about_official_website_label">Official Website / அதிகாரப்பூர்வ இணையதளம்</string>
     <string name="about_open_website_action">முழு இணையதளத்தைத் திற →</string>
+
+    <!-- Social Sharing Engine -->
+    <string name="social_sheet_title">பகிர்வு விருப்பங்கள்</string>
+    <string name="social_sheet_website_title">இணையதளத்தைப் பகிர்</string>
+    <string name="social_sheet_note">குறிப்பு: தேர்ந்தெடுத்த செயலி அல்லது உலாவி திறக்கும். பகிர்வதை நீங்களே உறுதிப்படுத்த வேண்டும்; தானியங்கிப் பதிவு செய்யப்படாது.</string>
+    <string name="social_whatsapp_text">WhatsApp (உரை &amp; இணைப்பு)</string>
+    <string name="social_whatsapp_image">WhatsApp (படம் 1080×1350)</string>
+    <string name="social_instagram_image">Instagram (படம் + உரை நகல்)</string>
+    <string name="social_instagram_story">Instagram Story (ஆதரிக்கும் சாதனங்களில்)</string>
+    <string name="social_facebook_share">Facebook (இணைப்பு / படம்)</string>
+    <string name="social_x_share">X / Twitter (உரை &amp; இணைப்பு)</string>
+    <string name="social_native_image">படமாகப் பகிர் (பிற செயலிகள்)</string>
+    <string name="social_native_text">உரையாகப் பகிர் (பிற செயலிகள்)</string>
+    <string name="social_copy_kural">குறள் முழுவதையும் நகலெடு</string>
+    <string name="social_copy_meaning">பொருளை மட்டும் நகலெடு</string>
+    <string name="social_copy_link">இணையதள இணைப்பை நகலெடு</string>
+    <string name="social_download_image">படமாகச் சேமி (PNG 1080×1350)</string>
+    <string name="social_share_collection_original">காதல் திருக்குறள் தொகுப்பைப் பகிர்</string>
+    <string name="social_share_collection_classical">திருவள்ளுவர் திருக்குறள் தொகுப்பைப் பகிர்</string>
+    <string name="social_msg_meaning_copied">குறள் பொருள் நகலெடுக்கப்பட்டது.</string>
+    <string name="social_msg_image_saved">படம் Pictures/KaadhalThirukkural கோப்புறையில் சேமிக்கப்பட்டது.</string>
+    <string name="social_msg_image_save_failed">படத்தைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="social_msg_instagram_caption_copied">Instagram திறக்கப்படுகிறது; குறள் உரை நகலெடுக்கப்பட்டது.</string>
+    <string name="social_msg_instagram_fallback">Instagram இல்லை; படம் சேமிக்கப்பட்டு உரை நகலெடுக்கப்பட்டது.</string>
+    <string name="social_msg_story_fallback">Story பகிர்வு ஆதரிக்கப்படவில்லை; வழக்கமான பகிர்வு / சேமிப்பு பயன்படுத்தப்படுகிறது.</string>
+    <string name="social_msg_browser_fallback">செயலி இல்லை; உலாவி பகிர்வுப் பக்கம் திறக்கப்படுகிறது.</string>
+    <string name="social_msg_unavailable">இந்தச் சாதனத்தில் பகிர்வுச் செயலி அல்லது உலாவி கிடைக்கவில்லை.</string>
+    <string name="social_close">மூடு</string>
 
     <!-- Privacy Policy -->
     <string name="privacy_policy_heading">காதல் ஓலைச்சுவடி — தனியுரிமைக் கொள்கை</string>

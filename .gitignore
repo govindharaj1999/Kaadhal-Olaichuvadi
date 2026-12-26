@@ -21,3 +21,12 @@ debug.keystore.base64
 *-debug.log
 functions/node_modules/
 backups/KaadhalOlaichuvadi_Android_Project_OUTDATED_0811.zip
+
+# Generated binary build/export archives (local only; never delete)
+.build-outputs/
+release-artifacts/
+backups/*.tar.gz
+/Kaadhal-Olaichuvadi-Full-Project.zip
+/Kaadhal-Thirukkural-Cloudflare-Website.zip
+/Kaadhal-Thirukkural-Public-Website.zip
+/Kaadhal-Thirukkural-Updated-Website.zip
