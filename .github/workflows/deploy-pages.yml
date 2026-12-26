@@ -2,8 +2,10 @@ name: Deploy Kaadhal Thirukkural Attribution Page (GitHub Pages)
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ main, master ]
+  # Automatic push trigger disabled: docs/ was removed after migrating the active
+  # website to Cloudflare Workers (https://sparkling-math-40e5.govindharaj716.workers.dev/).
+  # push:
+  #   branches: [ main, master ]
 
 permissions:
   contents: read
