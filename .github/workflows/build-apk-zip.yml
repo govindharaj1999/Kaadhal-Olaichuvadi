@@ -65,8 +65,7 @@ jobs:
           sed -i 's/\r$//' gradlew
           chmod +x gradlew
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      
 
       - name: Accept Android SDK Licenses & Ensure Platform 37.0
         run: |
