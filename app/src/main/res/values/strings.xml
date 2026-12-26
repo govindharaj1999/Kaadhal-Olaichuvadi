@@ -1,5 +1,4 @@
 <resources>
-        <string name="default_web_client_id" translatable="false">placeholder-web-client-id</string>
 
     <string name="app_name">காதல் ஓலைச்சுவடி</string>
     <string name="app_subtitle">உணர்வுக் குறள்களும் வள்ளுவத்தின் காலப்பெட்டகமும்</string>
