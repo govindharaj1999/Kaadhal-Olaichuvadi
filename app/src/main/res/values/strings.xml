@@ -434,6 +434,22 @@
     <string name="admin_retention_show_names_desc">நிறுத்தப்பட்டால் புனைப்பெயர் அடையாளக் குறியீடு (USR-XXXX) மட்டுமே காட்டப்படும்.</string>
     <string name="admin_retention_save">கொள்கையைச் சேமி</string>
     <string name="admin_retention_saved_msg">தரவு சேமிப்புக் கொள்கை புதுப்பிக்கப்பட்டது.</string>
+
+    <!-- Grand Launch Screen -->
+    <string name="grand_launch_title">காதல் திருக்குறள்</string>
+    <string name="grand_launch_subtitle">KADHAL THIRUKKURAL • 360° Turnaround Screen</string>
+    <string name="grand_launch_tagline">அன்பும் காதலும் நிறைந்த தமிழ் குறள்கள்</string>
+    <string name="grand_launch_quote">அன்பிலார் எல்லாம் தமக்குரியர் அன்புடையார்\nஎன்பும் உரியர் பிறர்க்கு.\n(Thirukkural on Love)</string>
+    <string name="grand_launch_confirm">அவுட்புட் உறுதிசெய் / CONFIRM SELECTION</string>
+    <string name="grand_launch_view_all_start">அனைத்தும் பார்க்க (View All 5) • தொடர்க (START)</string>
+    <string name="grand_launch_cd_turnaround">360° காதல் திருக்குறள் 5-முகப் படத்தொகுப்பு</string>
+    <string name="grand_launch_mood_1">கொஞ்சம் சோகமாக</string>
+    <string name="grand_launch_mood_2">மீடியம்</string>
+    <string name="grand_launch_mood_3">ஓகே</string>
+    <string name="grand_launch_mood_4">யோசனையில்</string>
+    <string name="grand_launch_mood_5">மனக்கவலையாக</string>
+    <string name="grand_launch_panel_cd">நிலை %1$s: %2$s</string>
+    <string name="grand_launch_selected_status">தேர்ந்தெடுத்த நிலை: %1$s • %2$s</string>
 </resources>
 
 

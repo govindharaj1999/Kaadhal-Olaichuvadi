@@ -108,6 +108,7 @@ import com.example.ui.screens.AboutScreen
 import com.example.ui.screens.AdminDashboardScreen
 import com.example.ui.screens.AdminTranslationManagerScreen
 import com.example.ui.screens.FavouritesScreen
+import com.example.ui.screens.GrandLaunchScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.KaadhalAiScreen
 import com.example.ui.screens.KuralReaderScreen
@@ -122,6 +123,7 @@ import com.aistudio.kaadhalolai.tvmkqz.features.qrcode.QrCodeViewModel
 import com.example.ui.theme.KaadhalOlaichuvadiTheme
 import kotlinx.coroutines.launch
 
+private const val ROUTE_GRAND_LAUNCH = "grand_launch"
 private const val ROUTE_HOME = "home"
 private const val ROUTE_SEARCH = "search"
 private const val ROUTE_FAVOURITES = "favourites"
@@ -422,7 +424,7 @@ private fun KaadhalOlaichuvadiApp(
     val navigateTab: (String) -> Unit = remember(navController) {
         { route ->
             navController.navigate(route) {
-                popUpTo(navController.graph.findStartDestination().id) {
+                popUpTo(ROUTE_HOME) {
                     saveState = true
                 }
                 launchSingleTop = true
@@ -577,7 +579,7 @@ private fun KaadhalOlaichuvadiApp(
                 ) {
                     NavHost(
                         navController = navController,
-                        startDestination = ROUTE_HOME,
+                        startDestination = ROUTE_GRAND_LAUNCH,
                         enterTransition = { fadeIn(animationSpec = tween(durationMillis = 180)) },
                         exitTransition = { fadeOut(animationSpec = tween(durationMillis = 140)) },
                         popEnterTransition = { fadeIn(animationSpec = tween(durationMillis = 180)) },
@@ -586,6 +588,17 @@ private fun KaadhalOlaichuvadiApp(
                             .fillMaxSize()
                             .background(MaterialTheme.colorScheme.background)
                     ) {
+                        composable(ROUTE_GRAND_LAUNCH) {
+                            GrandLaunchScreen(
+                                onConfirm = {
+                                    navController.navigate(ROUTE_HOME) {
+                                        popUpTo(ROUTE_GRAND_LAUNCH) { inclusive = true }
+                                        launchSingleTop = true
+                                    }
+                                }
+                            )
+                        }
+
                         composable(ROUTE_HOME) {
                             val activeCollection by kuralViewModel.activeCollection.collectAsStateWithLifecycle()
                             val collectionCounts by kuralViewModel.collectionCounts.collectAsStateWithLifecycle()
