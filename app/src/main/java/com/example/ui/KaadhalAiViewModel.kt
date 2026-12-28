@@ -448,7 +448,8 @@ class KaadhalAiViewModel(
                     assistantId = assistantId,
                     failedPrompt = text,
                     kind = kind,
-                    canRetry = kind != ReflectionErrorKind.REGION_UNAVAILABLE
+                    canRetry = kind != ReflectionErrorKind.REGION_UNAVAILABLE &&
+                        kind != ReflectionErrorKind.NOT_CONFIGURED
                 )
             }
         }

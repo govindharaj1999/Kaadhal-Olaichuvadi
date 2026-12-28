@@ -19,6 +19,7 @@ class AnalyticsManager(
     private val appContext = context.applicationContext
 
     private val firebaseAnalytics: FirebaseAnalytics? by lazy {
+        if (!com.example.isFirebaseInitialized(appContext)) return@lazy null
         runCatching { Firebase.analytics }
             .onFailure { Log.w(ANALYTICS_TAG, "Firebase Analytics unavailable: ${it.message}") }
             .getOrNull()

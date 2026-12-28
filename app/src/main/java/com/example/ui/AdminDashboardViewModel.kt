@@ -93,14 +93,14 @@ class AdminDashboardViewModel(
     }
 
     init {
-        runCatching { FirebaseAuth.getInstance().addAuthStateListener(authListener) }
+        com.example.safeFirebaseAuth()?.addAuthStateListener(authListener)
         if (_uiState.value.accessState is AdminAccessState.Authorized) {
             refreshStats()
         }
     }
 
     override fun onCleared() {
-        runCatching { FirebaseAuth.getInstance().removeAuthStateListener(authListener) }
+        com.example.safeFirebaseAuth()?.removeAuthStateListener(authListener)
         super.onCleared()
     }
 

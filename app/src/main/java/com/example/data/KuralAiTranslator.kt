@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.util.Log
+import com.example.ensureFirebaseInitialized
 import com.google.firebase.Firebase
 import com.google.firebase.ai.GenerativeModel
 import com.google.firebase.ai.ai
@@ -132,7 +133,9 @@ class KuralAiTranslator(private val context: Context) {
         level: ThinkingLevel,
         schema: Schema,
         maxTokens: Int
-    ): GenerativeModel = Firebase.ai.generativeModel(
+    ): GenerativeModel {
+        ensureFirebaseInitialized()
+        return Firebase.ai.generativeModel(
         modelName = modelName,
         generationConfig = generationConfig {
             responseMimeType = "application/json"
@@ -144,6 +147,7 @@ class KuralAiTranslator(private val context: Context) {
         },
         systemInstruction = systemPrompt
     )
+    }
 
     private val primarySingleModel by lazy {
         buildModel(PRIMARY_MODEL, ThinkingLevel.LOW, singleSchema, maxTokens = 4096)

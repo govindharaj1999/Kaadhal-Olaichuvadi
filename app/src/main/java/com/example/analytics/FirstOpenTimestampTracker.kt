@@ -73,6 +73,7 @@ class FirstOpenTimestampTracker(
     private val appContext = context.applicationContext
 
     private val firestore: FirebaseFirestore? by lazy {
+        if (!com.example.isFirebaseInitialized(appContext)) return@lazy null
         runCatching {
             val dbId = appContext.getString(R.string.firestore_database_id)
             FirebaseFirestore.getInstance(dbId)
@@ -88,8 +89,7 @@ class FirstOpenTimestampTracker(
     }
 
     suspend fun syncFromAuthenticatedFirestoreIfAvailable(): Long? {
-        val uid = runCatching { FirebaseAuth.getInstance().currentUser?.uid }
-            .getOrNull()
+        val uid = com.example.safeFirebaseAuth(appContext)?.currentUser?.uid
             ?.takeIf { it.isNotBlank() }
             ?: return null
         val db = firestore ?: return null

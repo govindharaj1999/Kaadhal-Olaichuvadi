@@ -27,6 +27,7 @@ class AdminAnalyticsRepository(
     private val appContext = context.applicationContext
 
     private val firestore: FirebaseFirestore? by lazy {
+        if (!com.example.isFirebaseInitialized(appContext)) return@lazy null
         runCatching {
             val dbId = appContext.getString(R.string.firestore_database_id)
             FirebaseFirestore.getInstance(dbId)
@@ -35,7 +36,7 @@ class AdminAnalyticsRepository(
         }.getOrNull()
     }
 
-    private fun currentAuth(): FirebaseAuth? = runCatching { FirebaseAuth.getInstance() }.getOrNull()
+    private fun currentAuth(): FirebaseAuth? = com.example.safeFirebaseAuth(appContext)
 
     fun currentAdminAccessState(): AdminAccessState {
         val user = currentAuth()?.currentUser

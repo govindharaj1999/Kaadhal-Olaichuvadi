@@ -40,6 +40,7 @@ class UserActivityRepository(
     private val appContext = context.applicationContext
 
     private val firestore: FirebaseFirestore? by lazy {
+        if (!com.example.isFirebaseInitialized(appContext)) return@lazy null
         runCatching {
             val dbId = appContext.getString(R.string.firestore_database_id)
             FirebaseFirestore.getInstance(dbId)
@@ -51,7 +52,7 @@ class UserActivityRepository(
     internal var clockMs: () -> Long = { System.currentTimeMillis() }
 
     internal var currentUserProvider: () -> AuthenticatedUserSnapshot? = {
-        runCatching { FirebaseAuth.getInstance().currentUser }.getOrNull()?.let { user ->
+        com.example.safeFirebaseAuth(appContext)?.currentUser?.let { user ->
             AuthenticatedUserSnapshot(
                 uid = user.uid,
                 email = user.email,

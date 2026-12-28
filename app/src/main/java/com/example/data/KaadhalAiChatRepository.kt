@@ -2,6 +2,7 @@ package com.example.data
 
 import android.graphics.BitmapFactory
 import android.util.Log
+import com.example.ensureFirebaseInitialized
 import com.example.ui.ReflectionErrorClassifier
 import com.google.firebase.Firebase
 import com.google.firebase.ai.GenerativeModel
@@ -137,7 +138,9 @@ class FirebaseKaadhalAiChatRepository(
         modelName: String,
         level: ThinkingLevel,
         language: AppLanguage
-    ): GenerativeModel = Firebase.ai.generativeModel(
+    ): GenerativeModel {
+        ensureFirebaseInitialized()
+        return Firebase.ai.generativeModel(
         modelName = modelName,
         generationConfig = generationConfig {
             thinkingConfig = thinkingConfig {
@@ -148,6 +151,7 @@ class FirebaseKaadhalAiChatRepository(
             text(KaadhalAiPrompts.buildSystemInstruction(language))
         }
     )
+    }
 
     private fun getModel(useFallback: Boolean, language: AppLanguage): GenerativeModel {
         val modelName = if (useFallback) KAADHAL_AI_FALLBACK_MODEL else KAADHAL_AI_PRIMARY_MODEL

@@ -112,6 +112,7 @@ class OwnerReleaseRepository(context: Context) {
     private val appContext = context.applicationContext
 
     private val firestore: FirebaseFirestore? by lazy {
+        if (!com.example.isFirebaseInitialized(appContext)) return@lazy null
         runCatching {
             val dbId = appContext.getString(R.string.firestore_database_id)
             FirebaseFirestore.getInstance(dbId)
@@ -121,7 +122,7 @@ class OwnerReleaseRepository(context: Context) {
     }
 
     internal var accessStateProvider: () -> AdminAccessState = {
-        val user = runCatching { FirebaseAuth.getInstance().currentUser }.getOrNull()
+        val user = com.example.safeFirebaseAuth(appContext)?.currentUser
         AdminAccessEvaluator.evaluate(
             email = user?.email,
             emailVerified = user?.isEmailVerified == true
@@ -129,7 +130,7 @@ class OwnerReleaseRepository(context: Context) {
     }
 
     internal var idTokenProvider: suspend () -> String? = {
-        val user = runCatching { FirebaseAuth.getInstance().currentUser }.getOrNull()
+        val user = com.example.safeFirebaseAuth(appContext)?.currentUser
             ?: throw SecurityException("Owner sign-in required.")
         val access = AdminAccessEvaluator.evaluate(
             email = user.email,
@@ -142,7 +143,8 @@ class OwnerReleaseRepository(context: Context) {
     }
 
     internal var storageBucketProvider: () -> String? = {
-        runCatching { FirebaseApp.getInstance().options.storageBucket }.getOrNull()
+        if (!com.example.isFirebaseInitialized(appContext)) null
+        else runCatching { FirebaseApp.getInstance().options.storageBucket }.getOrNull()
     }
 
     internal var releaseDocumentFetcher: suspend () -> Result<OwnerReleaseMetadata?> = {

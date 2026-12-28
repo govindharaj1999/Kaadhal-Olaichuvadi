@@ -277,12 +277,12 @@ private fun KaadhalOlaichuvadiApp(
     val credentialManager = remember(context) { CredentialManager.create(context) }
 
     var isUserSignedIn by remember {
-        mutableStateOf(runCatching { FirebaseAuth.getInstance().currentUser != null }.getOrDefault(false))
+        mutableStateOf(runCatching { safeFirebaseAuth(context)?.currentUser != null }.getOrDefault(false))
     }
     var currentUserLabel by remember { mutableStateOf("") }
 
-    DisposableEffect(Unit) {
-        val auth = runCatching { FirebaseAuth.getInstance() }.getOrNull()
+    DisposableEffect(context) {
+        val auth = safeFirebaseAuth(context)
         val listener = FirebaseAuth.AuthStateListener { firebaseAuth ->
             val user = firebaseAuth.currentUser
             isUserSignedIn = user != null
@@ -331,7 +331,8 @@ private fun KaadhalOlaichuvadiApp(
                                 )
                             }
                         }
-                    }
+                    },
+                    context = context
                 )
             }
         }

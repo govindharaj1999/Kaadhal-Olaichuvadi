@@ -8,9 +8,11 @@ import android.util.Log
 import androidx.annotation.StringRes
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.FirebaseNotConfiguredException
 import com.example.R
 import com.example.data.AppLanguage
 import com.example.data.KuralEntity
+import com.example.ensureFirebaseInitialized
 import com.google.firebase.Firebase
 import com.google.firebase.ai.GenerativeModel
 import com.google.firebase.ai.ai
@@ -109,6 +111,7 @@ enum class ReflectionErrorKind(@StringRes val messageRes: Int) {
     BLOCKED(R.string.reflection_error_blocked),
     REGION_UNAVAILABLE(R.string.reflection_error_region),
     EMPTY_RESPONSE(R.string.reflection_error_empty),
+    NOT_CONFIGURED(R.string.reflection_error_not_configured),
     UNKNOWN_SERVICE(R.string.reflection_error_server)
 }
 
@@ -146,7 +149,8 @@ internal object ReflectionErrorClassifier {
             error is ContentBlockedException ||
             error is ResponseStoppedException ||
             error is UnsupportedUserLocationException ||
-            error is InvalidLocationException
+            error is InvalidLocationException ||
+            error is FirebaseNotConfiguredException
         ) {
             return false
         }
@@ -168,6 +172,8 @@ internal object ReflectionErrorClassifier {
         val chain = causeChain(error)
         for (item in chain) {
             when (item) {
+                is FirebaseNotConfiguredException -> return ReflectionErrorKind.NOT_CONFIGURED
+
                 is TimeoutCancellationException,
                 is RequestTimeoutException,
                 is SocketTimeoutException -> return ReflectionErrorKind.TIMEOUT
@@ -201,6 +207,9 @@ internal object ReflectionErrorClassifier {
         }
 
         val combinedLower = chain.joinToString(" ") { it.message.orEmpty() }.lowercase()
+        if ("default firebaseapp is not initialized" in combinedLower) {
+            return ReflectionErrorKind.NOT_CONFIGURED
+        }
         classifyFromMessage(combinedLower)?.let { return it }
 
         if (chain.any { it is IOException }) {
@@ -310,7 +319,9 @@ class ReflectionViewModel(application: Application) : AndroidViewModel(applicati
         modelName: String,
         level: ThinkingLevel,
         language: AppLanguage
-    ): GenerativeModel = Firebase.ai.generativeModel(
+    ): GenerativeModel {
+        ensureFirebaseInitialized(getApplication())
+        return Firebase.ai.generativeModel(
         modelName = modelName,
         generationConfig = generationConfig {
             thinkingConfig = thinkingConfig {
@@ -321,6 +332,7 @@ class ReflectionViewModel(application: Application) : AndroidViewModel(applicati
             text(buildSystemPromptText(language))
         }
     )
+    }
 
     private val modelCache = mutableMapOf<String, GenerativeModel>()
 
@@ -462,7 +474,8 @@ class ReflectionViewModel(application: Application) : AndroidViewModel(applicati
                 _uiState.value = ReflectionUiState.Error(
                     message = context.getString(kind.messageRes),
                     errorKind = kind,
-                    canRetry = kind != ReflectionErrorKind.REGION_UNAVAILABLE
+                    canRetry = kind != ReflectionErrorKind.REGION_UNAVAILABLE &&
+                        kind != ReflectionErrorKind.NOT_CONFIGURED
                 )
             }
         }
