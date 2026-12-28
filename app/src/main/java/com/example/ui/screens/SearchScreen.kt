@@ -22,7 +22,12 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AssistChip
@@ -33,18 +38,22 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.AppLanguage
@@ -82,6 +91,17 @@ private val THIRUVALLUVAR_QUICK_SEARCH_TERMS = listOf(
     "ஊடல்"
 )
 
+private val AI_SEARCH_KEYWORDS = listOf(
+    "ai", "காதல் ai", "துணை", "ask", "chat", "chatbot",
+    "assistant", "bot", "உதவி", "வழிகாட்டி", "ஆலோசனை", "கேள்", "thunai"
+)
+
+internal fun isAiCompanionQuery(query: String): Boolean {
+    val q = query.trim().lowercase()
+    if (q.isEmpty()) return false
+    return AI_SEARCH_KEYWORDS.any { it in q }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SearchScreen(
@@ -96,7 +116,8 @@ fun SearchScreen(
     onShareImage: (KuralEntity) -> Unit,
     modifier: Modifier = Modifier,
     selectedLanguage: AppLanguage = AppLanguage.TAMIL,
-    translationStatusFor: (KuralEntity) -> TranslationStatus = { TranslationStatus.OriginalTamil }
+    translationStatusFor: (KuralEntity) -> TranslationStatus = { TranslationStatus.OriginalTamil },
+    onOpenAiChat: () -> Unit = {}
 ) {
     val olaColors = LocalOlaichuvadiColors.current
     val uiStrings = LocalAppUiStrings.current
@@ -251,6 +272,11 @@ fun SearchScreen(
                                 )
                             }
                         }
+                        Spacer(modifier = Modifier.height(18.dp))
+                        SearchAiCompanionCard(
+                            selectedLanguage = selectedLanguage,
+                            onOpenAiChat = onOpenAiChat
+                        )
                     }
                 }
 
@@ -325,10 +351,16 @@ fun SearchScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center
                         )
+                        Spacer(modifier = Modifier.height(20.dp))
+                        SearchAiCompanionCard(
+                            selectedLanguage = selectedLanguage,
+                            onOpenAiChat = onOpenAiChat
+                        )
                     }
                 }
 
                 is SearchUiState.Success -> {
+                    val showAiResult = remember(query) { isAiCompanionQuery(query) }
                     HorizontalDivider(
                         thickness = 1.dp,
                         color = olaColors.hairline.copy(alpha = 0.55f),
@@ -338,6 +370,15 @@ fun SearchScreen(
                         modifier = Modifier.fillMaxSize(),
                         contentPadding = PaddingValues(bottom = 20.dp)
                     ) {
+                        if (showAiResult) {
+                            item(key = "ai_companion_result") {
+                                SearchAiCompanionCard(
+                                    selectedLanguage = selectedLanguage,
+                                    onOpenAiChat = onOpenAiChat,
+                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+                                )
+                            }
+                        }
                         items(
                             items = searchUiState.results,
                             key = { it.uid },
@@ -356,6 +397,71 @@ fun SearchScreen(
                 }
             }
             }
+        }
+    }
+}
+
+@Composable
+private fun SearchAiCompanionCard(
+    selectedLanguage: AppLanguage,
+    onOpenAiChat: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val aiText = remember(selectedLanguage) { aiChatStringsFor(selectedLanguage) }
+    Surface(
+        onClick = onOpenAiChat,
+        shape = RoundedCornerShape(18.dp),
+        color = AiSlatePalette.BgMid,
+        border = BorderStroke(1.dp, AiSlatePalette.SkyAccent.copy(alpha = 0.65f)),
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("search_ai_companion_card")
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Surface(
+                shape = CircleShape,
+                color = AiSlatePalette.SkyContainer,
+                border = BorderStroke(1.dp, AiSlatePalette.SkyAccent.copy(alpha = 0.6f))
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.AutoAwesome,
+                    contentDescription = null,
+                    tint = AiSlatePalette.SkyBright,
+                    modifier = Modifier
+                        .padding(9.dp)
+                        .size(20.dp)
+                )
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = aiText.homeCardTitle,
+                    fontFamily = serifFontFamilyFor(selectedLanguage),
+                    fontWeight = FontWeight.Bold,
+                    style = MaterialTheme.typography.titleSmall,
+                    color = AiSlatePalette.TextPrimary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = aiText.homeCardSubtitle,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = AiSlatePalette.TextSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                contentDescription = aiText.homeCardCta,
+                tint = AiSlatePalette.SkyBright,
+                modifier = Modifier.size(18.dp)
+            )
         }
     }
 }

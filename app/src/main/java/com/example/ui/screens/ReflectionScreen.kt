@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.ErrorOutline
@@ -67,7 +68,8 @@ fun ReflectionScreen(
     onSubmit: () -> Unit,
     onClear: () -> Unit,
     modifier: Modifier = Modifier,
-    onRetry: () -> Unit = onSubmit
+    onRetry: () -> Unit = onSubmit,
+    onOpenAiChat: () -> Unit = {}
 ) {
     val olaColors = LocalOlaichuvadiColors.current
     val uiStrings = LocalAppUiStrings.current
@@ -89,13 +91,50 @@ fun ReflectionScreen(
                 .padding(horizontal = 20.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Text(
-                text = uiStrings.reflectionTitle,
-                fontFamily = serifFontFamilyFor(appLanguage),
-                fontWeight = FontWeight.Bold,
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.primary
-            )
+            val aiText = androidx.compose.runtime.remember(appLanguage) {
+                aiChatStringsFor(appLanguage)
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = uiStrings.reflectionTitle,
+                    fontFamily = serifFontFamilyFor(appLanguage),
+                    fontWeight = FontWeight.Bold,
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.weight(1f)
+                )
+                Surface(
+                    onClick = onOpenAiChat,
+                    shape = RoundedCornerShape(50),
+                    color = AiSlatePalette.BgMid,
+                    border = BorderStroke(1.dp, AiSlatePalette.SkyAccent.copy(alpha = 0.8f)),
+                    modifier = Modifier.testTag("reflection_open_ai_chat_card")
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.AutoAwesome,
+                            contentDescription = null,
+                            tint = AiSlatePalette.SkyBright,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Text(
+                            text = aiText.homeCardTitle,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = AiSlatePalette.TextPrimary,
+                            maxLines = 1
+                        )
+                    }
+                }
+            }
 
             Text(
                 text = uiStrings.reflectionSubtitle,

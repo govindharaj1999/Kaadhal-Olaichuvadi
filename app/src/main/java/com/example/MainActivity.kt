@@ -636,7 +636,8 @@ private fun KaadhalOlaichuvadiApp(
                                 onToggleFavourite = kuralViewModel::toggleFavourite,
                                 onShareImage = shareImageAction,
                                 selectedLanguage = currentLanguage,
-                                translationStatusFor = translationStatusFor
+                                translationStatusFor = translationStatusFor,
+                                onOpenAiChat = { navController.navigate(ROUTE_AI_CHAT) }
                             )
                         }
 
@@ -673,7 +674,8 @@ private fun KaadhalOlaichuvadiApp(
                                     reflectionViewModel.updatePrompt("")
                                     reflectionViewModel.clearReflection()
                                 },
-                                onRetry = { reflectionViewModel.retryLastQuery(currentLanguage) }
+                                onRetry = { reflectionViewModel.retryLastQuery(currentLanguage) },
+                                onOpenAiChat = { navController.navigate(ROUTE_AI_CHAT) }
                             )
                         }
 

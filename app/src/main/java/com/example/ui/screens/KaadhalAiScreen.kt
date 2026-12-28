@@ -62,14 +62,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.data.AppLanguage
+import com.example.isFirebaseInitialized
 import com.example.ui.KaadhalAiUiState
 import com.example.ui.i18n.sansFontFamilyFor
 import com.example.ui.i18n.serifFontFamilyFor
@@ -94,6 +98,8 @@ fun KaadhalAiScreen(
 ) {
     BackHandler { onBack() }
 
+    val context = LocalContext.current
+    val isFirebaseReady = remember(context) { isFirebaseInitialized(context) }
     val strings = remember(selectedLanguage) { aiChatStringsFor(selectedLanguage) }
     val listState = rememberLazyListState()
 
@@ -215,6 +221,36 @@ fun KaadhalAiScreen(
                                 tint = AiSlatePalette.TextSecondary
                             )
                         }
+                    }
+                }
+            }
+
+            if (!isFirebaseReady) {
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = AiSlatePalette.ErrorBg,
+                    border = BorderStroke(0.9.dp, AiSlatePalette.ErrorBorder.copy(alpha = 0.55f)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                        .testTag("ai_chat_firebase_notice")
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.ErrorOutline,
+                            contentDescription = null,
+                            tint = AiSlatePalette.ErrorText,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(
+                            text = stringResource(R.string.reflection_error_not_configured),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = AiSlatePalette.ErrorText
+                        )
                     }
                 }
             }

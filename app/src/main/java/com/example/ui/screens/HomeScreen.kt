@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -130,7 +131,8 @@ fun HomeScreen(
             item(key = "hero", contentType = "hero") {
                 ModernEditorialHeroHeader(
                     activeCollection = activeCollection,
-                    onOpenSettings = onOpenSettings
+                    onOpenSettings = onOpenSettings,
+                    onOpenAiChat = onOpenAiChat
                 )
             }
 
@@ -198,7 +200,7 @@ fun HomeScreen(
                 )
             }
 
-            // Warm Ask AI Companion entry point on Home Screen (bottom tabs unchanged)
+            // Warm Ask AI Companion entry point on Home Screen (plus top-right hero AI pill above the fold)
             item(key = "ask_ai_chat", contentType = "ask_ai_chat") {
                 AskAiBannerCard(
                     onOpenAiChat = onOpenAiChat,
@@ -308,7 +310,8 @@ private fun OrnamentalSectionHeading(
 @Composable
 private fun ModernEditorialHeroHeader(
     activeCollection: KuralCollection,
-    onOpenSettings: () -> Unit
+    onOpenSettings: () -> Unit,
+    onOpenAiChat: () -> Unit
 ) {
     val olaColors = LocalOlaichuvadiColors.current
     val uiStrings = LocalAppUiStrings.current
@@ -370,27 +373,61 @@ private fun ModernEditorialHeroHeader(
                     )
             )
 
-            IconButton(
-                onClick = onOpenSettings,
+            Row(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .statusBarsPadding()
-                    .padding(top = 8.dp, end = 12.dp)
-                    .testTag("home_settings_button")
+                    .padding(top = 8.dp, end = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Surface(
-                    shape = CircleShape,
-                    color = Color(0x99280E4D),
-                    border = BorderStroke(1.dp, olaColors.goldBright.copy(alpha = 0.75f))
+                    onClick = onOpenAiChat,
+                    shape = RoundedCornerShape(50),
+                    color = Color(0xCC280E4D),
+                    border = BorderStroke(1.dp, olaColors.goldBright.copy(alpha = 0.85f)),
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag("home_hero_ai_button")
                 ) {
-                    Icon(
-                        imageVector = Icons.Filled.Settings,
-                        contentDescription = uiStrings.settingsTitle,
-                        tint = Color(0xFFFFF3CC),
-                        modifier = Modifier
-                            .padding(8.dp)
-                            .size(22.dp)
-                    )
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.AutoAwesome,
+                            contentDescription = aiChatStringsFor(appLanguage).title,
+                            tint = Color(0xFFFFE082),
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Text(
+                            text = "AI",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFFFFF3CC)
+                        )
+                    }
+                }
+
+                IconButton(
+                    onClick = onOpenSettings,
+                    modifier = Modifier.testTag("home_settings_button")
+                ) {
+                    Surface(
+                        shape = CircleShape,
+                        color = Color(0x99280E4D),
+                        border = BorderStroke(1.dp, olaColors.goldBright.copy(alpha = 0.75f))
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Settings,
+                            contentDescription = uiStrings.settingsTitle,
+                            tint = Color(0xFFFFF3CC),
+                            modifier = Modifier
+                                .padding(8.dp)
+                                .size(22.dp)
+                        )
+                    }
                 }
             }
 
