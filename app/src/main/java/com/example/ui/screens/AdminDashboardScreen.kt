@@ -63,6 +63,7 @@ import com.example.R
 import com.example.analytics.ActivityFilterState
 import com.example.analytics.AdminAccessState
 import com.example.analytics.AdminAnalyticsStats
+import com.example.ui.components.AdminSignatureSettingsCard
 import com.example.analytics.DailyUsagePoint
 import com.example.analytics.InstallChannel
 import com.example.analytics.OwnerReleaseMetadata
@@ -95,7 +96,12 @@ fun AdminDashboardScreen(
     onSaveRetentionPolicy: (Int, Boolean) -> Unit = { _, _ -> },
     ownerActionMessage: String? = null,
     announcements: List<String> = emptyList(),
-    onOpenTranslationManager: (() -> Unit)? = null
+    onOpenTranslationManager: (() -> Unit)? = null,
+    onSaveSignatureText: (String) -> Unit = {},
+    onPickSignatureImage: () -> Unit = {},
+    onRemoveSignatureImage: () -> Unit = {},
+    onClearAllSignature: () -> Unit = {},
+    signatureStatusMessage: String? = null
 ) {
     when (val access = uiState.accessState) {
         is AdminAccessState.Unauthorized -> {
@@ -212,6 +218,11 @@ fun AdminDashboardScreen(
                     onSaveRetentionPolicy = onSaveRetentionPolicy,
                     ownerActionMessage = ownerActionMessage,
                     onOpenTranslationManager = onOpenTranslationManager,
+                    onSaveSignatureText = onSaveSignatureText,
+                    onPickSignatureImage = onPickSignatureImage,
+                    onRemoveSignatureImage = onRemoveSignatureImage,
+                    onClearAllSignature = onClearAllSignature,
+                    signatureStatusMessage = signatureStatusMessage,
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(innerPadding)
@@ -504,6 +515,11 @@ private fun AdminAuthorizedContent(
     onSaveRetentionPolicy: (Int, Boolean) -> Unit,
     ownerActionMessage: String?,
     onOpenTranslationManager: (() -> Unit)? = null,
+    onSaveSignatureText: (String) -> Unit = {},
+    onPickSignatureImage: () -> Unit = {},
+    onRemoveSignatureImage: () -> Unit = {},
+    onClearAllSignature: () -> Unit = {},
+    signatureStatusMessage: String? = null,
     modifier: Modifier = Modifier
 ) {
     val uiStrings = LocalAppUiStrings.current
@@ -559,6 +575,17 @@ private fun AdminAuthorizedContent(
                 onOpen = onOpenDownloadedApk,
                 onSave = onSaveDownloadedApk,
                 actionMessage = ownerActionMessage
+            )
+        }
+
+        // Owner-only Copy & Share Signature Settings (rendered solely for verified Owner)
+        item(key = "admin_signature_settings_card") {
+            AdminSignatureSettingsCard(
+                onSaveSignatureText = onSaveSignatureText,
+                onPickSignatureImage = onPickSignatureImage,
+                onRemoveSignatureImage = onRemoveSignatureImage,
+                onClearAllSignature = onClearAllSignature,
+                statusMessage = signatureStatusMessage
             )
         }
 

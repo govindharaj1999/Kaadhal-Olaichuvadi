@@ -13,6 +13,7 @@
     <string name="nav_search">தேடல்</string>
     <string name="nav_favourites">விருப்பம்</string>
     <string name="nav_reflection">சிந்தனை</string>
+    <string name="nav_ai_chat">காதல் AI</string>
     <string name="label_daily_kural">இன்றைய குறள்</string>
     <string name="label_collections_heading">இரு தனித்தனி ஓலைத் தொகுப்புகள்</string>
     <string name="label_sections_title">நம்முடைய காதல் பிரிவுகள்</string>
@@ -450,6 +451,26 @@
     <string name="grand_launch_mood_5">மனக்கவலையாக</string>
     <string name="grand_launch_panel_cd">நிலை %1$s: %2$s</string>
     <string name="grand_launch_selected_status">தேர்ந்தெடுத்த நிலை: %1$s • %2$s</string>
+
+    <!-- Auth Error Helper -->
+    <string name="auth_missing_web_client_id">Google உள்நுழைவுக்கான Web Client ID (default_web_client_id) கிடைக்கவில்லை. google-services.json இணைக்கப்பட்டுள்ளதா எனச் சரிபார்க்கவும்.</string>
+
+    <!-- Owner-only Copy & Share Signature Settings -->
+    <string name="admin_signature_title">கையொப்ப அமைப்புகள் (Signature Settings)</string>
+    <string name="admin_signature_subtitle">நகலெடுக்கும் மற்றும் பகிரும் ஒவ்வொரு குறள் உரையிலும் படத்திலும் உங்கள் கையொப்பத்தைச் சேர்க்கவும். (உரிமையாளர் மட்டும்)</string>
+    <string name="admin_signature_text_label">கையொப்ப உரை (Signature Text)</string>
+    <string name="admin_signature_text_placeholder">எ.கா: அன்புடன், சு. கோவிந்தராஜன்</string>
+    <string name="admin_signature_save_button">கையொப்பத்தைச் சேமி</string>
+    <string name="admin_signature_upload_button">கையொப்பப் படம் பதிவேற்று</string>
+    <string name="admin_signature_remove_image_button">படத்தை நீக்கு</string>
+    <string name="admin_signature_clear_all_button">அனைத்தையும் அழி</string>
+    <string name="admin_signature_image_preview_cd">தற்போதைய கையொப்பப் படம்</string>
+    <string name="admin_signature_no_image">கையொப்பப் படம் சேர்க்கப்படவில்லை.</string>
+    <string name="admin_signature_saved_msg">கையொப்பம் சேமிக்கப்பட்டது. இனி நகலெடுக்கும் மற்றும் பகிரும் குறள்களில் சேர்க்கப்படும்.</string>
+    <string name="admin_signature_image_saved_msg">கையொப்பப் படம் புதுப்பிக்கப்பட்டது.</string>
+    <string name="admin_signature_image_removed_msg">கையொப்பப் படம் நீக்கப்பட்டது.</string>
+    <string name="admin_signature_cleared_msg">கையொப்ப அமைப்புகள் அழிக்கப்பட்டன.</string>
+    <string name="admin_signature_local_note">பாதுகாப்புக் குறிப்பு: இந்தக் கையொப்பம் உங்கள் சாதனத்தில் மட்டுமே பாதுகாப்பாகச் சேமிக்கப்படுகிறது (பாதுகாக்கப்பட்ட Firestore / Storage விதிகள் மாற்றப்படவில்லை).</string>
 </resources>
 
 

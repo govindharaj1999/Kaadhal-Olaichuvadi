@@ -89,10 +89,12 @@ object KuralShareTemplate {
             }
         }
 
+        val signatureText = ShareSignatureStore.getSignatureText(context)
+
         if (language != AppLanguage.TAMIL && translation != null &&
             (translation.line1.isNotBlank() || translation.meaning.isNotBlank())
         ) {
-            return buildString {
+            val baseText = buildString {
                 appendLine(projectTitle)
                 appendLine(attribution)
                 appendLine()
@@ -114,9 +116,10 @@ object KuralShareTemplate {
                 appendLine()
                 append(OFFICIAL_WEBSITE_URL)
             }
+            return ShareSignatureStore.appendSignatureIfPresent(baseText, signatureText)
         }
 
-        return buildString {
+        val baseText = buildString {
             appendLine(projectTitle)
             appendLine(attribution)
             appendLine()
@@ -130,5 +133,6 @@ object KuralShareTemplate {
             appendLine("$meaningLabel: ${kural.meaning}")
             append(OFFICIAL_WEBSITE_URL)
         }
+        return ShareSignatureStore.appendSignatureIfPresent(baseText, signatureText)
     }
 }

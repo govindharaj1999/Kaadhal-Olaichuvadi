@@ -35,7 +35,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -52,6 +55,7 @@ import com.example.data.KuralEntity
 import com.example.data.KuralTranslationEntry
 import com.example.share.KuralShareTemplate
 import com.example.share.ShareOutcome
+import com.example.share.ShareSignatureStore
 import com.example.share.SocialShareEngine
 import com.example.ui.i18n.collectionLocalizedTitle
 import com.example.ui.i18n.uiStringsFor
@@ -112,10 +116,13 @@ fun SocialShareBottomSheet(
         }
     }
 
-    val shareText = if (kural != null) {
-        KuralShareTemplate.buildShareText(context, kural, language, translation)
-    } else {
-        SocialShareEngine.buildWebsiteShareText(context, websiteUrl)
+    val signatureRevision by ShareSignatureStore.revision.collectAsStateWithLifecycle()
+    val shareText = remember(kural, language, translation, websiteUrl, signatureRevision) {
+        if (kural != null) {
+            KuralShareTemplate.buildShareText(context, kural, language, translation)
+        } else {
+            SocialShareEngine.buildWebsiteShareText(context, websiteUrl)
+        }
     }
     val targetUrl = if (kural != null) KuralShareTemplate.buildKuralUrl(kural) else websiteUrl
     val shortXText = if (kural != null) {

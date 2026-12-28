@@ -11,6 +11,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -30,6 +31,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
@@ -89,6 +91,7 @@ import com.example.data.TranslationGenerationStore
 import com.example.data.TranslationStatus
 import com.example.share.KuralImageSharer
 import com.example.share.KuralShareTemplate
+import com.example.share.ShareSignatureStore
 import com.example.ui.AdminDashboardViewModel
 import com.example.ui.KaadhalAiViewModel
 import com.example.ui.KuralDetailUiState
@@ -150,7 +153,8 @@ private val TOP_LEVEL_TABS = listOf(
     TopLevelTab(ROUTE_HOME, R.string.nav_home, Icons.Filled.Home, "nav_home"),
     TopLevelTab(ROUTE_SEARCH, R.string.nav_search, Icons.Filled.Search, "nav_search"),
     TopLevelTab(ROUTE_FAVOURITES, R.string.nav_favourites, Icons.Filled.Favorite, "nav_favourites"),
-    TopLevelTab(ROUTE_REFLECTION, R.string.nav_reflection, Icons.Filled.AutoAwesome, "nav_reflection")
+    TopLevelTab(ROUTE_REFLECTION, R.string.nav_reflection, Icons.Filled.AutoAwesome, "nav_reflection"),
+    TopLevelTab(ROUTE_AI_CHAT, R.string.nav_ai_chat, Icons.Filled.Forum, "nav_ai_chat")
 )
 
 class MainActivity : ComponentActivity() {
@@ -270,9 +274,11 @@ private fun KaadhalOlaichuvadiApp(
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
-    val showTopLevelNav = TOP_LEVEL_TABS.any { tab ->
-        currentDestination?.hierarchy?.any { it.route == tab.route } == true
-    }
+    val showTopLevelNav = TOP_LEVEL_TABS
+        .filter { it.route != ROUTE_AI_CHAT }
+        .any { tab ->
+            currentDestination?.hierarchy?.any { it.route == tab.route } == true
+        }
 
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -449,12 +455,18 @@ private fun KaadhalOlaichuvadiApp(
 
     val navigateTab: (String) -> Unit = remember(navController) {
         { route ->
-            navController.navigate(route) {
-                popUpTo(ROUTE_HOME) {
-                    saveState = true
+            if (route == ROUTE_AI_CHAT) {
+                navController.navigate(ROUTE_AI_CHAT) {
+                    launchSingleTop = true
                 }
-                launchSingleTop = true
-                restoreState = true
+            } else {
+                navController.navigate(route) {
+                    popUpTo(ROUTE_HOME) {
+                        saveState = true
+                    }
+                    launchSingleTop = true
+                    restoreState = true
+                }
             }
         }
     }
@@ -510,19 +522,25 @@ private fun KaadhalOlaichuvadiApp(
                                 val selected = currentDestination?.hierarchy?.any {
                                     it.route == tab.route
                                 } == true
+                                val tabLabel = if (tab.route == ROUTE_AI_CHAT) {
+                                    stringResource(tab.labelRes)
+                                } else {
+                                    tab.labelFor(uiStrings)
+                                }
                                 NavigationBarItem(
                                     selected = selected,
                                     onClick = { navigateTab(tab.route) },
                                     icon = {
                                         Icon(
                                             imageVector = tab.icon,
-                                            contentDescription = tab.labelFor(uiStrings)
+                                            contentDescription = tabLabel
                                         )
                                     },
                                     label = {
                                         Text(
-                                            text = tab.labelFor(uiStrings),
-                                            style = MaterialTheme.typography.labelMedium,
+                                            text = tabLabel,
+                                            maxLines = 1,
+                                            style = MaterialTheme.typography.labelSmall,
                                             fontWeight = if (selected) {
                                                 androidx.compose.ui.text.font.FontWeight.Bold
                                             } else {
@@ -560,18 +578,24 @@ private fun KaadhalOlaichuvadiApp(
                             val selected = currentDestination?.hierarchy?.any {
                                 it.route == tab.route
                             } == true
+                            val tabLabel = if (tab.route == ROUTE_AI_CHAT) {
+                                stringResource(tab.labelRes)
+                            } else {
+                                tab.labelFor(uiStrings)
+                            }
                             NavigationRailItem(
                                 selected = selected,
                                 onClick = { navigateTab(tab.route) },
                                 icon = {
                                     Icon(
                                         imageVector = tab.icon,
-                                        contentDescription = tab.labelFor(uiStrings)
+                                        contentDescription = tabLabel
                                     )
                                 },
                                 label = {
                                     Text(
-                                        text = tab.labelFor(uiStrings),
+                                        text = tabLabel,
+                                        maxLines = 1,
                                         style = MaterialTheme.typography.labelMedium
                                     )
                                 },
@@ -838,6 +862,22 @@ private fun KaadhalOlaichuvadiApp(
                                 return@composable
                             }
                             var ownerActionMessage by remember { mutableStateOf<String?>(null) }
+                            var signatureStatusMessage by remember { mutableStateOf<String?>(null) }
+                            val pickSignatureImageLauncher = rememberLauncherForActivityResult(
+                                contract = ActivityResultContracts.PickVisualMedia()
+                            ) { selectedUri ->
+                                if (selectedUri != null && isOwnerAuthorizedNow()) {
+                                    scope.launch {
+                                        val res = ShareSignatureStore.saveSignatureImageFromUri(context, selectedUri)
+                                        signatureStatusMessage = if (res.isSuccess) {
+                                            context.getString(R.string.admin_signature_image_saved_msg)
+                                        } else {
+                                            res.exceptionOrNull()?.localizedMessage
+                                                ?: context.getString(R.string.msg_share_error)
+                                        }
+                                    }
+                                }
+                            }
                             val saveApkLauncher = rememberLauncherForActivityResult(
                                 contract = ActivityResultContracts.CreateDocument("application/vnd.android.package-archive")
                             ) { targetUri ->
@@ -910,7 +950,33 @@ private fun KaadhalOlaichuvadiApp(
                                         translationBatchManager.syncProgressFromCache()
                                         navController.navigate(ROUTE_ADMIN_TRANSLATIONS)
                                     }
-                                }
+                                },
+                                onSaveSignatureText = { newText ->
+                                    if (isOwnerAuthorizedNow()) {
+                                        ShareSignatureStore.saveSignatureText(context, newText)
+                                        signatureStatusMessage = context.getString(R.string.admin_signature_saved_msg)
+                                    }
+                                },
+                                onPickSignatureImage = {
+                                    if (isOwnerAuthorizedNow()) {
+                                        pickSignatureImageLauncher.launch(
+                                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                                        )
+                                    }
+                                },
+                                onRemoveSignatureImage = {
+                                    if (isOwnerAuthorizedNow()) {
+                                        ShareSignatureStore.clearSignatureImage(context)
+                                        signatureStatusMessage = context.getString(R.string.admin_signature_image_removed_msg)
+                                    }
+                                },
+                                onClearAllSignature = {
+                                    if (isOwnerAuthorizedNow()) {
+                                        ShareSignatureStore.clearAll(context)
+                                        signatureStatusMessage = context.getString(R.string.admin_signature_cleared_msg)
+                                    }
+                                },
+                                signatureStatusMessage = signatureStatusMessage
                             )
                         }
 

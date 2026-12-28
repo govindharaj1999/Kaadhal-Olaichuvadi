@@ -105,11 +105,15 @@ object SocialShareEngine {
         val hasTrans = language != AppLanguage.TAMIL && translation != null && translation.meaning.isNotBlank()
         val body = if (hasTrans) translation.meaning else kural.meaning
         val heading = if (hasTrans) uiStrings.meaningLabel else context.getString(R.string.label_meaning_heading)
-        return buildString {
+        val base = buildString {
             appendLine("${uiStrings.kuralNumberPrefix}: ${kural.kuralNumber}")
             appendLine("$heading: $body")
             append("— ${KuralShareTemplate.OFFICIAL_ATTRIBUTION}")
         }
+        return ShareSignatureStore.appendSignatureIfPresent(
+            base,
+            ShareSignatureStore.getSignatureText(context)
+        )
     }
 
     fun buildCollectionShareText(

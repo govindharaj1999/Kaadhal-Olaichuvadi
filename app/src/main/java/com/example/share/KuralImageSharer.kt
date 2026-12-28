@@ -386,6 +386,10 @@ object KuralImageSharer {
         canvas.restore()
 
         // When showing a translation, also keep a compact original Tamil line preserved near bottom
+        val signatureBitmap = ShareSignatureStore.getSignatureBitmap(context, maxWidth = 300, maxHeight = 76)
+        val signatureText = ShareSignatureStore.getSignatureText(context)
+        val hasSignatureVisual = signatureBitmap != null || signatureText.isNotBlank()
+
         if (hasTranslation) {
             val refPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
                 typeface = tamilSans
@@ -399,10 +403,53 @@ object KuralImageSharer {
                 .setTextDirection(TextDirectionHeuristics.LTR)
                 .setLineSpacing(6f, 1.1f)
                 .build()
+            val refAnchor = if (hasSignatureVisual) height - 305f else height - 250f
             canvas.save()
-            canvas.translate(90f, (height - 250f).coerceAtLeast(816f + meaningLayout.height + 24f))
+            canvas.translate(90f, refAnchor.coerceAtLeast(816f + meaningLayout.height + 24f))
             refLayout.draw(canvas)
             canvas.restore()
+        }
+
+        // Optional owner-editable signature stamp (image + text) positioned cleanly above footer rule
+        if (hasSignatureVisual) {
+            var sigBottomY = height - 170f
+            if (signatureText.isNotBlank()) {
+                val sigTextPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+                    typeface = Typeface.create(
+                        if (language == AppLanguage.TAMIL) tamilSerif else Typeface.SERIF,
+                        Typeface.ITALIC
+                    )
+                    color = 0xFF6B4E2E.toInt()
+                    textSize = 24f
+                    textAlign = Paint.Align.CENTER
+                }
+                val displaySig = if (signatureText.length > 64) {
+                    signatureText.take(63) + "…"
+                } else {
+                    signatureText
+                }
+                canvas.drawText(displaySig, width / 2f, sigBottomY, sigTextPaint)
+                sigBottomY -= 30f
+            }
+            if (signatureBitmap != null) {
+                val drawW = signatureBitmap.width.toFloat()
+                val drawH = signatureBitmap.height.toFloat()
+                val maxW = 260f
+                val maxH = 72f
+                val ratio = minOf(maxW / drawW, maxH / drawH, 1f)
+                val targetW = drawW * ratio
+                val targetH = drawH * ratio
+                val left = (width - targetW) / 2f
+                val top = (sigBottomY - targetH).coerceAtLeast(height - 275f)
+                val sigPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+                canvas.drawBitmap(
+                    signatureBitmap,
+                    null,
+                    RectF(left, top, left + targetW, top + targetH),
+                    sigPaint
+                )
+                signatureBitmap.recycle()
+            }
         }
 
         canvas.drawLine(120f, height - 155f, width - 120f, height - 155f, hairlinePaint)
