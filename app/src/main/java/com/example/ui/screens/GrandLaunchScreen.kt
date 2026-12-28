@@ -40,7 +40,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -65,9 +67,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.cos
 import kotlin.math.sin
+
+internal const val GRAND_LAUNCH_DURATION_MS = 5500
 
 private val MaroonCenter = Color(0xFF4A0E1B)
 private val MaroonMid = Color(0xFF2E0810)
@@ -94,10 +99,10 @@ private val TURNAROUND_PANELS = listOf(
 )
 
 /**
- * Native Jetpack Compose Grand Launch Screen featuring a 4.5-second smooth
- * fade + scale entrance, maroon-and-gold filigree backdrop, interactive 5-panel
- * 360-degree turnaround portrait showcase, Thirukkural love quote card, and
- * primary/secondary gold action buttons leading into Home.
+ * Native Jetpack Compose Grand Launch Screen featuring a 5.5-second smooth
+ * fade + scale entrance, auto-advance to Home after 5.5 seconds (or immediately
+ * on button tap), maroon-and-gold filigree backdrop, interactive 5-panel
+ * 360-degree turnaround portrait showcase, and Thirukkural love quote card.
  */
 @Composable
 fun GrandLaunchScreen(
@@ -107,23 +112,37 @@ fun GrandLaunchScreen(
     val alphaAnim = remember { Animatable(0f) }
     val scaleAnim = remember { Animatable(0.94f) }
     var selectedIndex by remember { mutableIntStateOf(2) }
+    var hasNavigated by remember { mutableStateOf(false) }
+    val currentOnConfirm by rememberUpdatedState(onConfirm)
+
+    val navigateOnce: (Int) -> Unit = { panelIndex ->
+        if (!hasNavigated) {
+            hasNavigated = true
+            currentOnConfirm(panelIndex)
+        }
+    }
 
     LaunchedEffect(Unit) {
         launch {
             alphaAnim.animateTo(
                 targetValue = 1f,
-                animationSpec = tween(durationMillis = 4500, easing = FastOutSlowInEasing)
+                animationSpec = tween(
+                    durationMillis = GRAND_LAUNCH_DURATION_MS,
+                    easing = FastOutSlowInEasing
+                )
             )
         }
         launch {
             scaleAnim.animateTo(
                 targetValue = 1f,
                 animationSpec = tween(
-                    durationMillis = 4500,
+                    durationMillis = GRAND_LAUNCH_DURATION_MS,
                     easing = CubicBezierEasing(0.33f, 1f, 0.68f, 1f)
                 )
             )
         }
+        delay(GRAND_LAUNCH_DURATION_MS.toLong())
+        navigateOnce(selectedIndex)
     }
 
     Box(
@@ -168,11 +187,11 @@ fun GrandLaunchScreen(
             QuoteCard()
 
             GrandLaunchConfirmButton(
-                onClick = { onConfirm(selectedIndex) }
+                onClick = { navigateOnce(selectedIndex) }
             )
 
             GrandLaunchSecondaryButton(
-                onClick = { onConfirm(selectedIndex) }
+                onClick = { navigateOnce(selectedIndex) }
             )
 
             Spacer(modifier = Modifier.height(6.dp))

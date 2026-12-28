@@ -23,8 +23,8 @@ object KuralShareTemplate {
     const val CREATOR_LOCATION = "தர்மபுரி, தமிழ்நாடு, இந்தியா"
     const val OFFICIAL_ATTRIBUTION = "சு. கோவிந்தராஜன் (Govindharaj) – தர்மபுரி, தமிழ்நாடு, இந்தியா"
     const val CLASSICAL_AUTHOR_THIRUVALLUVAR = "திருவள்ளுவர்"
-    const val OFFICIAL_WEBSITE_URL = "https://sparkling-math-40e5.govindharaj716.workers.dev/"
-    const val OFFICIAL_WEBSITE_HOST = "sparkling-math-40e5.govindharaj716.workers.dev"
+    const val OFFICIAL_WEBSITE_URL = "https://damp-term-668c.govindharaj716.workers.dev/"
+    const val OFFICIAL_WEBSITE_HOST = "damp-term-668c.govindharaj716.workers.dev"
 
     fun buildCollectionUrl(collection: KuralCollection): String {
         val colParam = when (collection) {

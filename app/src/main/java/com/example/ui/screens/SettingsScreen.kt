@@ -476,26 +476,23 @@ fun SettingsScreen(
                         testTag = "settings_qr_code_item"
                     )
 
-                    HorizontalDivider(
-                        modifier = Modifier.padding(horizontal = 16.dp),
-                        color = olaColors.hairline.copy(alpha = 0.7f)
-                    )
+                    val isAuthorizedAdmin = isUserSignedIn && adminAccessState is AdminAccessState.Authorized
+                    if (isAuthorizedAdmin) {
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            color = olaColors.hairline.copy(alpha = 0.7f)
+                        )
 
-                    val badgeText = if (adminAccessState is AdminAccessState.Authorized) {
-                        strings.settingsAdminBadgeAuthorized
-                    } else {
-                        null
+                        SettingsRowItem(
+                            icon = Icons.Filled.AdminPanelSettings,
+                            title = strings.adminTitle,
+                            description = strings.adminSubtitle,
+                            badgeText = strings.settingsAdminBadgeAuthorized,
+                            badgeIsPositive = true,
+                            onClick = onOpenAdminDashboard,
+                            testTag = "settings_admin_item"
+                        )
                     }
-
-                    SettingsRowItem(
-                        icon = Icons.Filled.AdminPanelSettings,
-                        title = strings.adminTitle,
-                        description = strings.adminSubtitle,
-                        badgeText = badgeText,
-                        badgeIsPositive = adminAccessState is AdminAccessState.Authorized,
-                        onClick = onOpenAdminDashboard,
-                        testTag = "settings_admin_item"
-                    )
                 }
             }
 

@@ -172,9 +172,12 @@ fun signOutGoogle(
     onSignOutComplete: () -> Unit = {},
     context: Context? = null
 ) {
+    // Drop Firebase Auth session immediately so UI and protected routes lock down without delay
+    runCatching { safeFirebaseAuth(context)?.signOut() }
     scope.launch {
         withContext(NonCancellable) {
             try {
+                // Clear cached Credential Manager selection so next login lets user pick/switch accounts cleanly
                 credentialManager.clearCredentialState(ClearCredentialStateRequest())
             } catch (e: Exception) {
                 Log.w(AUTH_TAG, "Failed to clear credential state: ${e.message}")

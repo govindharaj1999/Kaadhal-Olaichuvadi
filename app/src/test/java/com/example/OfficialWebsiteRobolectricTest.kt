@@ -34,7 +34,7 @@ class OfficialWebsiteRobolectricTest {
     @Test
     fun classifyWebsiteUrl_allowsOfficialHttpsAndSafelyRoutesOrBlocksOthers() {
         assertEquals(
-            "https://sparkling-math-40e5.govindharaj716.workers.dev/",
+            "https://damp-term-668c.govindharaj716.workers.dev/",
             OFFICIAL_WEBSITE_URL
         )
         assertEquals(
@@ -51,11 +51,11 @@ class OfficialWebsiteRobolectricTest {
         )
         assertEquals(
             WebsiteNavigationDecision.OPEN_EXTERNAL_BROWSER,
-            classifyWebsiteUrl("https://sparkling-math-40e5.govindharaj716.workers.dev.evil.example/")
+            classifyWebsiteUrl("https://damp-term-668c.govindharaj716.workers.dev.evil.example/")
         )
         assertEquals(
             WebsiteNavigationDecision.OPEN_EXTERNAL_BROWSER,
-            classifyWebsiteUrl("http://sparkling-math-40e5.govindharaj716.workers.dev/")
+            classifyWebsiteUrl("http://damp-term-668c.govindharaj716.workers.dev/")
         )
         assertEquals(
             WebsiteNavigationDecision.OPEN_EXTERNAL_BROWSER,

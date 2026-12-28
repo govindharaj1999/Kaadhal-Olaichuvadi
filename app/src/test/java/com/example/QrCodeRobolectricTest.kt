@@ -195,8 +195,7 @@ class QrCodeRobolectricTest {
 
         composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("settings_about_item"))
         composeRule.onNodeWithTag("settings_about_item").assertIsDisplayed()
-        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("settings_admin_item"))
-        composeRule.onNodeWithTag("settings_admin_item").assertIsDisplayed()
+        assertEquals(0, composeRule.onAllNodes(hasTestTag("settings_admin_item")).fetchSemanticsNodes().size)
         composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("settings_qr_code_item"))
         composeRule.onNodeWithTag("settings_qr_code_item").assertIsDisplayed()
         composeRule.onNodeWithText("QR Code").assertIsDisplayed()

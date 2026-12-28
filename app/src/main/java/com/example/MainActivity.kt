@@ -317,10 +317,20 @@ private fun KaadhalOlaichuvadiApp(
         }
     }
 
+    val isOwnerAuthorizedNow: () -> Boolean = remember(context) {
+        {
+            val user = runCatching { safeFirebaseAuth(context)?.currentUser }.getOrNull()
+            com.example.analytics.AdminAccessEvaluator.isAuthorizedOwner(
+                email = user?.email,
+                emailVerified = user?.isEmailVerified == true
+            )
+        }
+    }
+
     val performIndividualLogout: (Boolean) -> Unit = remember(context, credentialManager, scope, snackbarHostState, userActivityRepository, adminDashboardViewModel) {
         { showSnackbar ->
             scope.launch {
-                userActivityRepository.recordLogoutForCurrentUser()
+                runCatching { userActivityRepository.recordLogoutForCurrentUser() }
                 signOutGoogle(
                     credentialManager = credentialManager,
                     scope = scope,
@@ -699,7 +709,11 @@ private fun KaadhalOlaichuvadiApp(
                                 adminAccessState = adminUiState.accessState,
                                 onBack = { navController.popBackStack() },
                                 onOpenAbout = { navController.navigate(ROUTE_ABOUT) },
-                                onOpenAdminDashboard = { navController.navigate(ROUTE_ADMIN_DASHBOARD) },
+                                onOpenAdminDashboard = {
+                                    if (isOwnerAuthorizedNow()) {
+                                        navController.navigate(ROUTE_ADMIN_DASHBOARD)
+                                    }
+                                },
                                 onOpenQrCode = { navController.navigate(ROUTE_QR_CODE) },
                                 onOpenPrivacyPolicy = { navController.navigate(ROUTE_PRIVACY_POLICY) },
                                 onOpenWebsite = { navController.navigate(ROUTE_OFFICIAL_WEBSITE) },
@@ -798,6 +812,15 @@ private fun KaadhalOlaichuvadiApp(
 
                         composable(ROUTE_ADMIN_DASHBOARD) {
                             val adminUiState by adminDashboardViewModel.uiState.collectAsStateWithLifecycle()
+                            val canAccessAdmin = isUserSignedIn &&
+                                adminUiState.accessState is AdminAccessState.Authorized &&
+                                isOwnerAuthorizedNow()
+                            if (!canAccessAdmin) {
+                                LaunchedEffect(adminUiState.accessState, isUserSignedIn) {
+                                    navController.popBackStack()
+                                }
+                                return@composable
+                            }
                             var ownerActionMessage by remember { mutableStateOf<String?>(null) }
                             val saveApkLauncher = rememberLauncherForActivityResult(
                                 contract = ActivityResultContracts.CreateDocument("application/vnd.android.package-archive")
@@ -877,8 +900,11 @@ private fun KaadhalOlaichuvadiApp(
 
                         composable(ROUTE_ADMIN_TRANSLATIONS) {
                             val adminUiState by adminDashboardViewModel.uiState.collectAsStateWithLifecycle()
-                            if (adminUiState.accessState !is AdminAccessState.Authorized) {
-                                LaunchedEffect(adminUiState.accessState) {
+                            val canAccessAdmin = isUserSignedIn &&
+                                adminUiState.accessState is AdminAccessState.Authorized &&
+                                isOwnerAuthorizedNow()
+                            if (!canAccessAdmin) {
+                                LaunchedEffect(adminUiState.accessState, isUserSignedIn) {
                                     navController.popBackStack()
                                 }
                                 return@composable

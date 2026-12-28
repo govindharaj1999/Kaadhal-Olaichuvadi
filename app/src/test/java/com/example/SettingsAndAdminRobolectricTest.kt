@@ -71,13 +71,13 @@ class SettingsAndAdminRobolectricTest {
             AdminAccessEvaluator.evaluate("govindharaj716+alias@gmail.com", emailVerified = true)
                 is AdminAccessState.Unauthorized
         )
-        assertTrue(
+        assertEquals(
+            AdminAccessState.Authorized("Govindharaj716@gmail.com"),
             AdminAccessEvaluator.evaluate("Govindharaj716@gmail.com", emailVerified = true)
-                is AdminAccessState.Unauthorized
         )
-        assertTrue(
+        assertEquals(
+            AdminAccessState.Authorized(ADMIN_EMAIL),
             AdminAccessEvaluator.evaluate(" $ADMIN_EMAIL ", emailVerified = true)
-                is AdminAccessState.Unauthorized
         )
         assertTrue(
             AdminAccessEvaluator.evaluate("normal.reader@example.com", emailVerified = true)
@@ -188,7 +188,7 @@ class SettingsAndAdminRobolectricTest {
     }
 
     @Test
-    fun settingsScreen_hasLanguageFontThemeAboutPrivacyWebsiteAndAdmin() {
+    fun settingsScreen_hasLanguageFontThemeAboutPrivacyWebsiteAndHidesAdminWhenSignedOut() {
         composeRule.setContent {
             KaadhalOlaichuvadiTheme {
                 SettingsScreen(
@@ -197,7 +197,8 @@ class SettingsAndAdminRobolectricTest {
                     onOpenAbout = {},
                     onOpenAdminDashboard = {},
                     onOpenPrivacyPolicy = {},
-                    onOpenWebsite = {}
+                    onOpenWebsite = {},
+                    isUserSignedIn = false
                 )
             }
         }
@@ -211,6 +212,25 @@ class SettingsAndAdminRobolectricTest {
         composeRule.onNodeWithTag("settings_privacy_policy_item").assertIsDisplayed()
         composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("settings_official_website_item"))
         composeRule.onNodeWithTag("settings_official_website_item").assertIsDisplayed()
+        assertEquals(0, composeRule.onAllNodes(hasTestTag("settings_admin_item")).fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun settingsScreen_showsAdminItemOnlyForAuthorizedOwner() {
+        composeRule.setContent {
+            KaadhalOlaichuvadiTheme {
+                SettingsScreen(
+                    adminAccessState = AdminAccessState.Authorized(ADMIN_EMAIL),
+                    onBack = {},
+                    onOpenAbout = {},
+                    onOpenAdminDashboard = {},
+                    onOpenPrivacyPolicy = {},
+                    onOpenWebsite = {},
+                    isUserSignedIn = true
+                )
+            }
+        }
+
         composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("settings_admin_item"))
         composeRule.onNodeWithTag("settings_admin_item").assertIsDisplayed()
     }

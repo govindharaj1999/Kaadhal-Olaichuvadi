@@ -37,12 +37,17 @@ sealed interface AdminAccessState {
 
 object AdminAccessEvaluator {
     fun evaluate(email: String?, emailVerified: Boolean): AdminAccessState {
-        if (email.isNullOrEmpty()) return AdminAccessState.SignedOut
-        return if (email == ADMIN_EMAIL && emailVerified) {
-            AdminAccessState.Authorized(email)
+        val normalized = email?.trim()
+        if (normalized.isNullOrEmpty()) return AdminAccessState.SignedOut
+        return if (normalized.equals(ADMIN_EMAIL, ignoreCase = true) && emailVerified) {
+            AdminAccessState.Authorized(normalized)
         } else {
-            AdminAccessState.Unauthorized(email = email, emailVerified = emailVerified)
+            AdminAccessState.Unauthorized(email = normalized, emailVerified = emailVerified)
         }
+    }
+
+    fun isAuthorizedOwner(email: String?, emailVerified: Boolean): Boolean {
+        return evaluate(email, emailVerified) is AdminAccessState.Authorized
     }
 }
 

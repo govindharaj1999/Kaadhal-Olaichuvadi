@@ -57,10 +57,10 @@ class SocialShareEngineRobolectricTest {
 
     @Test
     fun officialUrls_matchSparklingMathWorkerAndCollections() {
-        val expected = "https://sparkling-math-40e5.govindharaj716.workers.dev/"
+        val expected = "https://damp-term-668c.govindharaj716.workers.dev/"
         assertEquals(expected, KuralShareTemplate.OFFICIAL_WEBSITE_URL)
         assertEquals(expected, context.getString(R.string.official_website_url))
-        assertEquals("sparkling-math-40e5.govindharaj716.workers.dev", context.getString(R.string.official_website_host))
+        assertEquals("damp-term-668c.govindharaj716.workers.dev", context.getString(R.string.official_website_host))
         assertEquals("${expected}?col=original", KuralShareTemplate.buildCollectionUrl(KuralCollection.ORIGINAL_KAADHAL))
         assertEquals("${expected}?col=thiruvalluvar", KuralShareTemplate.buildCollectionUrl(KuralCollection.THIRUVALLUVAR))
         assertEquals("${expected}?col=original#verse/original/1", KuralShareTemplate.buildKuralUrl(sampleOriginal))
@@ -97,7 +97,7 @@ class SocialShareEngineRobolectricTest {
 
     @Test
     fun httpUrlValidator_blocksDangerousSchemes() {
-        assertTrue(SocialShareEngine.isHttpOrHttpsUrl("https://sparkling-math-40e5.govindharaj716.workers.dev/"))
+        assertTrue(SocialShareEngine.isHttpOrHttpsUrl("https://damp-term-668c.govindharaj716.workers.dev/"))
         assertTrue(SocialShareEngine.isHttpOrHttpsUrl("http://example.com/"))
         assertFalse(SocialShareEngine.isHttpOrHttpsUrl("javascript:alert(1)"))
         assertFalse(SocialShareEngine.isHttpOrHttpsUrl("file:///etc/passwd"))
