@@ -32,6 +32,7 @@ enum class AppLanguage(
     SANTALI("sat", "Santali", "ᱥᱟᱱᱛᱟᱲᱤ"),
     SINDHI("sd", "Sindhi", "सिंधी / سنڌي"),
     TAMIL("ta", "Tamil", "தமிழ்"),
+    TANGLISH("tg", "Tanglish", "Tanglish"),
     TELUGU("te", "Telugu", "తెలుగు"),
     URDU("ur", "Urdu", "اردو", isRtl = true);
 

@@ -130,7 +130,7 @@ class TranslationSystemRobolectricTest {
         )
         assertTrue(tvStatus is TranslationStatus.NotAvailable)
         assertEquals(1, repo2.getAvailableTranslationCount(AppLanguage.HINDI, KuralCollection.ORIGINAL_KAADHAL.id))
-        assertEquals(0, repo2.getAvailableTranslationCount(AppLanguage.HINDI, KuralCollection.THIRUVALLUVAR.id))
+        assertEquals(250, repo2.getAvailableTranslationCount(AppLanguage.HINDI, KuralCollection.THIRUVALLUVAR.id))
 
         repo2.clearLocalCache()
     }
@@ -180,7 +180,8 @@ class TranslationSystemRobolectricTest {
             collectionId = KuralCollection.THIRUVALLUVAR.id,
             query = "कोमल"
         )
-        assertTrue(noMatches.isEmpty())
+        assertTrue(7 !in noMatches)
+        assertTrue(noMatches.all { it in 1081..1330 })
 
         repo.clearLocalCache()
     }

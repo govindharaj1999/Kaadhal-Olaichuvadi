@@ -420,10 +420,13 @@ class KuralTranslationRepository(private val context: Context) {
         language: AppLanguage,
         collectionId: String
     ): Map<Int, KuralTranslationEntry> {
-        val candidatePaths = listOf(
-            "translations/${language.code}/${assetFileNameForCollection(collectionId)}",
-            "translations/${language.code}/$collectionId.json"
-        )
+        val candidatePaths = buildList {
+            add("translations/${language.code}/${assetFileNameForCollection(collectionId)}")
+            add("translations/${language.code}/$collectionId.json")
+            if (collectionId == KuralCollection.THIRUVALLUVAR.id) {
+                add("translations/${language.code}.json")
+            }
+        }
         for (assetPath in candidatePaths) {
             val jsonText = try {
                 context.assets.open(assetPath).bufferedReader(Charsets.UTF_8).use { it.readText() }
@@ -664,24 +667,59 @@ class KuralTranslationRepository(private val context: Context) {
         ): Map<Int, KuralTranslationEntry> {
             return try {
                 val trimmed = rawJson.trim()
+                val rootObject = if (trimmed.startsWith("{")) JSONObject(trimmed) else null
+                if (rootObject != null) {
+                    val rootLang = rootObject.optString("language_code", "").trim()
+                    if (rootLang.isNotBlank() && !rootLang.equals(languageCode, ignoreCase = true)) {
+                        return emptyMap()
+                    }
+                }
+                val isKuralsSchema = rootObject != null &&
+                    rootObject.has("kurals") &&
+                    !rootObject.has("translations")
                 val array = when {
                     trimmed.startsWith("[") -> JSONArray(trimmed)
-                    trimmed.startsWith("{") -> JSONObject(trimmed).optJSONArray("translations") ?: JSONArray()
+                    rootObject != null -> rootObject.optJSONArray("translations")
+                        ?: rootObject.optJSONArray("kurals")
+                        ?: JSONArray()
                     else -> return emptyMap()
                 }
                 val result = mutableMapOf<Int, KuralTranslationEntry>()
                 for (i in 0 until array.length()) {
                     val obj = array.optJSONObject(i) ?: continue
-                    val number = obj.optInt("kuralNumber", obj.optInt("id", -1))
+                    val number = if (isKuralsSchema) {
+                        obj.optInt("number", obj.optInt("kuralNumber", obj.optInt("id", -1)))
+                    } else {
+                        obj.optInt("kuralNumber", obj.optInt("id", -1))
+                    }
                     if (number <= 0) continue
                     val declaredLang = obj.optString("languageCode", languageCode).trim()
                     if (declaredLang.isNotBlank() && !declaredLang.equals(languageCode, ignoreCase = true)) {
                         continue
                     }
-                    val line1 = obj.optString("line1", "").trim()
-                    val line2 = obj.optString("line2", "").trim()
-                    val meaning = obj.optString("meaning", "").trim()
-                    val explanation = obj.optString("explanation", "").trim()
+                    val line1: String
+                    val line2: String
+                    val meaning: String
+                    val explanation: String
+                    val chapterName: String
+                    if (isKuralsSchema) {
+                        val translitLines = obj.optString("kural_transliteration", "")
+                            .trim()
+                            .split('\n', limit = 2)
+                        line1 = translitLines.getOrNull(0)?.trim().orEmpty()
+                        line2 = translitLines.getOrNull(1)?.trim().orEmpty()
+                        val directTranslation = obj.optString("translation", "").trim()
+                        val proseMeaning = obj.optString("meaning", "").trim()
+                        meaning = directTranslation.ifBlank { proseMeaning }
+                        explanation = proseMeaning.ifBlank { directTranslation }
+                        chapterName = obj.optString("adhigaram", obj.optString("chapterName", "")).trim()
+                    } else {
+                        line1 = obj.optString("line1", "").trim()
+                        line2 = obj.optString("line2", "").trim()
+                        meaning = obj.optString("meaning", "").trim()
+                        explanation = obj.optString("explanation", "").trim()
+                        chapterName = obj.optString("chapterName", "").trim()
+                    }
                     if (line1.isBlank() && line2.isBlank() && meaning.isBlank() && explanation.isBlank()) {
                         continue
                     }
@@ -709,7 +747,7 @@ class KuralTranslationRepository(private val context: Context) {
                         sectionId = sectionId,
                         sectionTitle = sectionTitle,
                         sectionDescription = sectionDescription,
-                        chapterName = obj.optString("chapterName", "").trim(),
+                        chapterName = chapterName,
                         provenance = provenance,
                         needsReview = needsReview,
                         updatedAtMillis = updatedAtMillis,

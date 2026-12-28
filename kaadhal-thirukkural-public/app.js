@@ -9,9 +9,8 @@
     versionCode: 1,
     sizeLabel: "36.99 MB (35.28 MiB)",
     sha256: "8bd5481f942ef84863d375cb5a2a489e3390f642cbb501e0cb2f9f20cb23a07c",
-    // Set to your verified HTTPS Cloudflare R2 or GitHub Releases URL after uploading the 35.28 MiB APK.
-    // Intentionally left blank so visitors are never linked to an old APK or an invented URL.
-    downloadUrl: ""
+    // Verified HTTPS GitHub Releases URL for the live Download APK button.
+    downloadUrl: "https://github.com/govindharaj1999/Kaadhal-Olaichuvadi/releases/download/v1.0.0/Kaadhal-Olaichuvadi-Latest.apk"
   };
 
   const COLLECTIONS = {
@@ -1278,6 +1277,7 @@
     if (apkBtn && APK_RELEASE.downloadUrl && /^https:\/\//i.test(APK_RELEASE.downloadUrl)) {
       apkBtn.href = APK_RELEASE.downloadUrl;
       apkBtn.setAttribute("download", APK_RELEASE.fileName);
+      apkBtn.setAttribute("rel", "noopener noreferrer");
       apkBtn.removeAttribute("aria-disabled");
       apkBtn.classList.remove("is-pending");
       apkBtn.textContent = `Download APK (${APK_RELEASE.sizeLabel})`;

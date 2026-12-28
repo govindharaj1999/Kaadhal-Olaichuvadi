@@ -1,0 +1,1756 @@
+{
+  "language_code": "en",
+  "language_name": "English",
+  "kurals": [
+    {
+      "number": 1081,
+      "kural_transliteration": "Anangu kol aai mayil kolo kanam kulai\nMadhar kol maalum en nenju.",
+      "translation": "Is she a celestial goddess, a rare peacock, or a mortal woman adorned with heavy earrings? My heart is utterly bewildered.",
+      "meaning": "When he first sees her, he wonders whether she is a divine being, a graceful peacock, or a human maiden, as his mind loses its clarity in admiration.",
+      "adhigaram": "Recognition of Beauty (Thagaiyanangurutthal)"
+    },
+    {
+      "number": 1082,
+      "kural_transliteration": "Nokkinaal nokkedhir nokkudhal thaakkananggu\nThaanaikkon tanna thudaiththu.",
+      "translation": "Meeting her returned gaze feels like facing a fierce goddess charging with an entire army.",
+      "meaning": "Her direct glance strikes his heart so powerfully that it overwhelms him like a battle-ready goddess accompanied by troops.",
+      "adhigaram": "Recognition of Beauty (Thagaiyanangurutthal)"
+    },
+    {
+      "number": 1083,
+      "kural_transliteration": "Pandariyaen kootren padhanai iniyarindhaen\nPendagaiyaal paeramark kattu.",
+      "translation": "I never knew what Death looked like before; now I have seen it in the great, warring eyes of a gentle woman.",
+      "meaning": "What he once knew only by name as Death is now clear to him: its fierce power lies in her large, captivating, maidenly eyes.",
+      "adhigaram": "Recognition of Beauty (Thagaiyanangurutthal)"
+    },
+    {
+      "number": 1084,
+      "kural_transliteration": "Kandaar uyirunnum thotraththaal pendagaip\nPaedhaikku amarththana kan.",
+      "translation": "This tender maiden carries eyes that look ready to claim the life of anyone who beholds them.",
+      "meaning": "Though she is gentle and innocent by nature, her eyes clash with that softness, holding a look capable of taking a beholder's very life.",
+      "adhigaram": "Recognition of Beauty (Thagaiyanangurutthal)"
+    },
+    {
+      "number": 1085,
+      "kural_transliteration": "Kootramo kanno pinaiyo madavaral\nNokkamim moonrum udaiththu.",
+      "translation": "Are they Death, mere eyes, or a gentle doe? This young woman's glance holds all three.",
+      "meaning": "Her gaze unites three traits at once: the deadly strike of Death, the beauty of dark eyes, and the shy tenderness of a female deer.",
+      "adhigaram": "Recognition of Beauty (Thagaiyanangurutthal)"
+    },
+    {
+      "number": 1086,
+      "kural_transliteration": "Kodumburuvam kodaa maraippin nadungganjar\nSeyyala manival kan.",
+      "translation": "If her curved brows stayed straight and veiled them, her eyes would not cause me such trembling pain.",
+      "meaning": "Her arched eyebrows leave her gaze uncovered; if they lowered to shield her eyes, he would be spared the shivering anguish of love.",
+      "adhigaram": "Recognition of Beauty (Thagaiyanangurutthal)"
+    },
+    {
+      "number": 1087,
+      "kural_transliteration": "Kadaaak kalitrinmaer kadpadaam maadhar\nPadaaa mulaimael thugil.",
+      "translation": "The cloth draped over a maiden's firm bosom is like the face-cover laid over a charging rutting elephant.",
+      "meaning": "Just as a gilded drape conceals the dangerous strength of a wild elephant, her garment veils beauty equally perilous to the beholder.",
+      "adhigaram": "Recognition of Beauty (Thagaiyanangurutthal)"
+    },
+    {
+      "number": 1088,
+      "kural_transliteration": "Onnudhar koo udaindhadhae njaadpinul\nNannaarum udkumen peedu.",
+      "translation": "Alas, my valor—feared even by foes on the battlefield—has shattered before her radiant brow.",
+      "meaning": "A warrior's strength that once terrified enemies in war collapses effortlessly at the sight of her bright, lovely forehead.",
+      "adhigaram": "Recognition of Beauty (Thagaiyanangurutthal)"
+    },
+    {
+      "number": 1089,
+      "kural_transliteration": "Pinaiyaer madanokkum naanum udaiyaadku\nAniyevano aedhila thandhu.",
+      "translation": "Why adorn her with foreign ornaments when she already possesses a doe's shy glance and natural modesty?",
+      "meaning": "Her innocent deer-like look and maidenly shyness are beauty enough; external jewelry adds nothing to her charm.",
+      "adhigaram": "Recognition of Beauty (Thagaiyanangurutthal)"
+    },
+    {
+      "number": 1090,
+      "kural_transliteration": "Undaarkan alladhu adunaraak kaamambol\nKandaar magizhcheythal inru.",
+      "translation": "Liquor intoxicates only those who drink it, never delighting mere onlookers the way love does.",
+      "meaning": "Unlike strong wine that acts only when tasted, love stirs overwhelming joy and intoxication at the very sight of the beloved.",
+      "adhigaram": "Recognition of Beauty (Thagaiyanangurutthal)"
+    },
+    {
+      "number": 1091,
+      "kural_transliteration": "Irunokku ivalungan ulladhu orunokku\nNoynokkon rannoy marundhu.",
+      "translation": "Her kohl-lined eyes hold two glances: one causes the sickness of love, and the other is its cure.",
+      "meaning": "A single glance from her dark-painted eyes inflicts love's ache, while another gentle glance heals that very pain.",
+      "adhigaram": "Reading of Signs (Kuripparithal)"
+    },
+    {
+      "number": 1092,
+      "kural_transliteration": "Kangalavu kollum sirunokkam kaamaththil\nSembaagam anru peridhu.",
+      "translation": "That brief, stolen glance she casts my way is not merely half of love—it is the greater part.",
+      "meaning": "The quick, secret look exchanged between lovers carries even more than half the weight and sweetness of love itself.",
+      "adhigaram": "Reading of Signs (Kuripparithal)"
+    },
+    {
+      "number": 1093,
+      "kural_transliteration": "Nokkinaal nokki irainjinaal ahdhaval\nYaappinul attiya neer.",
+      "translation": "She looked at me, met my eyes, and bowed her head; that shyness is water poured upon the sprout of love.",
+      "meaning": "When she catches him looking back and modestly lowers her gaze, it quietly nourishes the tender bond growing between them.",
+      "adhigaram": "Reading of Signs (Kuripparithal)"
+    },
+    {
+      "number": 1094,
+      "kural_transliteration": "Yaannokkum kaalai nilannokkum nokkaakkaal\nThaannokki mella nagum.",
+      "translation": "When I look at her, she looks down at the ground; when I look away, she watches me and softly smiles.",
+      "meaning": "Modesty makes her cast her eyes down whenever he gazes at her, yet the moment he turns away she steals a look and smiles happily.",
+      "adhigaram": "Reading of Signs (Kuripparithal)"
+    },
+    {
+      "number": 1095,
+      "kural_transliteration": "Kurikkondu nokkaamai allaal orugan\nSirakkaniththaal pola nagum",
+      "translation": "Though she pretends not to look straight at me, she squints one eye slightly and smiles within.",
+      "meaning": "Instead of a direct gaze, she gives a subtle sideways glance with a soft, knowing smile that betrays her hidden affection.",
+      "adhigaram": "Reading of Signs (Kuripparithal)"
+    },
+    {
+      "number": 1096,
+      "kural_transliteration": "Uraaa thavarpol solinum seraaarchol\nOllai unarap padum.",
+      "translation": "Even if they speak harsh words like strangers on the outside, the voice of a loving heart is quickly known.",
+      "meaning": "Outwardly indifferent words cannot hide genuine affection; a lover easily senses that no real enmity lies beneath them.",
+      "adhigaram": "Reading of Signs (Kuripparithal)"
+    },
+    {
+      "number": 1097,
+      "kural_transliteration": "Seraaach sirusollum setraarpol nokkum\nUraaarponru utraar kurippu.",
+      "translation": "Harsh little words without hatred and stern looks like a foe's are the secret signs of a stranger who truly loves.",
+      "meaning": "Feigned coolness and brief rebukes mask deep warmth, serving as unmistakable clues of love concealed under shyness.",
+      "adhigaram": "Reading of Signs (Kuripparithal)"
+    },
+    {
+      "number": 1098,
+      "kural_transliteration": "Asaiyiyarku undaandor aeeryaan nokkap\nPasaiyinal paiya nagum.",
+      "translation": "What a rare grace shines in this slender maiden when I look at her and her loving heart softens into a quiet smile.",
+      "meaning": "There is a special radiance in her gentle movement when his gaze meets hers and she answers with a warm, shy smile.",
+      "adhigaram": "Reading of Signs (Kuripparithal)"
+    },
+    {
+      "number": 1099,
+      "kural_transliteration": "Aedhilaar polap podhunokku nokkudhal\nKaadhalaar kannae ula.",
+      "translation": "Casting a casual, detached glance as if at a stranger is a habit known only to lovers.",
+      "meaning": "People deeply in love often mask their closeness in public by looking at one another as though they were ordinary strangers.",
+      "adhigaram": "Reading of Signs (Kuripparithal)"
+    },
+    {
+      "number": 1100,
+      "kural_transliteration": "Kannodu kaninai nokkokkin vaaychchorkal\nEnna payanum ila.",
+      "translation": "When two pairs of eyes agree in a single loving glance, spoken words serve no purpose at all.",
+      "meaning": "When eyes silently speak and understand the exact same affection, every verbal expression becomes unnecessary.",
+      "adhigaram": "Reading of Signs (Kuripparithal)"
+    },
+    {
+      "number": 1101,
+      "kural_transliteration": "Kandugaettu unduyirththu utrariyum aimbulanum\nOndhodi kannae ula.",
+      "translation": "All five pleasures—seeing, hearing, tasting, smelling, and touching—dwell together in this bright-bangled maiden.",
+      "meaning": "Every joy of the five senses is found completely embodied in the presence of the woman wearing gleaming bangles.",
+      "adhigaram": "Joy of Union (Punarchchi Magizhthal)"
+    },
+    {
+      "number": 1102,
+      "kural_transliteration": "Pinikku marundhu piraman aniyizhai\nThannoykkuth thaanae marundhu.",
+      "translation": "Ordinary sickness finds its remedy elsewhere; for the sickness this bejeweled maiden causes, she alone is the cure.",
+      "meaning": "Unlike bodily ailments treated with outside medicines, love's longing can only be healed by the beloved who inspired it.",
+      "adhigaram": "Joy of Union (Punarchchi Magizhthal)"
+    },
+    {
+      "number": 1103,
+      "kural_transliteration": "Thaamveezhvaar menrol thuyilin inidhugol\nThaamaraik kannaan ulagu.",
+      "translation": "Could the heaven of the lotus-eyed Vishnu be sweeter than sleeping upon the soft shoulders of one's beloved?",
+      "meaning": "He wonders whether even the supreme paradise of Lord Vishnu rivals the bliss of resting on a beloved's gentle arms.",
+      "adhigaram": "Joy of Union (Punarchchi Magizhthal)"
+    },
+    {
+      "number": 1104,
+      "kural_transliteration": "Neenggin therooum kurugunggaal thannennum\nTheeyaandup petraal ival?",
+      "translation": "When I move away it burns me; when I draw near it turns cool—where did she find such a wondrous fire?",
+      "meaning": "She radiates a magical paradox unlike any ordinary flame: distance brings burning pain, while closeness brings soothing coolness.",
+      "adhigaram": "Joy of Union (Punarchchi Magizhthal)"
+    },
+    {
+      "number": 1105,
+      "kural_transliteration": "Vaetta pozhudhin avaiyavai polumae\nThottaar kadhuppinaal thol.",
+      "translation": "The shoulders of this flower-crowned maiden grant whatever joy my heart longs for at that very moment.",
+      "meaning": "Whatever sweetness he imagines or desires, her embrace delivers that exact pleasure in the very instant he thinks of it.",
+      "adhigaram": "Joy of Union (Punarchchi Magizhthal)"
+    },
+    {
+      "number": 1106,
+      "kural_transliteration": "Urudhoru uyirthalirppath theendalaal paedhaikku\nAmizhthin iyanrana thol.",
+      "translation": "Since every touch revives my very soul, this maiden's shoulders must surely be fashioned from nectar.",
+      "meaning": "Her embrace feels so life-restoring and transcendent that it seems wrought from divine ambrosia rather than mortal flesh.",
+      "adhigaram": "Joy of Union (Punarchchi Magizhthal)"
+    },
+    {
+      "number": 1107,
+      "kural_transliteration": "Thammil irundhu thamadhubaaththu undatraal\nAmmaa arivai muyakku.",
+      "translation": "Embracing this lovely dark-hued maiden feels like staying home and sharing wealth one has honestly earned.",
+      "meaning": "The contentment of her embrace equals the quiet joy of enjoying one's own home and freely sharing one's earned prosperity.",
+      "adhigaram": "Joy of Union (Punarchchi Magizhthal)"
+    },
+    {
+      "number": 1108,
+      "kural_transliteration": "Veezhum iruvarkku inidhae valiyidai\nPozhap padaaa muyakku.",
+      "translation": "To lovers who deeply cherish each other, the sweetest thing is an embrace so close not even wind can slip between.",
+      "meaning": "Mutual affection reaches its peak in a tight embrace that leaves no gap even for a breath of air to pass through.",
+      "adhigaram": "Joy of Union (Punarchchi Magizhthal)"
+    },
+    {
+      "number": 1109,
+      "kural_transliteration": "Oodal unarthal punarthal ivaigaamam\nKoodiyaar petra payan.",
+      "translation": "Sulking, understanding, and uniting—these are the true rewards won by those blessed with fulfilled love.",
+      "meaning": "The gentle cycle of playful disagreement, tender reconciliation, and renewed union forms the finest fruit of shared love.",
+      "adhigaram": "Joy of Union (Punarchchi Magizhthal)"
+    },
+    {
+      "number": 1110,
+      "kural_transliteration": "Aridhoru ariyaamai kandatraal kaamam\nSeridhorum saeyizhai maattu.",
+      "translation": "Every time I grow closer to this jeweled maiden, love feels like discovering new ignorance within deeper knowledge.",
+      "meaning": "Just as learning vast scriptures reveals how much more remains unknown, each meeting deepens love's wonder anew.",
+      "adhigaram": "Joy of Union (Punarchchi Magizhthal)"
+    },
+    {
+      "number": 1111,
+      "kural_transliteration": "Nanneerai vaazhi anichchamae ninninum\nMenneeral yaamveezh paval.",
+      "translation": "Bless you, delicate anicham flower; you are gentle indeed, yet the woman I love is softer still than you.",
+      "meaning": "Even the proverbially fragile anicham blossom yields in delicacy to the tenderness of his beloved.",
+      "adhigaram": "Praise of Her Beauty (Nalam Punainthu Uraitthal)"
+    },
+    {
+      "number": 1112,
+      "kural_transliteration": "Malarkaanin maiyaaththi nenjae ivalkan\nPalarkaanum poovokkum enru.",
+      "translation": "Oh my heart, you grow confused whenever you see blossoms, imagining her eyes are like flowers everyone else beholds.",
+      "meaning": "His fond heart mistakes ordinary garden flowers for her gaze, though her eyes surpass any bloom others can see.",
+      "adhigaram": "Praise of Her Beauty (Nalam Punainthu Uraitthal)"
+    },
+    {
+      "number": 1113,
+      "kural_transliteration": "Murimaeni muththam muruval verinaatram\nVaelungan vaeyththo lavadku.",
+      "translation": "This bamboo-shouldered maiden has tender shoots for skin, pearls for a smile, pure fragrance, and spears for dark eyes.",
+      "meaning": "Every feature of her grace rivals nature's finest emblems: sprout-soft skin, pearl-bright teeth, natural scent, and lance-like eyes.",
+      "adhigaram": "Praise of Her Beauty (Nalam Punainthu Uraitthal)"
+    },
+    {
+      "number": 1114,
+      "kural_transliteration": "Kaanin kuvalai kavizhndhu nilannokkum\nMaanizhai kannovvaem enru.",
+      "translation": "If blue waterlilies could see, they would bow their heads to the ground, admitting they cannot match her eyes.",
+      "meaning": "Even the famed kuvalai blossom would hang its head in humble shame beside the radiance of her jeweled beauty and gaze.",
+      "adhigaram": "Praise of Her Beauty (Nalam Punainthu Uraitthal)"
+    },
+    {
+      "number": 1115,
+      "kural_transliteration": "Anichchappook kaalkalaiyaal peythaal nugappirku\nNalla padaaa parai.",
+      "translation": "She wore anicham blooms without stripping their stems; the wedding drums sound no good omen for her fragile waist.",
+      "meaning": "So slight and delicate is her waist that even the tiny stems of anicham flowers weigh it down dangerously.",
+      "adhigaram": "Praise of Her Beauty (Nalam Punainthu Uraitthal)"
+    },
+    {
+      "number": 1116,
+      "kural_transliteration": "Madhiyum madandhai muganum ariyaa\nPadhiyin kalanggiya meen.",
+      "translation": "Unable to tell the moon apart from this maiden's face, the stars drift lost from their appointed paths.",
+      "meaning": "Even the heavenly stars grow bewildered, mistaking her glowing countenance for the full moon itself.",
+      "adhigaram": "Praise of Her Beauty (Nalam Punainthu Uraitthal)"
+    },
+    {
+      "number": 1117,
+      "kural_transliteration": "Aruvaay niraindha avirmadhikkup pola\nMaruvundo maadhar mugaththu.",
+      "translation": "Does this maiden's face bear a blemish like the spot upon the waxing moon that fills its empty arc?",
+      "meaning": "Though the moon grows bright as it waxes full, it carries dark stains—whereas her luminous face is utterly spotless.",
+      "adhigaram": "Praise of Her Beauty (Nalam Punainthu Uraitthal)"
+    },
+    {
+      "number": 1118,
+      "kural_transliteration": "Maadhar mugambol olivida vallaiyael\nKaadhalai vaazhi madhi.",
+      "translation": "Bless you, moon; if you could shine as brightly as this maiden's face, you too would win my love.",
+      "meaning": "He tells the moon it would earn a share of his devotion only if its glow could rival the brilliance of her face.",
+      "adhigaram": "Praise of Her Beauty (Nalam Punainthu Uraitthal)"
+    },
+    {
+      "number": 1119,
+      "kural_transliteration": "Malaranna kannaal mugamoththi yaayin\nPalarkaanath thonral madhi.",
+      "translation": "Oh moon, if you wish to resemble the face of my flower-eyed love, do not rise where everyone can see you.",
+      "meaning": "Jealous of her beauty, he urges the moon to hide itself rather than display a face like his beloved's before the world.",
+      "adhigaram": "Praise of Her Beauty (Nalam Punainthu Uraitthal)"
+    },
+    {
+      "number": 1120,
+      "kural_transliteration": "Anichchamum annaththin thooviyum maadhar\nAdikku nerunjip pazham.",
+      "translation": "Even anicham petals and swan's down feel like sharp nerunji thorns beneath this maiden's tender feet.",
+      "meaning": "Her feet are so exquisitely soft that the gentlest things on earth—anicham blooms and soft swan feathers—hurt them like thorns.",
+      "adhigaram": "Praise of Her Beauty (Nalam Punainthu Uraitthal)"
+    },
+    {
+      "number": 1121,
+      "kural_transliteration": "Paalodu thaengalan thatrae panimozhi\nVaaleyiru ooriya neer.",
+      "translation": "The sweetness on the pure teeth of this soft-spoken maiden is like milk blended harmoniously with honey.",
+      "meaning": "Every kiss and tender word from her gentle lips carries a sweetness surpassing milk mixed with pure honey.",
+      "adhigaram": "Declaration of Love's Excellence (Kaadhar Sirappuraitthal)"
+    },
+    {
+      "number": 1122,
+      "kural_transliteration": "Udambodu uyiridai ennamar ranna\nMadandhaiyodu emmidai nadpu.",
+      "translation": "The bond between this maiden and me is exactly like the bond that ties a living soul to its body.",
+      "meaning": "Their union is as inseparable and vital as life itself abiding within a physical form.",
+      "adhigaram": "Declaration of Love's Excellence (Kaadhar Sirappuraitthal)"
+    },
+    {
+      "number": 1123,
+      "kural_transliteration": "Karumaniyir paavaaynee podhaayaam veezhum\nThirunudharku illai idam.",
+      "translation": "Little image in the pupil of my eye, step aside; there is no room left for my fair-browed beloved to dwell.",
+      "meaning": "He playfully begs his own eye's reflection to leave so that the image of his beloved alone may occupy his sight.",
+      "adhigaram": "Declaration of Love's Excellence (Kaadhar Sirappuraitthal)"
+    },
+    {
+      "number": 1124,
+      "kural_transliteration": "Vaazhthal uyirkkannal aayizhai saadhal\nAdharkannal neenggum idaththu.",
+      "translation": "When united, this finely jeweled maiden is life itself to my soul; when parted, she is death.",
+      "meaning": "Her presence sustains his very existence, while separation from her brings pain as stark as dying.",
+      "adhigaram": "Declaration of Love's Excellence (Kaadhar Sirappuraitthal)"
+    },
+    {
+      "number": 1125,
+      "kural_transliteration": "Ulluvan manyaan marappin marappariyaen\nOllamark kannaal kunam.",
+      "translation": "I would try to remember her virtues if I ever forgot them—yet I have never once forgotten my bright-eyed love.",
+      "meaning": "Memory needs forgetting to awaken, and because she never leaves his thoughts, he cannot even begin to recall her anew.",
+      "adhigaram": "Declaration of Love's Excellence (Kaadhar Sirappuraitthal)"
+    },
+    {
+      "number": 1126,
+      "kural_transliteration": "Kannullin pogaar imaippin paruguvaraa\nNunniyarem kaadha lavar.",
+      "translation": "My beloved never leaves my eyes; even when I blink, he slips back unharmed—so subtle and tender is he.",
+      "meaning": "His image dwells permanently inside her eyes, so delicate that even the closing of an eyelid causes him no distress.",
+      "adhigaram": "Declaration of Love's Excellence (Kaadhar Sirappuraitthal)"
+    },
+    {
+      "number": 1127,
+      "kural_transliteration": "Kannullaar kaadha lavaraagak kannum\nEzhudhaem karappaakku arindhu.",
+      "translation": "Because my beloved lives inside my eyes, I do not paint them with kohl, fearing it might hide him away.",
+      "meaning": "Her devotion is so tender that she refuses even eye makeup lest a stroke of darkness conceal him within her gaze.",
+      "adhigaram": "Declaration of Love's Excellence (Kaadhar Sirappuraitthal)"
+    },
+    {
+      "number": 1128,
+      "kural_transliteration": "Nenjaththaar kaadha lavaraaga veythundal\nAnjudhum vaebaak karindhu.",
+      "translation": "Because my beloved abides within my heart, I fear to eat anything hot, lest the warmth should scorch him.",
+      "meaning": "Holding him constantly inside her breast, she avoids even warm food out of gentle worry for his comfort.",
+      "adhigaram": "Declaration of Love's Excellence (Kaadhar Sirappuraitthal)"
+    },
+    {
+      "number": 1129,
+      "kural_transliteration": "Imaippin karappaakku arival anaiththirkae\nAedhilar ennum iv voor.",
+      "translation": "I know that merely blinking hides my beloved from view, yet this town blames him as unloving for that alone.",
+      "meaning": "Even the briefest closing of her eyes feels like absence, while gossipy townsfolk carelessly call him cold and distant.",
+      "adhigaram": "Declaration of Love's Excellence (Kaadhar Sirappuraitthal)"
+    },
+    {
+      "number": 1130,
+      "kural_transliteration": "Uvandhuraivar ullaththul enrum igandhuraivar\nAedhilar ennum iv voor.",
+      "translation": "My beloved lives gladly inside my heart forever, yet this town slanders him as cruel and estranged.",
+      "meaning": "Outwardly parted, he never ceases to dwell joyfully within her heart, though neighbors blindly mistake distance for lack of love.",
+      "adhigaram": "Declaration of Love's Excellence (Kaadhar Sirappuraitthal)"
+    },
+    {
+      "number": 1131,
+      "kural_transliteration": "Kaamam uzhandhu varundhinaarkku aemam\nMadalalladhu illai vali.",
+      "translation": "For those suffering unrequited longing, there is no stronger refuge or defense than riding the palmyra horse (madal).",
+      "meaning": "When love's pain grows unbearable without return, ancient custom held public declaration through madal as the lover's last resort.",
+      "adhigaram": "Abandoning Modesty (Naanut Thuravuraitthal)"
+    },
+    {
+      "number": 1132,
+      "kural_transliteration": "Nonaa udambum uyirum madalaerum\nNaaninai neekki niruththu.",
+      "translation": "Setting shame aside, my unenduring body and soul have resolved to mount the madal.",
+      "meaning": "Unable to bear the torment of separation any longer, his entire being abandons modesty to proclaim his love openly.",
+      "adhigaram": "Abandoning Modesty (Naanut Thuravuraitthal)"
+    },
+    {
+      "number": 1133,
+      "kural_transliteration": "Naanodu nallaanmai pandudaiyaen inrudaiyaen\nKaamutraar aerum madal.",
+      "translation": "Once I possessed both modesty and manly restraint; today I possess only the madal ridden by desperate lovers.",
+      "meaning": "The dignity and self-control he once prized have yielded entirely to the consuming passion that drives him toward open declaration.",
+      "adhigaram": "Abandoning Modesty (Naanut Thuravuraitthal)"
+    },
+    {
+      "number": 1134,
+      "kural_transliteration": "Kaamak kadumbunal uykkum naanodu\nNallaanmai ennum punai.",
+      "translation": "The raging flood of passion sweeps away both modesty and manly strength, fragile rafts against its force.",
+      "meaning": "Restraint and dignity act like little boats, helplessly carried off when love's fierce torrent surges.",
+      "adhigaram": "Abandoning Modesty (Naanut Thuravuraitthal)"
+    },
+    {
+      "number": 1135,
+      "kural_transliteration": "Thodalaik kurundhodi thandhaal madalodu\nMaalai uzhakkum thuyar.",
+      "translation": "The maiden with stacked slender bangles gave me both the sorrow of evening and the urge to ride the madal.",
+      "meaning": "Her beauty and absence have left him trapped between lonely twilight grief and desperate public confession.",
+      "adhigaram": "Abandoning Modesty (Naanut Thuravuraitthal)"
+    },
+    {
+      "number": 1136,
+      "kural_transliteration": "Madaloorthal yaamaththum ulluvaen manra\nPadalollaa paedhaikken kan.",
+      "translation": "Even at midnight I brood on riding the madal, for my eyes refuse to sleep because of that tender maiden.",
+      "meaning": "Sleepless longing keeps his mind fixed through the dead of night on declaring his devotion openly.",
+      "adhigaram": "Abandoning Modesty (Naanut Thuravuraitthal)"
+    },
+    {
+      "number": 1137,
+      "kural_transliteration": "Kadalanna kaamam uzhandhum madalaeraap\nPennin perundhakka thil.",
+      "translation": "There is no birth nobler than womanhood, which endures passion vast as the ocean yet never mounts the madal.",
+      "meaning": "Even when struck by love's oceanic torment, a woman's quiet endurance and grace shine above all other restraint.",
+      "adhigaram": "Abandoning Modesty (Naanut Thuravuraitthal)"
+    },
+    {
+      "number": 1138,
+      "kural_transliteration": "Niraiyariyar manaliyar ennaadhu kaamam\nMaraiyirandhu manru padum.",
+      "translation": "Without pitying my weakness or lost self-control, passion breaks out of secrecy into the public square.",
+      "meaning": "Love disregards both restraint and sympathy, spilling out from private silence into the open streets.",
+      "adhigaram": "Abandoning Modesty (Naanut Thuravuraitthal)"
+    },
+    {
+      "number": 1139,
+      "kural_transliteration": "Arigilaar ellaarum enraeen kaamam\nMarugin marugum marundu.",
+      "translation": "Thinking no one knows because I kept silent, my passion wanders bewildered through the public street.",
+      "meaning": "Though he tries to stay quiet, love's bewilderment reveals itself openly to everyone passing by.",
+      "adhigaram": "Abandoning Modesty (Naanut Thuravuraitthal)"
+    },
+    {
+      "number": 1140,
+      "kural_transliteration": "Yaamgannin kaana naguba arivillaar\nYaambatta thaambadaa aaru.",
+      "translation": "Fools laugh openly before my very eyes because they have never suffered the torment I endure.",
+      "meaning": "Those untouched by deep love mock a lover's sorrow right to his face, blinded by their own lack of experience.",
+      "adhigaram": "Abandoning Modesty (Naanut Thuravuraitthal)"
+    },
+    {
+      "number": 1141,
+      "kural_transliteration": "Alarezha aaruyir nirkum adhanaip\nPalarariyaar paakkiyath thaal.",
+      "translation": "Because gossip has risen about our love, my precious life still endures; thankfully, most know not how it helps.",
+      "meaning": "Ironically, town rumors keep her spirits alive with hope of union, even though the gossips do not realize the favor they do.",
+      "adhigaram": "Spread of Gossip (Alar Arivurutthal)"
+    },
+    {
+      "number": 1142,
+      "kural_transliteration": "Malaranna kannaal arumai ariyaadhu\nAlaremakku eendhadhiv voor.",
+      "translation": "Unaware of how rare this flower-eyed maiden is, the town gossiped about us and unknowingly gifted her to me.",
+      "meaning": "By spreading rumors carelessly, townsfolk helped bring into the open a love he feared might remain forever out of reach.",
+      "adhigaram": "Spread of Gossip (Alar Arivurutthal)"
+    },
+    {
+      "number": 1143,
+      "kural_transliteration": "Uraaadho oorarindha kelavai adhanaip\nPeraaadhu petranna neerththu.",
+      "translation": "Is not the town's open gossip a blessing for us, like winning a treasure we never dared expect?",
+      "meaning": "What seems like scandal actually favors the lovers, making their longed-for union seem as good as already achieved.",
+      "adhigaram": "Spread of Gossip (Alar Arivurutthal)"
+    },
+    {
+      "number": 1144,
+      "kural_transliteration": "Kavvaiyaal kavvidhu kaamam adhuvinrael\nThavvennum thanmai izhandhu.",
+      "translation": "Our love grows richer through gossip; without those rumors, it would lose its fullness and fade away.",
+      "meaning": "Public whispers fan the flame of affection, sustaining the passion that silence might otherwise shrink.",
+      "adhigaram": "Spread of Gossip (Alar Arivurutthal)"
+    },
+    {
+      "number": 1145,
+      "kural_transliteration": "Kaliththorum kallundal vaettatraal kaamam\nVelippadun thorum inidhu.",
+      "translation": "Each time gossip spreads our love, it grows sweeter—like wine drinkers craving more the deeper they grow tipsy.",
+      "meaning": "Just as intoxication intensifies the desire for liquor, every fresh rumor makes the lovers relish their bond even more.",
+      "adhigaram": "Spread of Gossip (Alar Arivurutthal)"
+    },
+    {
+      "number": 1146,
+      "kural_transliteration": "Kandadhu mannum orunaal alarmannum\nThinggalaip paambugon tatru.",
+      "translation": "I saw my beloved for just a single day, yet gossip spread like news of the serpent seizing the moon.",
+      "meaning": "A single fleeting meeting ignited rumors that raced everywhere as swiftly as a lunar eclipse across the sky.",
+      "adhigaram": "Spread of Gossip (Alar Arivurutthal)"
+    },
+    {
+      "number": 1147,
+      "kural_transliteration": "Ooravar kelavai eruvaaga annaisol\nNeeraaga neelumin noy.",
+      "translation": "This sickness of love flourishes with town gossip as its manure and mother's scolding as its water.",
+      "meaning": "Harsh warnings at home and whispers in the village only feed and strengthen the passion they try to suppress.",
+      "adhigaram": "Spread of Gossip (Alar Arivurutthal)"
+    },
+    {
+      "number": 1148,
+      "kural_transliteration": "Neyyaal erinudhuppaem enratraal kelavaiyaal\nKaamam nudhuppaem enal.",
+      "translation": "Trying to quench love by spreading gossip is like trying to put out a fire by pouring ghee upon it.",
+      "meaning": "Scandal cannot extinguish true affection; instead, it fuels the blaze all the more fiercely.",
+      "adhigaram": "Spread of Gossip (Alar Arivurutthal)"
+    },
+    {
+      "number": 1149,
+      "kural_transliteration": "Alarnaana olvadho anjalombu enraar\nPalarnaana neeththak kadai.",
+      "translation": "How can I remain shy before gossip when he who vowed 'fear not' has left me to public shame?",
+      "meaning": "When a lover breaks his promise and leaves his beloved exposed to whispers, maidenly bashfulness can no longer endure.",
+      "adhigaram": "Spread of Gossip (Alar Arivurutthal)"
+    },
+    {
+      "number": 1150,
+      "kural_transliteration": "Thaamvaendin nalkuvar kaadhalar yaamvaendum\nKelavai edukkumiv voor.",
+      "translation": "This town eagerly raises the very gossip we desire; if my beloved wills it, he will grant our union now.",
+      "meaning": "Now that rumors openly link their names, the lovers hope public talk will hasten his return and blessing.",
+      "adhigaram": "Spread of Gossip (Alar Arivurutthal)"
+    },
+    {
+      "number": 1151,
+      "kural_transliteration": "Sellaamai undael enakkurai matrunin\nValvaravu vaazhvaark kurai.",
+      "translation": "If you mean not to depart, tell me; if you speak of a swift return, tell those who will still be alive.",
+      "meaning": "She pleads that separation itself would kill her, so promises of coming back quickly offer comfort only to the living.",
+      "adhigaram": "Intolerable Separation (Pirivu Aatraamai)"
+    },
+    {
+      "number": 1152,
+      "kural_transliteration": "Ingan udaiththavar paarval pirivanjum\nPungan udaiththaal punarvu.",
+      "translation": "Once his glance brought pure delight; now our very union carries the sorrow of fearing his departure.",
+      "meaning": "Even moments of togetherness are shadowed now by dread of the parting that looms ahead.",
+      "adhigaram": "Intolerable Separation (Pirivu Aatraamai)"
+    },
+    {
+      "number": 1153,
+      "kural_transliteration": "Aridharo thaetram arivudaiyaar kannum\nPirivo ridaththunmai yaan.",
+      "translation": "It is hard to trust even wise lovers' promises, for parting surely comes to them at some hour.",
+      "meaning": "No matter how sincere and thoughtful a beloved is, the inevitability of eventual absence shakes complete reassurance.",
+      "adhigaram": "Intolerable Separation (Pirivu Aatraamai)"
+    },
+    {
+      "number": 1154,
+      "kural_transliteration": "Aliththanjal enravar neeppin theliththasol\nThaeriyaarkku undo thavaru.",
+      "translation": "If one who tenderly whispered 'fear not' departs, can blame fall upon her who trusted his assuring words?",
+      "meaning": "When a lover breaks his solemn comfort and leaves, the faithful partner who believed him bears no fault.",
+      "adhigaram": "Intolerable Separation (Pirivu Aatraamai)"
+    },
+    {
+      "number": 1155,
+      "kural_transliteration": "Ombin amaindhaar pirivombal matravar\nNeenggin aridhaal punarvu.",
+      "translation": "If anything must be guarded, guard against a beloved's parting; once he leaves, reunion is hard to find.",
+      "meaning": "True wisdom in love lies in preventing separation before it happens, because bringing parted hearts back together is difficult.",
+      "adhigaram": "Intolerable Separation (Pirivu Aatraamai)"
+    },
+    {
+      "number": 1156,
+      "kural_transliteration": "Pirivuraikkum vangannar aayin aridhavar\nNalkuvar ennum nasai.",
+      "translation": "If his heart is stony enough to announce departure, hoping he will return in kindness is futile.",
+      "meaning": "A beloved cold enough to speak openly of leaving leaves little reason to trust promises of future tenderness.",
+      "adhigaram": "Intolerable Separation (Pirivu Aatraamai)"
+    },
+    {
+      "number": 1157,
+      "kural_transliteration": "Thuraivan thurandhamai thootraagol mungai\nIraiiravaa ninra valai.",
+      "translation": "Will these bangles slipping past my thin wrists not proclaim aloud that my seaside lord has left me?",
+      "meaning": "As grief wastes her arms, her loose bracelets slide off—silently broadcasting his abandonment to all who see.",
+      "adhigaram": "Intolerable Separation (Pirivu Aatraamai)"
+    },
+    {
+      "number": 1158,
+      "kural_transliteration": "Innaadhu inaniloor vaazhthal adhaninum\nInnaadhu iniyaarp pirivu.",
+      "translation": "Living in a town without kind companions is bitter; parting from a sweet beloved is bitterer still.",
+      "meaning": "Loneliness among strangers hurts deeply, yet nothing rivals the ache of separation from one's cherished love.",
+      "adhigaram": "Intolerable Separation (Pirivu Aatraamai)"
+    },
+    {
+      "number": 1159,
+      "kural_transliteration": "Thodirchudin alladhu kaamanoy pola\nVidirchudal aatrumo thee.",
+      "translation": "Fire burns only when you touch it; can it burn from afar like love's sickness does?",
+      "meaning": "Unlike flames that require contact to scorch, passion's ache burns fiercest when the beloved is absent.",
+      "adhigaram": "Intolerable Separation (Pirivu Aatraamai)"
+    },
+    {
+      "number": 1160,
+      "kural_transliteration": "Aridhaatri allalnoy neekkip pirivaatrip\nPinirundhu vaazhvaar palar.",
+      "translation": "Many in this world endure the hard parting, swallow their sorrow, and go on living after he leaves.",
+      "meaning": "Though separation feels unbearable, countless souls silently bear the grief and continue living behind the departed one.",
+      "adhigaram": "Intolerable Separation (Pirivu Aatraamai)"
+    },
+    {
+      "number": 1161,
+      "kural_transliteration": "Maraippaenman yaanihdho noyai iraippavarkku\nOotruneer pola migum.",
+      "translation": "I try to hide this sickness from others, yet it swells higher—like spring water welling up when bailed out.",
+      "meaning": "The harder she tries to conceal her longing, the stronger and more visible it grows from within.",
+      "adhigaram": "Pining in Anguish (Padarmelindhu Irangal)"
+    },
+    {
+      "number": 1162,
+      "kural_transliteration": "Karaththalum aatraenin noyainoy seythaarkku\nUraiththalum naanuth tharum.",
+      "translation": "I can neither keep this sickness hidden nor bring myself to speak of it to him who caused it.",
+      "meaning": "Caught between pain and modesty, she finds silence impossible yet confession too shy to utter.",
+      "adhigaram": "Pining in Anguish (Padarmelindhu Irangal)"
+    },
+    {
+      "number": 1163,
+      "kural_transliteration": "Kaamamum naanum uyirkaavaath thoonggumen\nNonaa udambin agaththu.",
+      "translation": "Inside my weary body, passion and modesty hang like balanced loads on the pole of my very life.",
+      "meaning": "Her fragile life serves as the carrying pole strained by two equal, opposing burdens: love's desire and shy restraint.",
+      "adhigaram": "Pining in Anguish (Padarmelindhu Irangal)"
+    },
+    {
+      "number": 1164,
+      "kural_transliteration": "Kaamak kadalmannum undae adhuneendhum\nAemap punaimannum il.",
+      "translation": "There is indeed an ocean called love's sickness, yet there is no safe boat to swim across it.",
+      "meaning": "Though passion's sea stretches wide and deep, no vessel of relief exists to carry the yearning heart safely to shore.",
+      "adhigaram": "Pining in Anguish (Padarmelindhu Irangal)"
+    },
+    {
+      "number": 1165,
+      "kural_transliteration": "Thuppin evanaavar mangol thuyarvaravu\nNadpinul aatru pavar.",
+      "translation": "What will he do when real strength is needed against foes, if he spreads such sorrow even inside tender love?",
+      "meaning": "If he inflicts heartbreak where affection should bring joy, how harsh might he prove in times of conflict?",
+      "adhigaram": "Pining in Anguish (Padarmelindhu Irangal)"
+    },
+    {
+      "number": 1166,
+      "kural_transliteration": "Inbam kadalmatruk kaamam ahdhadunggaal\nThunbam adhanir peridhu.",
+      "translation": "When love gladdens, its joy is vast as the sea; when it torments, its sorrow is vaster still.",
+      "meaning": "Love's bliss equals the ocean, yet the anguish it deals in separation dwarfs even the widest waters.",
+      "adhigaram": "Pining in Anguish (Padarmelindhu Irangal)"
+    },
+    {
+      "number": 1167,
+      "kural_transliteration": "Kaamak kadumbunal neendhik karaigaanaen\nYaamaththum yaanae ulaen.",
+      "translation": "I swim through love's rushing flood yet see no shore; even at midnight I remain entirely alone.",
+      "meaning": "Lost in an endless tide of longing with no rescue in sight, the lonely hours of night deepen her despair.",
+      "adhigaram": "Pining in Anguish (Padarmelindhu Irangal)"
+    },
+    {
+      "number": 1168,
+      "kural_transliteration": "Mannuyir ellaam thuyitri aliththiraa\nEnnalladhu illai thunai.",
+      "translation": "This pitiable night puts every living creature to sleep, leaving no companion beside it except me.",
+      "meaning": "With the entire world peacefully asleep, only the aching lover stays awake to keep the lonely night company.",
+      "adhigaram": "Pining in Anguish (Padarmelindhu Irangal)"
+    },
+    {
+      "number": 1169,
+      "kural_transliteration": "Kodiyaar kodumaiyin thaamgodiya innaal\nNediya kazhiyum iraa.",
+      "translation": "Even harsher than the cruelty of him who departed are these endless nights that refuse to pass.",
+      "meaning": "In these days of absence, the slow, agonizing hours of darkness hurt even more than his departure itself.",
+      "adhigaram": "Pining in Anguish (Padarmelindhu Irangal)"
+    },
+    {
+      "number": 1170,
+      "kural_transliteration": "Ullambonru ulvazhich selkirpin vellaneer\nNeendhala mannoen kan.",
+      "translation": "If my eyes could travel wherever my heart goes, they would never have to swim in floods of tears.",
+      "meaning": "Her thoughts instantly reach her absent beloved; if her sight possessed the same freedom, her weeping would cease.",
+      "adhigaram": "Pining in Anguish (Padarmelindhu Irangal)"
+    },
+    {
+      "number": 1171,
+      "kural_transliteration": "Kandhaam kaluzhva thevangolo thandaanoy\nThaamgaatta yaamgan tadhu.",
+      "translation": "Why do my eyes weep now, when this endless sickness began only because they showed him to me?",
+      "meaning": "Her eyes first invited love's ache by gazing upon him, making their present tears seem strangely self-inflicted.",
+      "adhigaram": "Eyes Wasting with Longing (Kan Vidhuppazhithal)"
+    },
+    {
+      "number": 1172,
+      "kural_transliteration": "Therindhunaraa nokkiya ungan parindhunaraap\nPaidhal uzhappadhu evan?",
+      "translation": "Why do these kohl-lined eyes, which fell in love without thinking, now suffer sorrow without knowing peace?",
+      "meaning": "Having gazed eagerly without foresight, her eyes now pay for that haste with restless anguish.",
+      "adhigaram": "Eyes Wasting with Longing (Kan Vidhuppazhithal)"
+    },
+    {
+      "number": 1173,
+      "kural_transliteration": "Kadhumenath thaanokkith thaamae kaluzhum\nIdhunagath thakka thudaiththu.",
+      "translation": "My eyes rushed to gaze at him on their own, and now they weep on their own—how laughable that is!",
+      "meaning": "She mocks her own weeping eyes gently, smiling through pain at their haste to love and their haste to cry.",
+      "adhigaram": "Eyes Wasting with Longing (Kan Vidhuppazhithal)"
+    },
+    {
+      "number": 1174,
+      "kural_transliteration": "Peyalaatraa neerulandha ungan uyalaatraa\nUyvilnoy engan niruththu.",
+      "translation": "Having planted an incurable, fatal sickness inside me, my painted eyes have now run dry of tears.",
+      "meaning": "Even the relief of crying has abandoned her, leaving eyes parched after sparking an ache beyond escape.",
+      "adhigaram": "Eyes Wasting with Longing (Kan Vidhuppazhithal)"
+    },
+    {
+      "number": 1175,
+      "kural_transliteration": "Padalaatraa paidhal uzhakkum kadalaatraak\nKaamanoy seythaen kan.",
+      "translation": "The eyes that woke a passion too vast for the ocean now endure sleepless anguish without rest.",
+      "meaning": "What began with a single glance has swelled into an ache that neither sleep nor even the sea could contain.",
+      "adhigaram": "Eyes Wasting with Longing (Kan Vidhuppazhithal)"
+    },
+    {
+      "number": 1176,
+      "kural_transliteration": "Oo inidhae emakkinnoy seythagan\nThaaam idharpat tadhu.",
+      "translation": "How pleasing it is that the very eyes which brought this sickness upon me must now suffer the same pain!",
+      "meaning": "With wry irony, she welcomes her eyes' burning discomfort as poetic justice for leading her heart into longing.",
+      "adhigaram": "Eyes Wasting with Longing (Kan Vidhuppazhithal)"
+    },
+    {
+      "number": 1177,
+      "kural_transliteration": "Uzhandhuzhan thulneer aruga vizhaindhizhaindhu\nVaendi avarkkanda kan.",
+      "translation": "Let those eyes—which longed and melted to behold him—wear out with grief until their inner tears run dry.",
+      "meaning": "Still playfully blaming her eager gaze, she wishes away the tears of the very eyes that insisted on seeing him.",
+      "adhigaram": "Eyes Wasting with Longing (Kan Vidhuppazhithal)"
+    },
+    {
+      "number": 1178,
+      "kural_transliteration": "Paenaadhu pettaar ularmanno matravark\nKaanaadhu amaivila kan.",
+      "translation": "There is one who spoke love without cherishing it in his heart; yet my eyes cannot rest without seeing him.",
+      "meaning": "Even knowing his words may lack constancy, her stubborn gaze still refuses peace until he appears.",
+      "adhigaram": "Eyes Wasting with Longing (Kan Vidhuppazhithal)"
+    },
+    {
+      "number": 1179,
+      "kural_transliteration": "Vaaraakkaal thunjaa varindhunjaa aayidai\nAaranjar utrana kan.",
+      "translation": "When he stays away, my eyes cannot sleep; when he comes, they still cannot sleep—caught in endless pain.",
+      "meaning": "Absence keeps her awake in grief, while reunion keeps her awake in eagerness, leaving no quiet rest either way.",
+      "adhigaram": "Eyes Wasting with Longing (Kan Vidhuppazhithal)"
+    },
+    {
+      "number": 1180,
+      "kural_transliteration": "Maraiberal ooraarkku aridhanraal embol\nAraibarai kannaar agaththu.",
+      "translation": "It is easy for townsfolk to uncover secrets from someone like me, whose eyes beat loud as a drum.",
+      "meaning": "Her sorrowful, revealing eyes broadcast every hidden feeling openly, leaving nothing concealed from curious neighbors.",
+      "adhigaram": "Eyes Wasting with Longing (Kan Vidhuppazhithal)"
+    },
+    {
+      "number": 1181,
+      "kural_transliteration": "Nayandhavarkku nalkaamai naerndhaen pasandhaven\nPanbiyaarkku uraikko pira.",
+      "translation": "I agreed to my beloved's parting; to whom else can I now complain of this pallor spreading over me?",
+      "meaning": "Having consented to his departure, she feels she has no one left to blame or tell about her fading glow.",
+      "adhigaram": "Sorrow of Pallor (Pasappuru Paruvaral)"
+    },
+    {
+      "number": 1182,
+      "kural_transliteration": "Avarthandhaar ennum thagaiyaal ivarthandhen\nMaenimael oorum pasappu.",
+      "translation": "Proudly boasting that he gave it birth, this pale hue climbs and spreads across my entire body.",
+      "meaning": "Love's pallor creeps over her skin as though claiming authority and honor from the beloved who caused it.",
+      "adhigaram": "Sorrow of Pallor (Pasappuru Paruvaral)"
+    },
+    {
+      "number": 1183,
+      "kural_transliteration": "Saayalum naanum avarkondaar kaimmaaraa\nNoyum pasalaiyum thandhu.",
+      "translation": "He took away my radiance and modesty, leaving me love's sickness and pallor in exchange.",
+      "meaning": "In parting, he carried off her healthy glow and shy composure, trading them for yearning and wan paleness.",
+      "adhigaram": "Sorrow of Pallor (Pasappuru Paruvaral)"
+    },
+    {
+      "number": 1184,
+      "kural_transliteration": "Ulluvan manyaan uraippadhu avarthiramaal\nKallam piravo pasappu.",
+      "translation": "I think only of his virtues and speak only his praise; is this pallor then some trickery, or something else?",
+      "meaning": "Since she faithfully recalls and praises only his goodness, she wonders how this telltale paleness dared steal over her.",
+      "adhigaram": "Sorrow of Pallor (Pasappuru Paruvaral)"
+    },
+    {
+      "number": 1185,
+      "kural_transliteration": "Uvakkaanem kaadhalar selvaar ivakkaanen\nMaeni pasappoor vadhu.",
+      "translation": "Look there—my beloved walks away; look here—pallor rushes swiftly across my body.",
+      "meaning": "The very moment he turns to leave, the pale stain of longing appears instantaneously upon her skin.",
+      "adhigaram": "Sorrow of Pallor (Pasappuru Paruvaral)"
+    },
+    {
+      "number": 1186,
+      "kural_transliteration": "Vilakkatram paarkkum irulaebol kongan\nMuyakkatram paarkkum pasappu.",
+      "translation": "Like darkness waiting for the lamp to fail, pallor watches for the slightest break in my lord's embrace.",
+      "meaning": "The shadow of longing lingers constantly nearby, slipping in the instant his closeness fades.",
+      "adhigaram": "Sorrow of Pallor (Pasappuru Paruvaral)"
+    },
+    {
+      "number": 1187,
+      "kural_transliteration": "Pullik kidandhaen pudaibeyarndhaen avvalavil\nAllikkol vatrae pasappu.",
+      "translation": "I lay in his embrace and merely shifted slightly aside; in that brief moment, pallor swept over me completely.",
+      "meaning": "So acute is her sensitivity to distance that even turning slightly away invites paleness to engulf her.",
+      "adhigaram": "Sorrow of Pallor (Pasappuru Paruvaral)"
+    },
+    {
+      "number": 1188,
+      "kural_transliteration": "Pasandhaal ivalenbadhu allaal ivalaith\nThurandhaar avarenbaar il.",
+      "translation": "Everyone says 'she has grown pale,' yet no one ever says 'it was he who left her behind.'",
+      "meaning": "Worldly talk notices only her visible fading, silently excusing the beloved whose departure caused it.",
+      "adhigaram": "Sorrow of Pallor (Pasappuru Paruvaral)"
+    },
+    {
+      "number": 1189,
+      "kural_transliteration": "Pasakkaman pattaanggen maeni nayappiththaar\nNannilaiyar aavar enin.",
+      "translation": "Let my body indeed grow pale if it must—so long as he who won my consent prospers well.",
+      "meaning": "Her generous love gladly accepts her own fading glow if his journey brings him safety and honor.",
+      "adhigaram": "Sorrow of Pallor (Pasappuru Paruvaral)"
+    },
+    {
+      "number": 1190,
+      "kural_transliteration": "Pasappenap paerperudhal nanrae nayappiththaar\nNalkaamai thootraar enin.",
+      "translation": "Being called pale is good enough for me, so long as none reproach him for leaving me uncomforted.",
+      "meaning": "She welcomes any label upon herself if it shields her beloved's name from blame and gossip.",
+      "adhigaram": "Sorrow of Pallor (Pasappuru Paruvaral)"
+    },
+    {
+      "number": 1191,
+      "kural_transliteration": "Thaamveezhvaar thamveezhap petravar petraarae\nKaamaththuk kaazhil kani.",
+      "translation": "Those who are loved by the very ones they love have truly tasted love's seedless, sweetest fruit.",
+      "meaning": "Mutual affection is perfection itself—like a rare fruit filled wholly with sweetness and free of bitter seeds.",
+      "adhigaram": "Solitary Anguish (Thanippadar Migudhi)"
+    },
+    {
+      "number": 1192,
+      "kural_transliteration": "Vaazhvaarkku vaanam payandhatraal veezhvaarkku\nVeezhvaar alikkum ali.",
+      "translation": "Love given by the beloved to one who loves is like rain clouds pouring life upon living beings.",
+      "meaning": "Reciprocated kindness nourishes the yearning heart just as timely rain sustains every creature on earth.",
+      "adhigaram": "Solitary Anguish (Thanippadar Migudhi)"
+    },
+    {
+      "number": 1193,
+      "kural_transliteration": "Veezhunar veezhap paduvaarkku amaiyumae\nVaazhunam ennum serukku.",
+      "translation": "Only those loved in return may rightly hold the proud confidence that says, 'We shall live happily yet.'",
+      "meaning": "Even through separation, the certainty of mutual devotion grants inner pride and joyful hope for reunion.",
+      "adhigaram": "Solitary Anguish (Thanippadar Migudhi)"
+    },
+    {
+      "number": 1194,
+      "kural_transliteration": "Veezhap paduvaar kezheeiyilar thaamveezhvaar\nVeezhap padaaar enin.",
+      "translation": "Even those praised and admired by the whole world are unblessed if unloved by the one they love.",
+      "meaning": "Universal admiration cannot compensate for missing affection from the single heart one cherishes.",
+      "adhigaram": "Solitary Anguish (Thanippadar Migudhi)"
+    },
+    {
+      "number": 1195,
+      "kural_transliteration": "Naamgaadhal kondaar namakkevan seypavo\nThaamgaadhal kollaak kadai.",
+      "translation": "What good can one we love possibly bring us if he does not love us in return?",
+      "meaning": "One-sided devotion yields only hollow longing when the beloved shares no answering tenderness.",
+      "adhigaram": "Solitary Anguish (Thanippadar Migudhi)"
+    },
+    {
+      "number": 1196,
+      "kural_transliteration": "Orudhalaiyaan innaadhu kaamamgaap pola\nIrudhalai yaanum inidhu.",
+      "translation": "One-sided love is bitter pain; balanced equally like a carrying pole, love is sweet on both sides.",
+      "meaning": "Affection must rest evenly on two hearts to bring harmony, just as balanced weights make a burden light.",
+      "adhigaram": "Solitary Anguish (Thanippadar Migudhi)"
+    },
+    {
+      "number": 1197,
+      "kural_transliteration": "Paruvaralum paidhalum kaanaangol kaaman\nOruvarkan ninrozhugu vaan.",
+      "translation": "Does the god of love not see my grief and wasting, that he chooses to dwell in only one heart?",
+      "meaning": "She reproaches Kama for striking her fiercely while leaving her beloved untouched by the same ache.",
+      "adhigaram": "Solitary Anguish (Thanippadar Migudhi)"
+    },
+    {
+      "number": 1198,
+      "kural_transliteration": "Veezhvaarin injol peraaadhu ulagaththu\nVaazhvaarin vanganaar il.",
+      "translation": "None in this world are more stone-hearted than those who manage to live without one sweet word from their beloved.",
+      "meaning": "Enduring silence from the one you love demands a grim toughness beyond ordinary human feeling.",
+      "adhigaram": "Solitary Anguish (Thanippadar Migudhi)"
+    },
+    {
+      "number": 1199,
+      "kural_transliteration": "Nasaiiyaar nalkaar eninum avarmaattu\nIsaiyum iniya sevikku.",
+      "translation": "Even if he I cherish will not return to show kindness, merely hearing his praise is sweet to my ears.",
+      "meaning": "Though deprived of his presence, her loyal heart still finds gentle comfort in hearing good spoken of him.",
+      "adhigaram": "Solitary Anguish (Thanippadar Migudhi)"
+    },
+    {
+      "number": 1200,
+      "kural_transliteration": "Uraaarkku urunoy uraippaay kadalaich\nSeraaaay vaazhiya nenju.",
+      "translation": "Bless you, my heart; speaking your great grief to one without love is harder than filling up the sea.",
+      "meaning": "She chides her heart gently: pouring sorrow out to an indifferent ear is more hopeless than trying to dam the ocean.",
+      "adhigaram": "Solitary Anguish (Thanippadar Migudhi)"
+    },
+    {
+      "number": 1201,
+      "kural_transliteration": "Ullinum theeraap perumagizh seythalaal\nKallinum kaamam inidhu.",
+      "translation": "Love is sweeter than strong wine, for merely remembering it brings endless, unfailing delight.",
+      "meaning": "Unlike liquor that cheers only while drunk, love's joy overflows even in silent remembrance.",
+      "adhigaram": "Lamenting the Absent One (Ninaindhuvar Pulambal)"
+    },
+    {
+      "number": 1202,
+      "kural_transliteration": "Enaiththonru inidhaegaan kaamamdhaam veezhvaar\nNinaippa varuvadhonru ael.",
+      "translation": "See how sweet love is in every measure: if one's beloved merely remembers us, separation's pain fades.",
+      "meaning": "Even the smallest thought returned by the beloved chases away the bitterness of being apart.",
+      "adhigaram": "Lamenting the Absent One (Ninaindhuvar Pulambal)"
+    },
+    {
+      "number": 1203,
+      "kural_transliteration": "Ninaippavar ponru ninaiyaarkol thummal\nSinaippadhu ponru kedum.",
+      "translation": "My sneeze rose as if to come, then vanished; did he start to think of me and then stop?",
+      "meaning": "Following old Tamil lore that a sneeze means someone thinks of you, she wonders playfully if he changed his mind midway.",
+      "adhigaram": "Lamenting the Absent One (Ninaindhuvar Pulambal)"
+    },
+    {
+      "number": 1204,
+      "kural_transliteration": "Yaamum ulaenggol avarnenjaththu ennenjaththu\nOo ularae avar.",
+      "translation": "Do I dwell inside his heart too, the way he undeniably abides forever within mine?",
+      "meaning": "Certain that he never leaves her thoughts, she longs to know whether she occupies the same place in his.",
+      "adhigaram": "Lamenting the Absent One (Ninaindhuvar Pulambal)"
+    },
+    {
+      "number": 1205,
+      "kural_transliteration": "Thamnenjaththu emmaik kadigondaar naanaarkol\nEmnenjaththu ovaa varal.",
+      "translation": "Does he feel no shame, guarding his own heart against me while slipping endlessly into mine?",
+      "meaning": "She teases his memory for keeping her out of his thoughts even as he enters hers without pause.",
+      "adhigaram": "Lamenting the Absent One (Ninaindhuvar Pulambal)"
+    },
+    {
+      "number": 1206,
+      "kural_transliteration": "Matriyaan ennulaen manno avarodiyaan\nUtranaal ulla ulaen.",
+      "translation": "Why else am I still alive? I live solely by remembering the days I spent united with him.",
+      "meaning": "Sweet memories of their past closeness are the sole thread sustaining her life through separation.",
+      "adhigaram": "Lamenting the Absent One (Ninaindhuvar Pulambal)"
+    },
+    {
+      "number": 1207,
+      "kural_transliteration": "Marappin evanaavan markol marappariyaen\nUllinum ullam sudum.",
+      "translation": "Even remembering him burns my heart—yet I know not how to forget; what would become of me if I did?",
+      "meaning": "Recollection scorches with longing, yet oblivion feels even more unthinkable to a devoted heart.",
+      "adhigaram": "Lamenting the Absent One (Ninaindhuvar Pulambal)"
+    },
+    {
+      "number": 1208,
+      "kural_transliteration": "Enaiththu ninaippinum kaayaar anaiththanro\nKaadhalar seyyum sirappu.",
+      "translation": "No matter how endlessly I think of him, he never grows angry; is that not the noble grace of a beloved?",
+      "meaning": "Unlike worldly friends who tire of constant attention, her beloved's memory welcomes every thought patiently.",
+      "adhigaram": "Lamenting the Absent One (Ninaindhuvar Pulambal)"
+    },
+    {
+      "number": 1209,
+      "kural_transliteration": "Viliyumen innuyir vaerallam enbaar\nAliyinmai aatra ninaindhu.",
+      "translation": "Thinking deeply on the coldness of one who swore 'we are not two,' my sweet life wastes away.",
+      "meaning": "The sharp contrast between past promises of unity and present absence slowly drains her strength.",
+      "adhigaram": "Lamenting the Absent One (Ninaindhuvar Pulambal)"
+    },
+    {
+      "number": 1210,
+      "kural_transliteration": "Vidaaadhu senraaraik kanninaal kaanap\nPadaaadhi vaazhi madhi.",
+      "translation": "Bless you, moon; do not set yet, so my eyes may keep searching for him who parted though once inseparable.",
+      "meaning": "She begs the moonlight to linger so she can gaze along the road hoping to spot his returning figure.",
+      "adhigaram": "Lamenting the Absent One (Ninaindhuvar Pulambal)"
+    },
+    {
+      "number": 1211,
+      "kural_transliteration": "Kaadhalar thoodhodu vandha kanavinukku\nYaadhusey vaengol virundhu.",
+      "translation": "What feast of welcome can I offer the dream that came bearing a message from my beloved?",
+      "meaning": "Grateful beyond words for a vision of him in sleep, she longs to honor the dream as a cherished messenger.",
+      "adhigaram": "Speaking of Dreams (Kanavunilai Uraitthal)"
+    },
+    {
+      "number": 1212,
+      "kural_transliteration": "Kayalungan yaanirappath thunjir kalandhaarkku\nUyalunmai saatruvaen man.",
+      "translation": "If my dark fish-like eyes would only sleep as I beg, I could tell my beloved in dreams that I still live.",
+      "meaning": "Longing for sleep's fragile bridge, she hopes to reassure him in a dream that she survives their parting.",
+      "adhigaram": "Speaking of Dreams (Kanavunilai Uraitthal)"
+    },
+    {
+      "number": 1213,
+      "kural_transliteration": "Nanavinaal nalkaa thavaraik kanavinaal\nKaandalin unden uyir.",
+      "translation": "My life survives solely because I behold in dreams the beloved who comes not in waking hours.",
+      "meaning": "Dreamed reunions keep her spirit alive during the long stretch of waking absence.",
+      "adhigaram": "Speaking of Dreams (Kanavunilai Uraitthal)"
+    },
+    {
+      "number": 1214,
+      "kural_transliteration": "Kanavinaan undaagum kaamam nanavinaan\nNalkaarai naadith thararku.",
+      "translation": "Desire born of dreams exists only to seek out and bring back one who withholds kindness when awake.",
+      "meaning": "Sleep kindly fashions tender visions to console the heart denied real presence by day.",
+      "adhigaram": "Speaking of Dreams (Kanavunilai Uraitthal)"
+    },
+    {
+      "number": 1215,
+      "kural_transliteration": "Nanavinaal kandadhooum aanggae kanavundhaan\nKanda pozhudhae inidhu.",
+      "translation": "Past waking joy lasted only while it happened; so too this dream is sweet only while it is seen.",
+      "meaning": "Both memory of waking union and dreams of closeness shine briefly while alive, vanishing the moment they end.",
+      "adhigaram": "Speaking of Dreams (Kanavunilai Uraitthal)"
+    },
+    {
+      "number": 1216,
+      "kural_transliteration": "Nanavena onrillai aayin kanavinaal\nKaadhalar neenggalar man.",
+      "translation": "If only there were no waking world at all, my beloved in dreams would never leave my side.",
+      "meaning": "She wishes she could remain forever asleep, since awakening always steals his comforting presence away.",
+      "adhigaram": "Speaking of Dreams (Kanavunilai Uraitthal)"
+    },
+    {
+      "number": 1217,
+      "kural_transliteration": "Nanavinaal nalkaak kodiyaar kanavinaal\nEnemmaip peezhip padhu.",
+      "translation": "Why does he who shows no kindness when awake insist on tormenting me by entering my dreams?",
+      "meaning": "She reproaches his dreaming image for visiting her tenderly at night while leaving her lonely by day.",
+      "adhigaram": "Speaking of Dreams (Kanavunilai Uraitthal)"
+    },
+    {
+      "number": 1218,
+      "kural_transliteration": "Thunjunggaal tholmaelar aagi vizhikkunggaal\nNenjaththar aavar viraindhu.",
+      "translation": "While I sleep he rests upon my shoulders; the instant I wake, he rushes back into my heart.",
+      "meaning": "Whether dreaming or awake, he never truly departs—moving swiftly from her embrace straight into her soul.",
+      "adhigaram": "Speaking of Dreams (Kanavunilai Uraitthal)"
+    },
+    {
+      "number": 1219,
+      "kural_transliteration": "Nanavinaal nalkaarai novar kanavinaal\nKaadhalark kaanaa thavar.",
+      "translation": "Those who fail to see their beloved even in dreams blame him who withholds kindness in waking life.",
+      "meaning": "Without even sleeping visions for comfort, longing hearts grow bitter over his real-world absence.",
+      "adhigaram": "Speaking of Dreams (Kanavunilai Uraitthal)"
+    },
+    {
+      "number": 1220,
+      "kural_transliteration": "Nanavinaal namneeththaar enbar kanavinaal\nKaanaarkol ivvoo ravar.",
+      "translation": "Townsfolk say he abandoned me in waking life; do they never see him return to me in dreams?",
+      "meaning": "She defends her beloved quietly, feeling neighbors judge harshly without knowing the closeness dreams restore.",
+      "adhigaram": "Speaking of Dreams (Kanavunilai Uraitthal)"
+    },
+    {
+      "number": 1221,
+      "kural_transliteration": "Maalaiyo allai manandhaar uyirunnum\nVaelainee vaazhi pozhudhu.",
+      "translation": "Bless you, evening hour; you are no twilight at all, but the fatal hour devouring parted lovers' lives.",
+      "meaning": "Dusk ceases to be a gentle sunset, turning instead into a cruel executioner of lonely hearts.",
+      "adhigaram": "Lamenting at Evening (Pozhudhukandu Irangal)"
+    },
+    {
+      "number": 1222,
+      "kural_transliteration": "Pungannai vaazhi marulmaalai emgaelpol\nVanganna thonin thunai.",
+      "translation": "Bless you, bewildered evening; you too seem sorrowful—is your partner as pitiless as mine?",
+      "meaning": "Projecting her grief onto the dim sky, she asks twilight whether it aches from an unfeeling mate as well.",
+      "adhigaram": "Lamenting at Evening (Pozhudhukandu Irangal)"
+    },
+    {
+      "number": 1223,
+      "kural_transliteration": "Paniarumbip paidhalkol maalai thuniarumbith\nThunbam valara varum.",
+      "translation": "Mist-laden, pale-hued evening arrives only to sprout sorrow and make my anguish swell higher.",
+      "meaning": "As cool dew gathers and daylight fades, longing blossoms afresh into heavy grief.",
+      "adhigaram": "Lamenting at Evening (Pozhudhukandu Irangal)"
+    },
+    {
+      "number": 1224,
+      "kural_transliteration": "Kaadhalar ilvazhi maalai kolaikkalaththu\nAedhilar pola varum.",
+      "translation": "When my beloved is absent, evening approaches like a ruthless enemy stepping onto a place of execution.",
+      "meaning": "Without his comforting presence, the settling darkness feels menacing and unbearable.",
+      "adhigaram": "Lamenting at Evening (Pozhudhukandu Irangal)"
+    },
+    {
+      "number": 1225,
+      "kural_transliteration": "Kaalaikkuch seythananru engol evangolyaan\nMaalaikkuch seytha pagai?",
+      "translation": "What kindness did I do to morning, and what enmity did I show to evening that hurts me so?",
+      "meaning": "She wonders why dawn brings gentle calm while dusk descends like an angry foe seeking revenge.",
+      "adhigaram": "Lamenting at Evening (Pozhudhukandu Irangal)"
+    },
+    {
+      "number": 1226,
+      "kural_transliteration": "Maalainoy seythal manandhaar agalaadha\nKaalai arindha thilaen.",
+      "translation": "I never knew evening could inflict such pain back when my beloved stayed close beside me.",
+      "meaning": "Twilight once felt ordinary and peaceful; only absence revealed its hidden power to wound.",
+      "adhigaram": "Lamenting at Evening (Pozhudhukandu Irangal)"
+    },
+    {
+      "number": 1227,
+      "kural_transliteration": "Kaalai arumbip pagalellaam podhaagi\nMaalai malarumin noy.",
+      "translation": "This sickness of love buds at morning, swells into a full bud through day, and blooms at evening.",
+      "meaning": "Longing quietly builds hour by hour until dusk opens it into its full, piercing ache.",
+      "adhigaram": "Lamenting at Evening (Pozhudhukandu Irangal)"
+    },
+    {
+      "number": 1228,
+      "kural_transliteration": "Azhalpolum maalaikkuth thoodhaagi aayan\nKuzhalpolum kollum padai.",
+      "translation": "The herdsman's flute comes as a messenger to this fiery evening—a deadly weapon piercing my heart.",
+      "meaning": "A sweet pastoral melody returning with the evening herd sounds painfully sharp to a lonely lover.",
+      "adhigaram": "Lamenting at Evening (Pozhudhukandu Irangal)"
+    },
+    {
+      "number": 1229,
+      "kural_transliteration": "Padhimarundu paidhal uzhakkum madhimarundu\nMaalai padartharum pozhthu.",
+      "translation": "When bewildering evening spreads across the land, the whole town seems lost in sorrow just like me.",
+      "meaning": "At sunset, grief colors everything she sees, making the entire village mirror her restless heartache.",
+      "adhigaram": "Lamenting at Evening (Pozhudhukandu Irangal)"
+    },
+    {
+      "number": 1230,
+      "kural_transliteration": "Porulmaalai yaalarai ulli marulmaalai\nMaayumen maayaa uyir.",
+      "translation": "Thinking of him who left for wealth, my stubbornly lingering life fades away in this dazed evening.",
+      "meaning": "Memory of his quest for riches turns lonely twilight into the hardest hour her fragile spirit must endure.",
+      "adhigaram": "Lamenting at Evening (Pozhudhukandu Irangal)"
+    },
+    {
+      "number": 1231,
+      "kural_transliteration": "Sirumai namakkozhiyach saedchenraar ulli\nNarumalar naanina kan.",
+      "translation": "Remembering him who departed afar leaving sorrow behind, my eyes grew dim and shrank before fragrant flowers.",
+      "meaning": "Once radiant as fresh blossoms, her weeping eyes have lost their luster in longing for him.",
+      "adhigaram": "Fading of Beauty (Uruppunalan Azhithal)"
+    },
+    {
+      "number": 1232,
+      "kural_transliteration": "Nayandhavar nalkaamai solluva polum\nPasandhu panivaarum kan.",
+      "translation": "My pale, tear-streaming eyes seem to tell the world aloud of my beloved's lack of kindness.",
+      "meaning": "Without her uttering a single word, her glistening eyes betray the grief of his absence.",
+      "adhigaram": "Fading of Beauty (Uruppunalan Azhithal)"
+    },
+    {
+      "number": 1233,
+      "kural_transliteration": "Thanandhamai saala arivippa polum\nManandhanaal veenggiya thol.",
+      "translation": "My shoulders, once full and radiant in our days of union, now proclaim his parting clearly by growing thin.",
+      "meaning": "Loss of their former fullness becomes an unmistakable witness to the loneliness she endures.",
+      "adhigaram": "Fading of Beauty (Uruppunalan Azhithal)"
+    },
+    {
+      "number": 1234,
+      "kural_transliteration": "Panaineenggip paindhodi sorum thunaineenggith\nTholkavin vaadiya thol.",
+      "translation": "Bereft of my partner, my once-proud shoulders wither and grow slender, letting gleaming bangles slip away.",
+      "meaning": "As sorrow drains her strength, even her cherished bracelets drop loosely from her faded arms.",
+      "adhigaram": "Fading of Beauty (Uruppunalan Azhithal)"
+    },
+    {
+      "number": 1235,
+      "kural_transliteration": "Kodiyaar kodumai uraikkum thodiyodu\nTholkavin vaadiya thol.",
+      "translation": "Along with slipping bangles, my faded, wasted shoulders silently announce the cruelty of my departed love.",
+      "meaning": "Every sign of grief on her arms seems to testify aloud to his indifference.",
+      "adhigaram": "Fading of Beauty (Uruppunalan Azhithal)"
+    },
+    {
+      "number": 1236,
+      "kural_transliteration": "Thodiyodu tholnegizha noval avaraik\nKodiyar enakkooral nondhu.",
+      "translation": "I grieve not merely as bangles slip from my thin shoulders, but hearing others call my beloved cruel.",
+      "meaning": "Harsher than her own physical wasting is the pain of hearing neighbors speak ill of him.",
+      "adhigaram": "Fading of Beauty (Uruppunalan Azhithal)"
+    },
+    {
+      "number": 1237,
+      "kural_transliteration": "Paadu perudhiyo nenjae kodiyaarkken\nVaadudhot poosal uraiththu.",
+      "translation": "Oh my heart, will you win glory by carrying news of my wasting shoulders' clamor to my cruel beloved?",
+      "meaning": "She questions her restless heart, asking whether complaining about her sorrow will truly soften him.",
+      "adhigaram": "Fading of Beauty (Uruppunalan Azhithal)"
+    },
+    {
+      "number": 1238,
+      "kural_transliteration": "Muyanggiya kaigalai ookkap pasandhadhu\nPaindhodip paedhai nudhal.",
+      "translation": "The moment his embracing arms loosened slightly, pallor swept over this tender-bangled maiden's brow.",
+      "meaning": "Even the tiniest easing of his embrace sends a wave of longing pale across her forehead.",
+      "adhigaram": "Fading of Beauty (Uruppunalan Azhithal)"
+    },
+    {
+      "number": 1239,
+      "kural_transliteration": "Muyakkidaith thanvali pozhap pasapputra\nPaedhai perumazhaik kan.",
+      "translation": "When a cool breeze slipped between our embrace, pallor dimmed this maiden's large, rain-soft eyes.",
+      "meaning": "So delicate is her affection that a breath of air between them evokes immediate fear of separation.",
+      "adhigaram": "Fading of Beauty (Uruppunalan Azhithal)"
+    },
+    {
+      "number": 1240,
+      "kural_transliteration": "Kannin pasappo paruvaral eythinrae\nOnnudhal seythadhu kandu.",
+      "translation": "Seeing pallor touch her bright forehead, the pallor within her eyes itself grew sorrowful.",
+      "meaning": "Even her eyes seem to mourn quietly when grief dims the radiance of her luminous brow.",
+      "adhigaram": "Fading of Beauty (Uruppunalan Azhithal)"
+    },
+    {
+      "number": 1241,
+      "kural_transliteration": "Ninaiththonru sollaayo nenjae enaiththonrum\nEvvanoy theerkkum marundhu.",
+      "translation": "Oh my heart, think well and tell me even one remedy that can heal this wasting sickness of longing.",
+      "meaning": "Helpless against rising grief, she pleads with her own mind to invent any cure for heartache.",
+      "adhigaram": "Addressing the Heart (Nenjodu Kilatthal)"
+    },
+    {
+      "number": 1242,
+      "kural_transliteration": "Kaadhal avarilar aaganee novadhu\nPaedhaimai vaazhiyen nenju.",
+      "translation": "Bless you, my heart; it is sheer folly to ache for him when he holds no love for us.",
+      "meaning": "She tries to reason with her loyal yet suffering heart, urging it to see the imbalance of longing.",
+      "adhigaram": "Addressing the Heart (Nenjodu Kilatthal)"
+    },
+    {
+      "number": 1243,
+      "kural_transliteration": "Irundhulli enbaridhal nenjae parindhullal\nPaidhalnoy seythaarkan il.",
+      "translation": "Why sit here brooding in grief, my heart? He who caused this sorrow knows no tender pity.",
+      "meaning": "Staying caught in sorrow brings no rescue, since the one responsible remains far removed.",
+      "adhigaram": "Addressing the Heart (Nenjodu Kilatthal)"
+    },
+    {
+      "number": 1244,
+      "kural_transliteration": "Kannum kolachchaeri nenjae ivaiyennaith\nThinnum avarkkaanal utru.",
+      "translation": "Take my eyes with you when you go to him, my heart; longing to see him, they devour me from within.",
+      "meaning": "If her heart keeps running to his side, she begs it to carry her restless, impatient gaze along too.",
+      "adhigaram": "Addressing the Heart (Nenjodu Kilatthal)"
+    },
+    {
+      "number": 1245,
+      "kural_transliteration": "Setraar enakkai vidalundo nenjaeyaam\nUtraal uraaa thavar.",
+      "translation": "Can I truly cast him aside as an enemy, though he seeks us not even when we earnestly seek him?",
+      "meaning": "Reason urges her to let go, yet deep devotion cannot view the beloved as a foe.",
+      "adhigaram": "Addressing the Heart (Nenjodu Kilatthal)"
+    },
+    {
+      "number": 1246,
+      "kural_transliteration": "Kalandhunarththum kaadhalark kandaar pulandhunaraay\nPoykkaayvu kaaythien nenju.",
+      "translation": "Oh my heart, when you see him who reconciles tenderly, you forget to sulk and feign empty anger instead.",
+      "meaning": "All her rehearsed dignity melts the instant he appears with gentle affection.",
+      "adhigaram": "Addressing the Heart (Nenjodu Kilatthal)"
+    },
+    {
+      "number": 1247,
+      "kural_transliteration": "Kaamam viduonro naanvidu nannenjae\nYaano poraeniv virandu.",
+      "translation": "Good heart, either let go of passion or let go of modesty; I cannot carry both at once.",
+      "meaning": "Torn between longing and shyness, she demands that her heart choose one clear path.",
+      "adhigaram": "Addressing the Heart (Nenjodu Kilatthal)"
+    },
+    {
+      "number": 1248,
+      "kural_transliteration": "Parindhavar nalkaarenru aenggip pirindhavar\nPinjelvaay paedhaien nenju.",
+      "translation": "Foolish heart, you weep that he shows no kindness, yet still run chasing after the one who departed.",
+      "meaning": "She smiles painfully at her heart's contradiction—grieving his absence while loyally following his memory.",
+      "adhigaram": "Addressing the Heart (Nenjodu Kilatthal)"
+    },
+    {
+      "number": 1249,
+      "kural_transliteration": "Ullaththaar kaadha lavaraal ullinee\nYaaruzhaich saeriyen nenju.",
+      "translation": "When my beloved already dwells inside you, my heart, whom do you go searching for elsewhere?",
+      "meaning": "She gently reminds her wandering heart that the treasure it seeks already lives within itself.",
+      "adhigaram": "Addressing the Heart (Nenjodu Kilatthal)"
+    },
+    {
+      "number": 1250,
+      "kural_transliteration": "Thunnaath thurandhaarai nenjaththu udaiyaemaa\nInnum izhaththum kavin.",
+      "translation": "Still harboring within my heart one who parted without mercy, I continue losing all my beauty.",
+      "meaning": "Clinging faithfully to an absent beloved slowly drains away her outward radiance.",
+      "adhigaram": "Addressing the Heart (Nenjodu Kilatthal)"
+    },
+    {
+      "number": 1251,
+      "kural_transliteration": "Kaamak kanichchi udaikkum niraiyennum\nNaanuththaazh veezhththa kadhavu.",
+      "translation": "The axe of passion shatters the door of self-control fastened tightly with the bolt of modesty.",
+      "meaning": "Restraint and shyness may bar the mind bravely, yet strong love splits every barrier open.",
+      "adhigaram": "Loss of Self-Control (Niraiyazhithal)"
+    },
+    {
+      "number": 1252,
+      "kural_transliteration": "Kaamam enavonro kanninren nenjaththai\nYaamaththum aalum thozhil.",
+      "translation": "This thing called passion has no mercy; even at midnight it commands and rules my heart like a servant.",
+      "meaning": "Love respects neither hour nor exhaustion, exercising absolute sway through sleepless darkness.",
+      "adhigaram": "Loss of Self-Control (Niraiyazhithal)"
+    },
+    {
+      "number": 1253,
+      "kural_transliteration": "Maraippaenman kaamaththai yaano kurippinrith\nThummalpol thonri vidum.",
+      "translation": "I try my best to keep passion hidden, yet unbidden it bursts out suddenly like a sneeze.",
+      "meaning": "No matter how carefully guarded, deep longing always escapes into view of its own accord.",
+      "adhigaram": "Loss of Self-Control (Niraiyazhithal)"
+    },
+    {
+      "number": 1254,
+      "kural_transliteration": "Niraiyudaiyaen enbaenman yaanoen kaamam\nMaraiyirandhu manru padum.",
+      "translation": "I keep boasting that I have firm self-control, yet my love breaks secrecy and steps into the public square.",
+      "meaning": "Inner poise gives way easily when ardent emotion refuses to stay quietly concealed.",
+      "adhigaram": "Loss of Self-Control (Niraiyazhithal)"
+    },
+    {
+      "number": 1255,
+      "kural_transliteration": "Setraarpin sellaap perundhagaimai kaamanoy\nUtraar arivadhonru anru.",
+      "translation": "The proud dignity that refuses to chase after one who spurned you is unknown to hearts struck by love.",
+      "meaning": "Those untouched by deep passion may prize aloof pride, but a yearning heart forgets such rules.",
+      "adhigaram": "Loss of Self-Control (Niraiyazhithal)"
+    },
+    {
+      "number": 1256,
+      "kural_transliteration": "Setravar pinjaeral vaendi aliththaro\nEtrennai utra thuyar.",
+      "translation": "How pitiable is this sorrow that seized me, making me long to follow even him who turned cold!",
+      "meaning": "She sighs at love's strange power to humble pride and pull the heart toward an indifferent partner.",
+      "adhigaram": "Loss of Self-Control (Niraiyazhithal)"
+    },
+    {
+      "number": 1257,
+      "kural_transliteration": "Naanena onro ariyalam kaamaththaal\nPaeniyaar pedpa seyin.",
+      "translation": "We know nothing of a thing called modesty once our cherished lover grants what passion desires.",
+      "meaning": "In the warmth of mutual fulfillment, shy hesitation naturally dissolves into trust and joy.",
+      "adhigaram": "Loss of Self-Control (Niraiyazhithal)"
+    },
+    {
+      "number": 1258,
+      "kural_transliteration": "Panmaayak kalvan panimozhi anronam\nPenmai udaikkum padai.",
+      "translation": "Are not the gentle, pleading words of that master deceiver the very weapon that breaches womanly pride?",
+      "meaning": "A beloved's tender persuasion breaks down every careful defense a maiden tries to hold.",
+      "adhigaram": "Loss of Self-Control (Niraiyazhithal)"
+    },
+    {
+      "number": 1259,
+      "kural_transliteration": "Pulappal enachchenraen pullinaen nenjam\nKalaththal uruvadhu kandu.",
+      "translation": "I went determined to sulk with him—yet seeing my heart rush to unite, I embraced him instead.",
+      "meaning": "Her stern resolve to stay aloof vanishes before her own eager heart's joy at seeing him.",
+      "adhigaram": "Loss of Self-Control (Niraiyazhithal)"
+    },
+    {
+      "number": 1260,
+      "kural_transliteration": "Ninandheeyil ittanna nenjinaarkku undo\nPunarndhoodi nirpaem enal.",
+      "translation": "For one whose heart melts like fat dropped into fire, is it possible to stand firm in stubborn sulking?",
+      "meaning": "Tender hearts soften instantly near the beloved, incapable of holding prolonged coldness.",
+      "adhigaram": "Loss of Self-Control (Niraiyazhithal)"
+    },
+    {
+      "number": 1261,
+      "kural_transliteration": "Vaalatrup purkenra kannum avarchenra\nNaalotrith thaeyndha viral.",
+      "translation": "My eyes have dimmed watching the road for his return, and my fingers are worn counting the days since he left.",
+      "meaning": "Both sight and hands bear quiet scars of patient, aching vigil during his long absence.",
+      "adhigaram": "Yearning for His Return (Avarvayin Vidhumbal)"
+    },
+    {
+      "number": 1262,
+      "kural_transliteration": "Ilanggizhaay inru marappinen tholmael\nKalanggazhiyum kaarigai neeththu.",
+      "translation": "Bright-jeweled friend, if I forgot him even today, beauty would flee and bangles would slip from my arms.",
+      "meaning": "Constant remembrance, though painful, alone preserves the loyal bond and strength within her.",
+      "adhigaram": "Yearning for His Return (Avarvayin Vidhumbal)"
+    },
+    {
+      "number": 1263,
+      "kural_transliteration": "Urannasaii ullam thunaiyaagach senraar\nVaralnasaii innum ulaen.",
+      "translation": "He went abroad seeking victory with courage as his sole companion; I remain alive solely longing for his return.",
+      "meaning": "While duty and valor drive him afar, hopeful anticipation of his homecoming sustains her very breath.",
+      "adhigaram": "Yearning for His Return (Avarvayin Vidhumbal)"
+    },
+    {
+      "number": 1264,
+      "kural_transliteration": "Koodiya kaamam pirindhaar varavullik\nKodugo taerumen nenju.",
+      "translation": "Recalling our past union, my heart climbs the very treetops watching eagerly for my absent lord's return.",
+      "meaning": "Imagination lifts her spirit high above the horizon, scanning the distance for the first sign of him.",
+      "adhigaram": "Yearning for His Return (Avarvayin Vidhumbal)"
+    },
+    {
+      "number": 1265,
+      "kural_transliteration": "Kaangaman konganaik kannaarak kandabin\nNeenggumen mendhol pasappu.",
+      "translation": "May I behold my lord until my eyes are full; the moment I see him, the pallor on my soft shoulders will vanish.",
+      "meaning": "A single joyful glance at his returning face promises to heal every trace of longing.",
+      "adhigaram": "Yearning for His Return (Avarvayin Vidhumbal)"
+    },
+    {
+      "number": 1266,
+      "kural_transliteration": "Varugaman kongan orunaal paruguvan\nPaidhalnoy ellaam keda.",
+      "translation": "May my lord return for just one day; I shall drink deep of his presence until every sorrow vanishes.",
+      "meaning": "Reunion feels like healing nectar capable of washing away every ache amassed in separation.",
+      "adhigaram": "Yearning for His Return (Avarvayin Vidhumbal)"
+    },
+    {
+      "number": 1267,
+      "kural_transliteration": "Pulappaengol pulluvaen kollo kalappaengol\nKananna kaelir viran.",
+      "translation": "When he who is dear as my eyes returns, shall I sulk, embrace him, or melt wholly into union?",
+      "meaning": "Imagining his arrival fills her with breathless uncertainty between playful reproach and eager joy.",
+      "adhigaram": "Yearning for His Return (Avarvayin Vidhumbal)"
+    },
+    {
+      "number": 1268,
+      "kural_transliteration": "Vinaigalandhu venreega vaendhan manaigalandhu\nMaalai ayarkam virundhu.",
+      "translation": "May the king triumph swiftly in battle, so we may return home and celebrate the evening feast with my wife.",
+      "meaning": "The traveling lover shares the exact same longing, praying for swift duty's end to reunite at dusk.",
+      "adhigaram": "Yearning for His Return (Avarvayin Vidhumbal)"
+    },
+    {
+      "number": 1269,
+      "kural_transliteration": "Orunaal ezhunaalpol sellumjaen senraar\nVarunaalvaiththu aenggu pavarkku.",
+      "translation": "For women yearning for a partner gone far away, one single day drags on as long as seven.",
+      "meaning": "Measured against hopeful waiting, time stretches unbearably slowly for the loyal heart.",
+      "adhigaram": "Yearning for His Return (Avarvayin Vidhumbal)"
+    },
+    {
+      "number": 1270,
+      "kural_transliteration": "Perinennaam petrakkaal ennaam urinennaam\nUllam udaindhukkak kaal.",
+      "translation": "What use is gaining him, possessing him, or uniting at last if the heart breaks beforehand from grief?",
+      "meaning": "Delays threaten more than patience; if hope shatters first, even eventual reunion arrives too late.",
+      "adhigaram": "Yearning for His Return (Avarvayin Vidhumbal)"
+    },
+    {
+      "number": 1271,
+      "kural_transliteration": "Karappinung kaiyigan thollaanin ungan\nUraikkal uruvadhon rundu.",
+      "translation": "Even if you hide your secret, your kohl-lined eyes escape your control and long to tell me something.",
+      "meaning": "He playfully reads her shy, expressive eyes, noticing they reveal feelings her lips withhold.",
+      "adhigaram": "Revealing the Inner Sign (Kuripparivurutthal)"
+    },
+    {
+      "number": 1272,
+      "kural_transliteration": "Kanniraindha kaarigaik kaambaerthot paedhaikkup\nPenniraindha neermai peridhu.",
+      "translation": "This maiden with beauty-filled eyes and bamboo-like shoulders overflows with the richest grace of womanhood.",
+      "meaning": "Every gesture radiates serene, complete tenderness and mature maidenly dignity.",
+      "adhigaram": "Revealing the Inner Sign (Kuripparivurutthal)"
+    },
+    {
+      "number": 1273,
+      "kural_transliteration": "Maniyil thigazhtharu noolpol madandhai\nAniyil thigazhvadhonru undu.",
+      "translation": "Like the thread glowing clearly inside strung gems, a subtle sign shines right through this maiden's beauty.",
+      "meaning": "Just as a cord binds translucent pearls and remains visible within, hidden affection illuminates her charm.",
+      "adhigaram": "Revealing the Inner Sign (Kuripparivurutthal)"
+    },
+    {
+      "number": 1274,
+      "kural_transliteration": "Mugaimokkul ulladhu naatrambol paedhai\nNagaimokkul ulladhon rundu.",
+      "translation": "Like fragrance folded inside a tight flower bud, a secret message rests inside this maiden's faint smile.",
+      "meaning": "Her gentle smile conceals unspoken tenderness, ready to blossom at the right moment.",
+      "adhigaram": "Revealing the Inner Sign (Kuripparivurutthal)"
+    },
+    {
+      "number": 1275,
+      "kural_transliteration": "Seridhodi seythirandha kallam urudhuyar\nTheerkkum marundhonru udaiththu.",
+      "translation": "The secretive glance cast by this bangled maiden holds a medicine able to heal my deep anguish.",
+      "meaning": "Even a brief, hidden signal from her revives his spirits and soothes all longing.",
+      "adhigaram": "Revealing the Inner Sign (Kuripparivurutthal)"
+    },
+    {
+      "number": 1276,
+      "kural_transliteration": "Peridhaatrip pedpak kalaththal aridhaatri\nAnbinmai soozhva thudaiththu.",
+      "translation": "Loving intensely before uniting hints at the hard parting to come, when kindness may seem to fade.",
+      "meaning": "Deep attachment carries an undertone of anxious foresight about separation's approaching chill.",
+      "adhigaram": "Revealing the Inner Sign (Kuripparivurutthal)"
+    },
+    {
+      "number": 1277,
+      "kural_transliteration": "Thannan thuraivan thanandhamai namminum\nMunnam unarndha valai.",
+      "translation": "My bangles knew sooner than I did that my cool-shored lord had parted, slipping softly from my wrists.",
+      "meaning": "Physical signs of sorrow quietly sense impending loss even before the mind admits it.",
+      "adhigaram": "Revealing the Inner Sign (Kuripparivurutthal)"
+    },
+    {
+      "number": 1278,
+      "kural_transliteration": "Nerunatruch senraarem kaadhalar yaamum\nEzhunaalaem maeni pasandhu.",
+      "translation": "My beloved parted only yesterday, yet my body has grown as pale as though seven long days had passed.",
+      "meaning": "Time loses all measure in love; a single day without him feels like a full week of fading.",
+      "adhigaram": "Revealing the Inner Sign (Kuripparivurutthal)"
+    },
+    {
+      "number": 1279,
+      "kural_transliteration": "Thodinokki mendholum nokki adinokki\nAhdhaan tavalchey thadhu.",
+      "translation": "Glancing at her bangles, her soft shoulders, and then her feet—that was the silent sign she gave to elope.",
+      "meaning": "A chain of delicate gestures reveals her readiness to leave behind fear and follow him.",
+      "adhigaram": "Revealing the Inner Sign (Kuripparivurutthal)"
+    },
+    {
+      "number": 1280,
+      "kural_transliteration": "Penninaal penmai udaiththenba kanninaal\nKaamanoy solli iravu.",
+      "translation": "They say pleading with one's eyes against parting holds the very finest essence of womanly grace.",
+      "meaning": "A wordless, tear-bright glance asking him to stay expresses love more deeply than any speech.",
+      "adhigaram": "Revealing the Inner Sign (Kuripparivurutthal)"
+    },
+    {
+      "number": 1281,
+      "kural_transliteration": "Ullak kaliththalum kaana magizhthalum\nKallukkil kaamaththir kundu.",
+      "translation": "Joy in mere remembrance and delight at mere sight belong not to wine—they belong solely to love.",
+      "meaning": "Unlike strong liquor, love intoxicates both in distant thought and in living presence.",
+      "adhigaram": "Longing for Reunion (Punarchchi Vidhumbal)"
+    },
+    {
+      "number": 1282,
+      "kural_transliteration": "Thinaiththunaiyum oodaamai vaendum panaiththunaiyum\nKaamam niraiya varin.",
+      "translation": "When love arrives as huge as a palm tree, one must not sulk even as tiny as a millet seed.",
+      "meaning": "Vast affection deserves generosity; petty annoyance should never shadow abundant devotion.",
+      "adhigaram": "Longing for Reunion (Punarchchi Vidhumbal)"
+    },
+    {
+      "number": 1283,
+      "kural_transliteration": "Paenaadhu pedpavae seyyinum konganaik\nKaanaa thamaiyala kan.",
+      "translation": "Even if he ignores me and follows only his own will, my eyes cannot rest without seeing him.",
+      "meaning": "True fondness survives frustration; her sight still craves him despite his stubborn ways.",
+      "adhigaram": "Longing for Reunion (Punarchchi Vidhumbal)"
+    },
+    {
+      "number": 1284,
+      "kural_transliteration": "Oodarkan senraenman thozhi adhumarandhu\nKoodarkan senradhu en nenju.",
+      "translation": "Friend, I walked over intending to sulk—but my heart forgot its plan and rushed to unite with him.",
+      "meaning": "Pride plans cool distance, yet genuine love swiftly turns every quarrel back toward warmth.",
+      "adhigaram": "Longing for Reunion (Punarchchi Vidhumbal)"
+    },
+    {
+      "number": 1285,
+      "kural_transliteration": "Ezhudhunggaal kolkaanaak kannaebol kongan\nPazhigaanaen kanda idaththu.",
+      "translation": "Just as eyes cannot see the kohl stick while being painted, I see none of my lord's faults when he stands before me.",
+      "meaning": "Closeness blinds the lover to complaints; the instant he appears, every grievance disappears.",
+      "adhigaram": "Longing for Reunion (Punarchchi Vidhumbal)"
+    },
+    {
+      "number": 1286,
+      "kural_transliteration": "Kaanunggaal kaanaen thavaraaya kaanaakkaal\nKaanaen thavaral lavai.",
+      "translation": "When I see him, I see none of his faults; when I see him not, I see none of his virtues.",
+      "meaning": "Love turns perception completely upside down: presence erases blame, while absence magnifies every slight.",
+      "adhigaram": "Longing for Reunion (Punarchchi Vidhumbal)"
+    },
+    {
+      "number": 1287,
+      "kural_transliteration": "Uyththal arindhu punalpaay pavaraebol\nPoyththal arindhen pulandhu.",
+      "translation": "Like one leaping into rushing floodwater knowing it sweeps away, what use is sulking knowing I'll yield?",
+      "meaning": "She laughs at her own feigned anger, knowing full well affection will carry her pride away.",
+      "adhigaram": "Longing for Reunion (Punarchchi Vidhumbal)"
+    },
+    {
+      "number": 1288,
+      "kural_transliteration": "Iliththakka innaa seyinum kaliththaarkkuk\nKallatrae kalvanin maarpu.",
+      "translation": "Rogue! Though you cause shameful grief, your chest is like sweet wine to lovers already drunk with joy.",
+      "meaning": "Just as drinkers forgive wine's headaches, a devoted partner returns eagerly to his embrace.",
+      "adhigaram": "Longing for Reunion (Punarchchi Vidhumbal)"
+    },
+    {
+      "number": 1289,
+      "kural_transliteration": "Malarinum mellidhu kaamam silaradhan\nSevvi thalaippadu vaar.",
+      "translation": "Love is more delicate than a flower; few indeed truly know how to enjoy its tender bloom rightly.",
+      "meaning": "Passion requires gentle care and sensitivity—only the perceptive savor its fullest grace.",
+      "adhigaram": "Longing for Reunion (Punarchchi Vidhumbal)"
+    },
+    {
+      "number": 1290,
+      "kural_transliteration": "Kannin thuniththae kalangginaal pulludhal\nEnninum thaanvidhup putru.",
+      "translation": "She sulked briefly with her eyes, then melted faster than I did, rushing eagerly to embrace me.",
+      "meaning": "Her playful coolness dissolved even before his pleading began, ending swiftly in joyful closeness.",
+      "adhigaram": "Longing for Reunion (Punarchchi Vidhumbal)"
+    },
+    {
+      "number": 1291,
+      "kural_transliteration": "Avarnenju avarkkaadhal kandum evannenjae\nNeeemakku aagaa thadhu.",
+      "translation": "Oh my heart, seeing plainly that his heart serves only him, why will you not stand loyal to me?",
+      "meaning": "She scolds her heart for deserting her own peace to favor the absent beloved.",
+      "adhigaram": "Reproaching the Heart (Nenjodu Pulatthal)"
+    },
+    {
+      "number": 1292,
+      "kural_transliteration": "Uraaa thavarkkanda kannum avaraich\nSeraaarenach saeriyen nenju.",
+      "translation": "Even seeing plainly that he loves us not, my heart rushes to him convinced he will never hate us.",
+      "meaning": "Enduring trust keeps drawing her heart back to him despite every outward sign of coolness.",
+      "adhigaram": "Reproaching the Heart (Nenjodu Pulatthal)"
+    },
+    {
+      "number": 1293,
+      "kural_transliteration": "Kettaarkku nattaaril enbadho nenjaenee\nPettaanggu avarpin selal.",
+      "translation": "Oh my heart, do you follow him at your own whim thinking the ruined have no other friends?",
+      "meaning": "She asks why her spirit abandons self-respect to trail after someone who brings it distress.",
+      "adhigaram": "Reproaching the Heart (Nenjodu Pulatthal)"
+    },
+    {
+      "number": 1294,
+      "kural_transliteration": "Inianna ninnodu soozhvaaryaar nenjae\nThuniseythu thuvvaaykaan matru.",
+      "translation": "You never sulk long enough to taste its sweetness; who will ever share counsel with you now, my heart?",
+      "meaning": "Frustrated at how quickly her heart surrenders in quarrels, she playfully gives up debating with it.",
+      "adhigaram": "Reproaching the Heart (Nenjodu Pulatthal)"
+    },
+    {
+      "number": 1295,
+      "kural_transliteration": "Peraaamai anjum perinbirivu anjum\nAraaa idumbaiththen nenju.",
+      "translation": "When I have him not, my heart fears losing him; when I have him, it fears parting—endless trouble!",
+      "meaning": "Devotion brings perpetual anxiety: longing in absence and dread of departure in union.",
+      "adhigaram": "Reproaching the Heart (Nenjodu Pulatthal)"
+    },
+    {
+      "number": 1296,
+      "kural_transliteration": "Thaniyae irundhu ninaiththakkaal ennaith\nThiniya irundhadhen nenju.",
+      "translation": "When I sit alone recalling his errors, my own heart feels ready to devour me with anguish.",
+      "meaning": "Solitary brooding magnifies every hurt until memory itself turns painfully sharp.",
+      "adhigaram": "Reproaching the Heart (Nenjodu Pulatthal)"
+    },
+    {
+      "number": 1297,
+      "kural_transliteration": "Naanum marandhaen avarmarak kallaaen\nMaanaa madanenjir pattu.",
+      "translation": "Bound to this foolish heart that cannot forget him, I have forgotten even my own modesty.",
+      "meaning": "Unwavering remembrance overrides shy caution, pulling her beyond every old boundary.",
+      "adhigaram": "Reproaching the Heart (Nenjodu Pulatthal)"
+    },
+    {
+      "number": 1298,
+      "kural_transliteration": "Ellin ilivaamenru enni avarthiram\nUllum uyirkkaadhal nenju.",
+      "translation": "Thinking it shameful to scorn him, my life-loving heart recalls only his noble qualities.",
+      "meaning": "Even wounded pride defends his honor, choosing gratitude and praise over resentment.",
+      "adhigaram": "Reproaching the Heart (Nenjodu Pulatthal)"
+    },
+    {
+      "number": 1299,
+      "kural_transliteration": "Thunbaththirku yaarae thunaiyaavaar thaamudaiya\nNenjan thunaiyal vazhi.",
+      "translation": "When sorrow strikes, who else can be a true companion if one's very own heart refuses to help?",
+      "meaning": "Without inner steadfastness, no outside ally can comfort a troubled soul.",
+      "adhigaram": "Reproaching the Heart (Nenjodu Pulatthal)"
+    },
+    {
+      "number": 1300,
+      "kural_transliteration": "Thanjam thamarallar aedhilaar thaamudaiya\nNenjam thamaral vazhi.",
+      "translation": "It is easy enough for strangers to remain distant when one's own heart refuses to act as kin.",
+      "meaning": "When inner resolve betrays us, expecting loyalty from outsiders becomes pointless.",
+      "adhigaram": "Reproaching the Heart (Nenjodu Pulatthal)"
+    },
+    {
+      "number": 1301,
+      "kural_transliteration": "Pullaa thiraaap pulaththai avarurum\nAllalnoy kaangam siridhu.",
+      "translation": "Refuse to embrace him and sulk a little while, so we may watch the sweet distress he feels.",
+      "meaning": "Playful reluctance turns momentary aloofness into a charming test of his devotion.",
+      "adhigaram": "Bouderie / Lovers' Sulk (Pulavi)"
+    },
+    {
+      "number": 1302,
+      "kural_transliteration": "Uppamain thatraal pulavi adhusiridhu\nMikkatraal neela vidal.",
+      "translation": "Playful sulking is like salt in food; letting it stretch too long is like adding just a pinch too much.",
+      "meaning": "A touch of lover's teasing heightens sweetness, while lingering anger spoils the entire dish.",
+      "adhigaram": "Bouderie / Lovers' Sulk (Pulavi)"
+    },
+    {
+      "number": 1303,
+      "kural_transliteration": "Alandhaarai allalnoy seythatraal thammaip\nPulandhaaraip pullaa vidal.",
+      "translation": "Leaving a sulking partner uncomforted and unembraced is like piling fresh pain upon the already aching.",
+      "meaning": "Gentle reassurance should always follow playful anger; cold neglect wounds true affection deeply.",
+      "adhigaram": "Bouderie / Lovers' Sulk (Pulavi)"
+    },
+    {
+      "number": 1304,
+      "kural_transliteration": "Oodi yavarai unaraamai vaadiya\nValli mudhalarin thatru.",
+      "translation": "Failing to appease a sulking lover is like slicing the root of a vine that has already begun to wilt.",
+      "meaning": "Ignoring fragile hurt kills the tender tenderness that reconciliation could swiftly revive.",
+      "adhigaram": "Bouderie / Lovers' Sulk (Pulavi)"
+    },
+    {
+      "number": 1305,
+      "kural_transliteration": "Nalaththagai nallavarkku aeer pulaththagai\nPooanna kannaar agaththu.",
+      "translation": "Even for noble, virtuous men, the finest grace is the playful sulk of a flower-eyed beloved.",
+      "meaning": "A lover's harmless pout brings out charming humility and tenderness in even the proudest man.",
+      "adhigaram": "Bouderie / Lovers' Sulk (Pulavi)"
+    },
+    {
+      "number": 1306,
+      "kural_transliteration": "Thuniyum pulaviyum illaayin kaamam\nKaniyum karukkaayum atru.",
+      "translation": "Without major and minor sulking, love tastes like fruit either overripe or sour and unripe.",
+      "meaning": "Small quarrels and sweet reconciliations keep passion fresh, vibrant, and balanced.",
+      "adhigaram": "Bouderie / Lovers' Sulk (Pulavi)"
+    },
+    {
+      "number": 1307,
+      "kural_transliteration": "Oodalin undaanggor thunbam punarvadhu\nNeeduva thanru kol enru.",
+      "translation": "Even inside playful sulking lies a gentle ache—wondering whether reunion's bliss will last long enough.",
+      "meaning": "Temporary teasing carries a quiet underside of fear over losing precious moments together.",
+      "adhigaram": "Bouderie / Lovers' Sulk (Pulavi)"
+    },
+    {
+      "number": 1308,
+      "kural_transliteration": "Nodhal evanmatru nondhaarenru ahdhariyum\nKaadhalar illaa vazhi.",
+      "translation": "What use is feeling hurt if there is no loving partner close enough to notice and care?",
+      "meaning": "Tender reproach has meaning only when someone cherishes you enough to sense your silent sorrow.",
+      "adhigaram": "Bouderie / Lovers' Sulk (Pulavi)"
+    },
+    {
+      "number": 1309,
+      "kural_transliteration": "Neerum nizhaladhu inidhae pulaviyum\nVeezhunar kannae inidhu.",
+      "translation": "Water tastes sweetest resting beside shade; playful sulking is sweetest only with one who truly loves.",
+      "meaning": "Just as shade cools clear water, affection turns harmless teasing into genuine pleasure.",
+      "adhigaram": "Bouderie / Lovers' Sulk (Pulavi)"
+    },
+    {
+      "number": 1310,
+      "kural_transliteration": "Oodal unangga viduvaarodu ennenjam\nKooduvaem enbadhu avaa.",
+      "translation": "It is sheer longing alone that makes my heart seek union with him who leaves me wilting in my sulk.",
+      "meaning": "Even when he delays soothing her, deep desire quietly pulls her right back toward his side.",
+      "adhigaram": "Bouderie / Lovers' Sulk (Pulavi)"
+    },
+    {
+      "number": 1311,
+      "kural_transliteration": "Penniyalaar ellaarum kannin podhuunbar\nNannaen paraththanin maarpu.",
+      "translation": "All women feast upon your charms with their eyes as common property; rogue, I shall not touch your chest.",
+      "meaning": "Playfully accusing him of drawing admiring glances from everyone, she pretends to hold him at arm's length.",
+      "adhigaram": "Subtleties of Sulking (Pulavi Nunukkam)"
+    },
+    {
+      "number": 1312,
+      "kural_transliteration": "Oodi irundhaemaath thumminaar yaamdhammai\nNeeduvaazh kenbaak karindhu.",
+      "translation": "While we were sulking, he sneezed on purpose—knowing I would open my lips to wish him long life!",
+      "meaning": "Even in pretended anger, tender habit tricks her into blessing him the instant he sneezes.",
+      "adhigaram": "Subtleties of Sulking (Pulavi Nunukkam)"
+    },
+    {
+      "number": 1313,
+      "kural_transliteration": "Kottuppooch soodinum kaayum oruththiyaik\nKaattiya soodineer enru.",
+      "translation": "Even if I wear fresh tree blossoms, she flares up asking, 'Whom did you dress up to impress?'",
+      "meaning": "Playful jealousy turns even the simplest floral ornament into an excuse for charming teasing.",
+      "adhigaram": "Subtleties of Sulking (Pulavi Nunukkam)"
+    },
+    {
+      "number": 1314,
+      "kural_transliteration": "Yaarinum kaadhalam enraenaa oodinaal\nYaarinum yaarinum enru.",
+      "translation": "When I said 'We love each other more than anyone,' she sulked asking, 'More than whom? More than whom?'",
+      "meaning": "A harmless phrase praising their unmatched love sparks witty suspicion about imagined rivals.",
+      "adhigaram": "Subtleties of Sulking (Pulavi Nunukkam)"
+    },
+    {
+      "number": 1315,
+      "kural_transliteration": "Immaip pirappil piriyalam enraenaak\nKannirai neerkon tanal.",
+      "translation": "When I vowed 'We shall never part in this lifetime,' her eyes brimmed with tears fearing the next life!",
+      "meaning": "Tender imagination stretches even eternal reassurance into sweet worry about lives beyond this one.",
+      "adhigaram": "Subtleties of Sulking (Pulavi Nunukkam)"
+    },
+    {
+      "number": 1316,
+      "kural_transliteration": "Ullinaen enraenmar renmarandheer enrennaip\nPullaal pulaththak kanal.",
+      "translation": "When I said 'I thought of you,' she refused to embrace me and sulked: 'Why did you forget me first?'",
+      "meaning": "With playful logic, she insists true love should never pause long enough to require remembering.",
+      "adhigaram": "Subtleties of Sulking (Pulavi Nunukkam)"
+    },
+    {
+      "number": 1317,
+      "kural_transliteration": "Vazhuththinaal thumminaen aaga azhiththazhudhaal\nYaarullith thummineer enru.",
+      "translation": "When I sneezed, she blessed me with long life—then stopped and wept asking, 'Who thought of you just now?'",
+      "meaning": "Caught between instinctive affection and cheeky jealousy, she turns a sneeze into sweet drama.",
+      "adhigaram": "Subtleties of Sulking (Pulavi Nunukkam)"
+    },
+    {
+      "number": 1318,
+      "kural_transliteration": "Thummuch seruppa azhudhaal numarullal\nEmmai maraiththiro enru.",
+      "translation": "When I held back a sneeze fearing her sulk, she wept asking, 'Are you hiding whose thoughts call you?'",
+      "meaning": "Whether sneezing or stifling it, loving banter finds playful suspicion in every tiny gesture.",
+      "adhigaram": "Subtleties of Sulking (Pulavi Nunukkam)"
+    },
+    {
+      "number": 1319,
+      "kural_transliteration": "Thannai unarththinum kaayum pirarkkumneer\nInneerar aagudhir enru.",
+      "translation": "Even when I soothe her sulking gently, she grows cross saying, 'So you act just like this with others too!'",
+      "meaning": "The very tenderness meant to appease her earns a teasing charge of being practiced elsewhere.",
+      "adhigaram": "Subtleties of Sulking (Pulavi Nunukkam)"
+    },
+    {
+      "number": 1320,
+      "kural_transliteration": "Ninaiththirundhu nokkinum kaayum anaiththuneer\nYaarulli nokkineer enru.",
+      "translation": "Even when I gaze silently admiring her beauty, she frowns asking, 'Whom are you comparing me against?'",
+      "meaning": "Quiet wonder itself triggers witty, affectionate cross-examination during lovers' play.",
+      "adhigaram": "Subtleties of Sulking (Pulavi Nunukkam)"
+    },
+    {
+      "number": 1321,
+      "kural_transliteration": "Illai thavaravarkku aayinum oodudhal\nValladhu avaralikku maaru.",
+      "translation": "Though my beloved bears no fault at all, playful sulking has the power to make him love even more.",
+      "meaning": "Harmless coyness awakens heightened tenderness and eager affection in a devoted partner.",
+      "adhigaram": "Joy of Sulking (Oodaluvagai)"
+    },
+    {
+      "number": 1322,
+      "kural_transliteration": "Oodalin thonrum sirudhuni nallali\nVaadinum paadu perum.",
+      "translation": "The little ache born of sulking brings great honor in the end, even if it briefly dims kind affection.",
+      "meaning": "Momentary distance sharpens appreciation, making renewed warmth shine even brighter.",
+      "adhigaram": "Joy of Sulking (Oodaluvagai)"
+    },
+    {
+      "number": 1323,
+      "kural_transliteration": "Pulaththalin puththaelnaadu undo nilaththodu\nNeeriyain thannaar agaththu.",
+      "translation": "Is there any heaven sweeter than playfully sulking with a partner bonded like water blended into earth?",
+      "meaning": "Between hearts thoroughly united, gentle teasing yields delight rivaling celestial bliss.",
+      "adhigaram": "Joy of Sulking (Oodaluvagai)"
+    },
+    {
+      "number": 1324,
+      "kural_transliteration": "Pulli vidaaap pulaviyul thonrumen\nUllam udaikkum padai.",
+      "translation": "Inside the sulk that leads to an unyielding embrace grows the weapon that breaks my heart open.",
+      "meaning": "Pretended aloofness quietly melts all reserve, ending in deep, inseparable tenderness.",
+      "adhigaram": "Joy of Sulking (Oodaluvagai)"
+    },
+    {
+      "number": 1325,
+      "kural_transliteration": "Thavarilar aayinum thaamveezhvaar menrol\nAgaralin aanggon rudaiththu.",
+      "translation": "Even when blameless, staying briefly apart from one's beloved's soft shoulders holds a delight of its own.",
+      "meaning": "A short pause caused by playful pride deepens the sweetness of returning to her arms.",
+      "adhigaram": "Joy of Sulking (Oodaluvagai)"
+    },
+    {
+      "number": 1326,
+      "kural_transliteration": "Unalinum undadhu aralinidhu kaamam\nPunarthalin oodal inidhu.",
+      "translation": "Digestion feels sweeter than eating; in love, playful sulking feels sweeter than union itself.",
+      "meaning": "Just as savory fullness follows a good meal, teasing restraint heightens passion's flavor.",
+      "adhigaram": "Joy of Sulking (Oodaluvagai)"
+    },
+    {
+      "number": 1327,
+      "kural_transliteration": "Oodalil thotravar venraar adhumannum\nKoodalir kaanap padum.",
+      "translation": "In a lovers' sulk, the one who yields first is truly the winner—proven in the joy of reunion.",
+      "meaning": "Letting go of stubborn pride brings both hearts swiftly back into victory through embrace.",
+      "adhigaram": "Joy of Sulking (Oodaluvagai)"
+    },
+    {
+      "number": 1328,
+      "kural_transliteration": "Oodip peruguvam kollo nudhalveyarppak\nKoodalil thonriya uppu.",
+      "translation": "May we win again, through playful sulking, that sweet warmth of union that beads the brow with sweat!",
+      "meaning": "She longs to relive again and again the tender closeness born from resolving a gentle quarrel.",
+      "adhigaram": "Joy of Sulking (Oodaluvagai)"
+    },
+    {
+      "number": 1329,
+      "kural_transliteration": "Ooduga manno oliyizhai yaamirappa\nNeeduga manno iraa.",
+      "translation": "Let my radiant-jeweled love sulk a while longer, and let this night stretch long while I plead with her!",
+      "meaning": "So delightful is soothing her coy anger that he wishes the hours of darkness would never end.",
+      "adhigaram": "Joy of Sulking (Oodaluvagai)"
+    },
+    {
+      "number": 1330,
+      "kural_transliteration": "Oodudhal kaamaththirku inbam adharkinbam\nKoodi muyanggap perin.",
+      "translation": "Playful sulking is the true joy of love; and the joy of sulking is uniting in embrace at last.",
+      "meaning": "Love finds zest in tender teasing, and teasing finds its crowning bliss in loving reconciliation.",
+      "adhigaram": "Joy of Sulking (Oodaluvagai)"
+    }
+  ]
+}

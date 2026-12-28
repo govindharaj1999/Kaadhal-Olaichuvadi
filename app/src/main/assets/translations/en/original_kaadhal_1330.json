@@ -1,0 +1,23 @@
+{
+  "languageCode": "en",
+  "collectionId": "original_kaadhal",
+  "schemaVersion": 1,
+  "translations": [
+    {
+      "kuralNumber": 1,
+      "id": 1,
+      "collectionId": "original_kaadhal",
+      "sectionId": "orig_kaadhal",
+      "chapterName": "First Glance",
+      "languageCode": "en",
+      "line1": "A gentle glance that blossomed in the eyes,",
+      "line2": "Sowed a living love deep within the heart.",
+      "meaning": "A single gentle glance awakens true love in the heart.",
+      "explanation": "A first glance that touches the soul without a single spoken word becomes the quiet gateway uniting two hearts in love.",
+      "realLifeExample": "A brief, quiet smile exchanged at a bus stop can turn into an unforgettable bond cherished even years later.",
+      "lifeLesson": "True love begins not in grand displays, but in the quiet understanding between two hearts.",
+      "provenance": "bundled",
+      "needsReview": false
+    }
+  ]
+}

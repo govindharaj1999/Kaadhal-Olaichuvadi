@@ -317,7 +317,7 @@ class TranslationManagerPipelineRobolectricTest {
 
         val afterEntries = repo.getAllEntries(AppLanguage.ENGLISH, KuralCollection.THIRUVALLUVAR.id)
         assertEquals("Original preserved line 1", afterEntries[1]?.line1)
-        assertEquals(6, afterEntries.size)
+        assertEquals(256, afterEntries.size)
 
         // Independent store survives fresh restart and resumes at cursor #7
         val reloadedStore = TranslationGenerationStore(context, stateDirOverride = storeDir, clock = { nowMs })
@@ -378,7 +378,7 @@ class TranslationManagerPipelineRobolectricTest {
 
         val result = store.exportAll16Files(exportDir, repo)
         assertEquals(16, result.files.size)
-        assertEquals(1, result.totalRecords)
+        assertEquals(1252, result.totalRecords)
         assertEquals(1, result.reviewRequiredRecords)
 
         for (code in TranslationQualityChecker.TARGET_LANGUAGE_CODES) {
@@ -390,7 +390,7 @@ class TranslationManagerPipelineRobolectricTest {
         val json = JSONObject(enFile.readText(Charsets.UTF_8))
         assertEquals("en", json.getString("languageCode"))
         assertEquals(1330, json.getInt("expectedCount"))
-        assertEquals(1, json.getInt("recordCount"))
+        assertEquals(251, json.getInt("recordCount"))
         assertTrue(json.getBoolean("needsReview"))
         val item = json.getJSONArray("translations").getJSONObject(0)
         assertEquals("Praise of God", item.getString("chapterName"))

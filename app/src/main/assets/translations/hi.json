@@ -1,0 +1,1756 @@
+{
+  "language_code": "hi",
+  "language_name": "हिन्दी",
+  "kurals": [
+    {
+      "number": 1081,
+      "kural_transliteration": "Anangu kol aai mayil kolo kanam kulai\nMadhar kol maalum en nenju.",
+      "translation": "क्या यह कोई दिव्य देवी है, सुंदर मोर है, या भारी कुंडल पहने हुए कोई मानवी? मेरा हृदय अत्यंत व्याकुल हो रहा है।",
+      "meaning": "पहली बार उसे देखकर नायक सोचता है कि वह कोई अप्सरा है, कोमल मोर है या साधारण स्त्री, क्योंकि उसका मन प्रशंसा में विह्वल हो उठा है।",
+      "adhigaram": "सौंदर्य दर्शन (तगैयणंगुरुत्तल)"
+    },
+    {
+      "number": 1082,
+      "kural_transliteration": "Nokkinaal nokkedhir nokkudhal thaakkananggu\nThaanaikkon tanna thudaiththu.",
+      "translation": "उसकी पलटती दृष्टि से आँखें मिलाना ऐसा है मानो कोई प्रचंड देवी पूरी सेना लेकर आक्रमण कर रही हो।",
+      "meaning": "उसकी सीधी दृष्टि नायक के हृदय पर इतना गहरा प्रभाव डालती है कि वह सेना सहित आई देवी के प्रहार जैसा प्रतीत होता है।",
+      "adhigaram": "सौंदर्य दर्शन (तगैयणंगुरुत्तल)"
+    },
+    {
+      "number": 1083,
+      "kural_transliteration": "Pandariyaen kootren padhanai iniyarindhaen\nPendagaiyaal paeramark kattu.",
+      "translation": "पहले मैं यमराज को नहीं जानता था; अब जान गया हूँ कि वह स्त्री-सौंदर्य के साथ युद्ध करने वाले बड़े नेत्रों वाला है।",
+      "meaning": "मृत्यु का जो रूप वह केवल नाम से सुनता था, अब उसे उसके बड़े और मोहक नेत्रों में साक्षात दिखाई देता है।",
+      "adhigaram": "सौंदर्य दर्शन (तगैयणंगुरुत्तल)"
+    },
+    {
+      "number": 1084,
+      "kural_transliteration": "Kandaar uyirunnum thotraththaal pendagaip\nPaedhaikku amarththana kan.",
+      "translation": "इस कोमल युवती के नेत्र देखने वालों के प्राण हर लेने वाले प्रतीत होते हैं।",
+      "meaning": "स्वभाव से सरल और कोमल होने पर भी उसके नयन इतने तीक्ष्ण हैं कि देखने वाले का जीवन ही हर लें।",
+      "adhigaram": "सौंदर्य दर्शन (तगैयणंगुरुत्तल)"
+    },
+    {
+      "number": 1085,
+      "kural_transliteration": "Kootramo kanno pinaiyo madavaral\nNokkamim moonrum udaiththu.",
+      "translation": "क्या ये यम हैं, केवल नेत्र हैं, या हिरणी? इस युवती की दृष्टि में तीनों के गुण समाए हैं।",
+      "meaning": "उसकी एक दृष्टि में मृत्यु की शक्ति, आँखों का सौंदर्य और हिरणी की कोमल लज्जा तीनों एक साथ दिखते हैं।",
+      "adhigaram": "सौंदर्य दर्शन (तगैयणंगुरुत्तल)"
+    },
+    {
+      "number": 1086,
+      "kural_transliteration": "Kodumburuvam kodaa maraippin nadungganjar\nSeyyala manival kan.",
+      "translation": "यदि उसकी टेढ़ी भौंहें सीधी होकर इन नेत्रों को ढक लें, तो वे मुझे यूँ कँपाने वाला दुख न दें।",
+      "meaning": "मुड़ी हुई भौंहों के कारण उसके नेत्र खुले रहकर नायक के हृदय में प्रेम की कंपकंपी और पीड़ा जगाते हैं।",
+      "adhigaram": "सौंदर्य दर्शन (तगैयणंगुरुत्तल)"
+    },
+    {
+      "number": 1087,
+      "kural_transliteration": "Kadaaak kalitrinmaer kadpadaam maadhar\nPadaaa mulaimael thugil.",
+      "translation": "युवती के वक्ष पर लिपटा वस्त्र मदमस्त हाथी के मुख पर डाले गए झूल जैसा है।",
+      "meaning": "जैसे मत्त हाथी का आवरण उसके भीतर छिपी शक्ति को ढकता है, वैसे ही उसका वस्त्र उसके अद्भुत सौंदर्य को आवृत करता है।",
+      "adhigaram": "सौंदर्य दर्शन (तगैयणंगुरुत्तल)"
+    },
+    {
+      "number": 1088,
+      "kural_transliteration": "Onnudhar koo udaindhadhae njaadpinul\nNannaarum udkumen peedu.",
+      "translation": "हाय! युद्धभूमि में शत्रुओं को भी डराने वाला मेरा पराक्रम इसके उज्ज्वल माथे के सामने टूट गया।",
+      "meaning": "वीर योद्धा का जो बल रणभूमि में शत्रुओं को भयभीत करता था, वह उसके दीप्तिमान ललाट को देखते ही हार गया।",
+      "adhigaram": "सौंदर्य दर्शन (तगैयणंगुरुत्तल)"
+    },
+    {
+      "number": 1089,
+      "kural_transliteration": "Pinaiyaer madanokkum naanum udaiyaadku\nAniyevano aedhila thandhu.",
+      "translation": "हिरणी जैसी कोमल दृष्टि और लज्जा वाली इस सुंदरी को बाहरी आभूषण पहनाने की क्या आवश्यकता है?",
+      "meaning": "उसकी स्वाभाविक लज्जा और सरल दृष्टि ही सच्चा अलंकार हैं; अन्य गहनों से उसके सौंदर्य में कोई वृद्धि नहीं होती।",
+      "adhigaram": "सौंदर्य दर्शन (तगैयणंगुरुत्तल)"
+    },
+    {
+      "number": 1090,
+      "kural_transliteration": "Undaarkan alladhu adunaraak kaamambol\nKandaar magizhcheythal inru.",
+      "translation": "मदिरा केवल पीने वाले को ही मदहोश करती है, प्रेम की तरह देखने भर से आनंदित नहीं करती।",
+      "meaning": "मद्य का नशा चखने पर ही चढ़ता है, जबकि प्रेम की मादकता प्रिय को देखते ही हृदय को हर्षित कर देती है।",
+      "adhigaram": "सौंदर्य दर्शन (तगैयणंगुरुत्तल)"
+    },
+    {
+      "number": 1091,
+      "kural_transliteration": "Irunokku ivalungan ulladhu orunokku\nNoynokkon rannoy marundhu.",
+      "translation": "इसके कजरारे नेत्रों में दो प्रकार की दृष्टियाँ हैं: एक प्रेम का रोग देती है और दूसरी उसी रोग की दवा है।",
+      "meaning": "उसकी एक चितवन हृदय में विरह-पीड़ा जगाती है, तो दूसरी कोमल दृष्टि उस पीड़ा को तुरंत शांत कर देती है।",
+      "adhigaram": "संकेत पहचान (कुरिप्पऱितल)"
+    },
+    {
+      "number": 1092,
+      "kural_transliteration": "Kangalavu kollum sirunokkam kaamaththil\nSembaagam anru peridhu.",
+      "translation": "उसकी आँखों द्वारा चुराई हुई वह संक्षिप्त दृष्टि प्रेम का आधा हिस्सा नहीं, बल्कि उससे भी कहीं बड़ा भाग है।",
+      "meaning": "प्रेमियों के बीच चुपके से हुआ एक पल का कटाक्ष प्रेम के आधे सुख से भी अधिक मधुर और मूल्यवान होता है।",
+      "adhigaram": "संकेत पहचान (कुरिप्पऱितल)"
+    },
+    {
+      "number": 1093,
+      "kural_transliteration": "Nokkinaal nokki irainjinaal ahdhaval\nYaappinul attiya neer.",
+      "translation": "उसने मुझे देखा, मेरी दृष्टि मिलते ही सिर झुका लिया; वही लज्जा उसके प्रेम के अंकुर में सींचा गया जल है।",
+      "meaning": "जब वह नायक की दृष्टि पाकर संकोचवश नीचे देखती है, तो वह भाव दोनों के बढ़ते प्रेम को चुपचाप पोषित करता है।",
+      "adhigaram": "संकेत पहचान (कुरिप्पऱितल)"
+    },
+    {
+      "number": 1094,
+      "kural_transliteration": "Yaannokkum kaalai nilannokkum nokkaakkaal\nThaannokki mella nagum.",
+      "translation": "जब मैं देखता हूँ तो वह धरती को देखती है; जब मैं नहीं देखता तो मुझे देखकर मंद-मंद मुस्काती है।",
+      "meaning": "लज्जा से वह सामने देखने से झिझकती है, पर नायक के मुँह फेरते ही चुपके से निहारकर प्रसन्न होती है।",
+      "adhigaram": "संकेत पहचान (कुरिप्पऱितल)"
+    },
+    {
+      "number": 1095,
+      "kural_transliteration": "Kurikkondu nokkaamai allaal orugan\nSirakkaniththaal pola nagum",
+      "translation": "यद्यपि वह मुझे सीधे न देखने का बहाना करती है, पर एक आँख हल्की सिकोड़कर मन ही मन मुस्काती है।",
+      "meaning": "सीधी दृष्टि से बचने के बाद भी उसकी तिरछी चंचल चितवन और हल्की मुस्कान उसके छिपे प्रेम को जता देती है।",
+      "adhigaram": "संकेत पहचान (कुरिप्पऱितल)"
+    },
+    {
+      "number": 1096,
+      "kural_transliteration": "Uraaa thavarpol solinum seraaarchol\nOllai unarap padum.",
+      "translation": "भले ही बाहरी तौर पर वे अपरिचितों जैसे कठोर शब्द कहें, पर निश्छल हृदय की वाणी शीघ्र ही पहचानी जाती है।",
+      "meaning": "ऊपर से पराएपन जैसे बोल हों, तो भी सच्चे प्रेमी के हृदय का स्नेह तुरंत समझ आ जाता है।",
+      "adhigaram": "संकेत पहचान (कुरिप्पऱितल)"
+    },
+    {
+      "number": 1097,
+      "kural_transliteration": "Seraaach sirusollum setraarpol nokkum\nUraaarponru utraar kurippu.",
+      "translation": "द्वेष-रहित कठोर शब्द और शत्रु जैसी दृष्टि वास्तव में ऊपर से पराए दिखने वाले प्रेमी का गुप्त संकेत हैं।",
+      "meaning": "बनावटी रूखापन और संक्षिप्त झिड़की लज्जा में छिपे गहरे प्रेम के स्पष्ट प्रमाण होते हैं।",
+      "adhigaram": "संकेत पहचान (कुरिप्पऱितल)"
+    },
+    {
+      "number": 1098,
+      "kural_transliteration": "Asaiyiyarku undaandor aeeryaan nokkap\nPasaiyinal paiya nagum.",
+      "translation": "जब मैं इसे देखता हूँ और यह स्नेहवश धीरे से मुस्काती है, तब इस कोमल युवती में अद्भुत शोभा झलकती है।",
+      "meaning": "नायक की दृष्टि पड़ने पर उसके कोमल चेहरे पर खिली संकोची मुस्कान उसके सौंदर्य को और निखार देती है।",
+      "adhigaram": "संकेत पहचान (कुरिप्पऱितल)"
+    },
+    {
+      "number": 1099,
+      "kural_transliteration": "Aedhilaar polap podhunokku nokkudhal\nKaadhalaar kannae ula.",
+      "translation": "अपरिचितों की भाँति साधारण दृष्टि से देखना केवल सच्चे प्रेमियों में पाया जाने वाला स्वभाव है।",
+      "meaning": "लोगों के बीच अपने प्रेम को छिपाने के लिए प्रेमी एक-दूसरे को अनजान लोगों की तरह देखने का अभिनय करते हैं।",
+      "adhigaram": "संकेत पहचान (कुरिप्पऱितल)"
+    },
+    {
+      "number": 1100,
+      "kural_transliteration": "Kannodu kaninai nokkokkin vaaychchorkal\nEnna payanum ila.",
+      "translation": "जब दो जोड़ी आँखें एक समान प्रेमभाव से मिल जाएँ, तो मुख से कहे जाने वाले शब्दों का कोई प्रयोजन नहीं रहता।",
+      "meaning": "जब नेत्र ही मौन होकर मन की एक जैसी भावना व्यक्त कर दें, तब बोलकर कहने की आवश्यकता समाप्त हो जाती है।",
+      "adhigaram": "संकेत पहचान (कुरिप्पऱितल)"
+    },
+    {
+      "number": 1101,
+      "kural_transliteration": "Kandugaettu unduyirththu utrariyum aimbulanum\nOndhodi kannae ula.",
+      "translation": "देखना, सुनना, चखना, सूँघना और छूना—पाँचों इंद्रियों का सुख इस उज्ज्वल कंगन वाली सुंदरी में ही समाया है।",
+      "meaning": "चमकते कंगनों वाली प्रिया के सान्निध्य में ही संसार की पाँचों इंद्रियों के संपूर्ण आनंद प्राप्त होते हैं।",
+      "adhigaram": "मिलन का आनंद (पुणर्चि मगिल्तल)"
+    },
+    {
+      "number": 1102,
+      "kural_transliteration": "Pinikku marundhu piraman aniyizhai\nThannoykkuth thaanae marundhu.",
+      "translation": "अन्य रोगों की औषधि बाहर की वस्तुएँ होती हैं, पर इस आभूषणधारिणी से उपजे रोग की औषधि यही स्वयं है।",
+      "meaning": "शारीरिक रोगों की दवा दूसरी हो सकती है, परंतु प्रेम-पीड़ा का उपचार केवल वही प्रियतम है जिससे वह उत्पन्न हुई है।",
+      "adhigaram": "मिलन का आनंद (पुणर्चि मगिल्तल)"
+    },
+    {
+      "number": 1103,
+      "kural_transliteration": "Thaamveezhvaar menrol thuyilin inidhugol\nThaamaraik kannaan ulagu.",
+      "translation": "क्या कमलनयन विष्णु का स्वर्गलोक भी अपनी प्रिया की कोमल बाहों पर सोने से अधिक सुखद होगा?",
+      "meaning": "नायक सोचता है कि अपनी प्रियतमा के कोमल कंधों पर विश्राम करने का आनंद देवलोक से भी बढ़कर है।",
+      "adhigaram": "मिलन का आनंद (पुणर्चि मगिल्तल)"
+    },
+    {
+      "number": 1104,
+      "kural_transliteration": "Neenggin therooum kurugunggaal thannennum\nTheeyaandup petraal ival?",
+      "translation": "दूर जाऊँ तो जलाती है, पास आऊँ तो शीतल हो जाती है—इसने ऐसी अद्भुत अग्नि कहाँ से पाई?",
+      "meaning": "साधारण आग पास आने पर जलाती है, पर इस प्रिया की प्रेम-अग्नि विरह में तपाती और मिलन में शीतलता देती है।",
+      "adhigaram": "मिलन का आनंद (पुणर्चि मगिल्तल)"
+    },
+    {
+      "number": 1105,
+      "kural_transliteration": "Vaetta pozhudhin avaiyavai polumae\nThottaar kadhuppinaal thol.",
+      "translation": "पुष्पों से सजे केशों वाली इसकी बाहें मन की प्रत्येक इच्छा के अनुसार उसी क्षण सुख प्रदान करती हैं।",
+      "meaning": "नायक जिस सुख की कामना मन में करता है, प्रिया के आलिंगन में वही आनंद तुरंत प्राप्त हो जाता है।",
+      "adhigaram": "मिलन का आनंद (पुणर्चि मगिल्तल)"
+    },
+    {
+      "number": 1106,
+      "kural_transliteration": "Urudhoru uyirthalirppath theendalaal paedhaikku\nAmizhthin iyanrana thol.",
+      "translation": "स्पर्श करते ही प्राणों को नवजीवन देने के कारण इस बाला के कंधे मानो अमृत से ही रचे गए हैं।",
+      "meaning": "उसका हर स्पर्श जीवन में नई उमंग भर देता है, जिससे लगता है कि वे बाहें दिव्य अमृत की बनी हैं।",
+      "adhigaram": "मिलन का आनंद (पुणर्चि मगिल्तल)"
+    },
+    {
+      "number": 1107,
+      "kural_transliteration": "Thammil irundhu thamadhubaaththu undatraal\nAmmaa arivai muyakku.",
+      "translation": "इस सुंदर साँवली युवती का आलिंगन अपने ही घर में रहकर अपनी कमाई बाँटकर खाने जैसा संतोषदायक है।",
+      "meaning": "स्वयं अर्जित धन को अपने परिवार संग बाँटकर भोगने जैसी आत्मतृप्ति प्रिया के मधुर आलिंगन में मिलती है।",
+      "adhigaram": "मिलन का आनंद (पुणर्चि मगिल्तल)"
+    },
+    {
+      "number": 1108,
+      "kural_transliteration": "Veezhum iruvarkku inidhae valiyidai\nPozhap padaaa muyakku.",
+      "translation": "परस्पर प्रेम करने वाले दो हृदयों के लिए ऐसा आलिंगन मधुरतम है कि बीच से हवा भी न गुज़र सके।",
+      "meaning": "जहाँ दो मन पूरी तरह एक हो जाएँ, वहाँ बिना किसी अंतराल का घनिष्ठ आलिंगन ही परम सुख है।",
+      "adhigaram": "मिलन का आनंद (पुणर्चि मगिल्तल)"
+    },
+    {
+      "number": 1109,
+      "kural_transliteration": "Oodal unarthal punarthal ivaigaamam\nKoodiyaar petra payan.",
+      "translation": "रूठना, मनाकर समझना और फिर मिल जाना—ये तीनों ही सफल प्रेमियों को प्राप्त सच्चे फल हैं।",
+      "meaning": "हल्का प्रणय-मान, स्नेहपूर्ण मेल और पुनर्मिलन का क्रम ही प्रेम-जीवन को मधुर और परिपूर्ण बनाता है।",
+      "adhigaram": "मिलन का आनंद (पुणर्चि मगिल्तल)"
+    },
+    {
+      "number": 1110,
+      "kural_transliteration": "Aridhoru ariyaamai kandatraal kaamam\nSeridhorum saeyizhai maattu.",
+      "translation": "इस आभूषणधारिणी से जितना अधिक मिलता हूँ, प्रेम उतना ही ज्ञान बढ़ते-बढ़ते नई अनभिज्ञता खोजने जैसा लगता है।",
+      "meaning": "जैसे शास्त्र जितना अधिक पढ़ें उतना ही और जानने को बाकी दिखता है, वैसे ही प्रिया का प्रेम हर बार नया अनुभव देता है।",
+      "adhigaram": "मिलन का आनंद (पुणर्चि मगिल्तल)"
+    },
+    {
+      "number": 1111,
+      "kural_transliteration": "Nanneerai vaazhi anichchamae ninninum\nMenneeral yaamveezh paval.",
+      "translation": "धन्य है कोमल अनीचम पुष्प! तू बहुत नाजुक है, पर मेरी प्रियतमा तुझसे भी कहीं अधिक कोमल है।",
+      "meaning": "संसार के सर्वाधिक कोमल माने जाने वाले अनीचम फूल की नज़ाकत भी उसकी प्रिया के आगे कम पड़ जाती है।",
+      "adhigaram": "सौंदर्य प्रशंसा (नलम पुनैन्दु उरैत्तल)"
+    },
+    {
+      "number": 1112,
+      "kural_transliteration": "Malarkaanin maiyaaththi nenjae ivalkan\nPalarkaanum poovokkum enru.",
+      "translation": "हे मन! तू फूलों को देखकर क्यों भ्रमित होता है कि इसकी आँखें सबके द्वारा देखे जाने वाले फूलों जैसी हैं?",
+      "meaning": "नायक का हृदय सामान्य पुष्पों में प्रिया के नेत्रों की छवि खोजता है, जबकि उसके नेत्र कहीं अधिक अनुपम हैं।",
+      "adhigaram": "सौंदर्य प्रशंसा (नलम पुनैन्दु उरैत्तल)"
+    },
+    {
+      "number": 1113,
+      "kural_transliteration": "Murimaeni muththam muruval verinaatram\nVaelungan vaeyththo lavadku.",
+      "translation": "बाँस जैसी बाहों वाली इसके लिए कोमल कोंपल ही तन, मोती ही मुस्कान, नैसर्गिक गंध ही सुगंध और भाला ही कजरारी आँख है।",
+      "meaning": "उसके सौंदर्य के प्रत्येक अंग की उपमा प्रकृति की श्रेष्ठतम और शुद्धतम वस्तुओं से दी गई है।",
+      "adhigaram": "सौंदर्य प्रशंसा (नलम पुनैन्दु उरैत्तल)"
+    },
+    {
+      "number": 1114,
+      "kural_transliteration": "Kaanin kuvalai kavizhndhu nilannokkum\nMaanizhai kannovvaem enru.",
+      "translation": "यदि कुवलय पुष्प देख सकें, तो इसकी आँखों के सामने खुद को तुच्छ मानकर सिर झुकाकर धरती निहारेंगे।",
+      "meaning": "नीलकमल भी उसके चमकते नेत्रों की शोभा के आगे लज्जित होकर अपने सिर को नीचे झुका लेते हैं।",
+      "adhigaram": "सौंदर्य प्रशंसा (नलम पुनैन्दु उरैत्तल)"
+    },
+    {
+      "number": 1115,
+      "kural_transliteration": "Anichchappook kaalkalaiyaal peythaal nugappirku\nNalla padaaa parai.",
+      "translation": "इसने डंठल हटाए बिना अनीचम के फूल धारण कर लिए; इसकी पतली कमर के लिए अब शुभ नगाड़े नहीं बजेंगे।",
+      "meaning": "उसकी कटि इतनी सूक्ष्म और कोमल है कि छोटे फूलों की डंडी का भार भी उसे कष्ट पहुँचाने वाला लगता है।",
+      "adhigaram": "सौंदर्य प्रशंसा (नलम पुनैन्दु उरैत्तल)"
+    },
+    {
+      "number": 1116,
+      "kural_transliteration": "Madhiyum madandhai muganum ariyaa\nPadhiyin kalanggiya meen.",
+      "translation": "चंद्रमा और इस युवती के मुख में अंतर न कर पाने से तारे भी अपने स्थान से भटककर भ्रमित घूम रहे हैं।",
+      "meaning": "उसके मुख की दमक पूर्ण चंद्रमा के समान होने से आकाश के नक्षत्र भी भ्रम में पड़कर पथ भूल जाते हैं।",
+      "adhigaram": "सौंदर्य प्रशंसा (नलम पुनैन्दु उरैत्तल)"
+    },
+    {
+      "number": 1117,
+      "kural_transliteration": "Aruvaay niraindha avirmadhikkup pola\nMaruvundo maadhar mugaththu.",
+      "translation": "क्या घट-बढ़कर पूर्ण होने वाले चंद्रमा की भाँति इस सुंदरी के मुख पर भी कोई कलंक है? कदापि नहीं।",
+      "meaning": "चंद्रमा में चमक के साथ काला दाग होता है, किंतु उसकी प्रिया का उज्ज्वल मुख पूर्णतः निष्कलंक है।",
+      "adhigaram": "सौंदर्य प्रशंसा (नलम पुनैन्दु उरैत्तल)"
+    },
+    {
+      "number": 1118,
+      "kural_transliteration": "Maadhar mugambol olivida vallaiyael\nKaadhalai vaazhi madhi.",
+      "translation": "हे चंद्रमा! यदि तू भी इस युवती के मुख जैसा चमक सके, तो तू भी मेरे प्रेम का पात्र बन जाएगा।",
+      "meaning": "नायक चाँद से कहता है कि केवल प्रिया के मुख जैसी दिव्य कांति पाने पर ही उसे उसका स्नेह मिल सकता है।",
+      "adhigaram": "सौंदर्य प्रशंसा (नलम पुनैन्दु उरैत्तल)"
+    },
+    {
+      "number": 1119,
+      "kural_transliteration": "Malaranna kannaal mugamoththi yaayin\nPalarkaanath thonral madhi.",
+      "translation": "हे चंद्रमा! यदि तू मेरे फूल-नयनी के मुख जैसा दिखना चाहता है, तो सबके सामने प्रकट मत हो।",
+      "meaning": "प्रेमभरी ईर्ष्या से नायक चंद्रमा से अनुरोध करता है कि वह सबकी नज़रों के सामने प्रिया के मुख की बराबरी न करे।",
+      "adhigaram": "सौंदर्य प्रशंसा (नलम पुनैन्दु उरैत्तल)"
+    },
+    {
+      "number": 1120,
+      "kural_transliteration": "Anichchamum annaththin thooviyum maadhar\nAdikku nerunjip pazham.",
+      "translation": "अनीचम फूल और हंस के कोमल पंख भी इस सुंदरी के सुकोमल चरणों के लिए गोखरू के काँटे जैसे हैं।",
+      "meaning": "उसके पैर इतने अद्भुत रूप से कोमल हैं कि संसार की सबसे हल्की वस्तुएँ भी उन्हें काँटों जैसी चुभती हैं।",
+      "adhigaram": "सौंदर्य प्रशंसा (नलम पुनैन्दु उरैत्तल)"
+    },
+    {
+      "number": 1121,
+      "kural_transliteration": "Paalodu thaengalan thatrae panimozhi\nVaaleyiru ooriya neer.",
+      "translation": "कोमल वचन बोलने वाली इस युवती के शुभ्र दाँतों से रसा अमृत दूध में घुले शहद जैसा मधुर है।",
+      "meaning": "उसकी मधुर वाणी और कोमल स्पर्श में दूध और मधु के संगम जैसी अद्वितीय मिठास समाई है।",
+      "adhigaram": "प्रेम की महिमा (कादऱ् सिऱप्पुरैत्तल)"
+    },
+    {
+      "number": 1122,
+      "kural_transliteration": "Udambodu uyiridai ennamar ranna\nMadandhaiyodu emmidai nadpu.",
+      "translation": "इस युवती और मेरे बीच का बंधन ठीक वैसा ही है जैसा शरीर और प्राण के बीच होता है।",
+      "meaning": "जैसे देह से प्राण का संबंध अटूट और अनिवार्य है, वैसे ही उन दोनों का प्रेम भी अविभाज्य है।",
+      "adhigaram": "प्रेम की महिमा (कादऱ् सिऱप्पुरैत्तल)"
+    },
+    {
+      "number": 1123,
+      "kural_transliteration": "Karumaniyir paavaaynee podhaayaam veezhum\nThirunudharku illai idam.",
+      "translation": "मेरी आँख की पुतली में बसने वाली छाया, तू हट जा; मेरी सुंदरी प्रिया के लिए यहाँ स्थान नहीं बच रहा।",
+      "meaning": "वह अपनी ही आँख के प्रतिबिंब से कहता है कि हट जाए ताकि केवल उसकी प्रिया ही उसकी दृष्टि में बस सके।",
+      "adhigaram": "प्रेम की महिमा (कादऱ् सिऱप्पुरैत्तल)"
+    },
+    {
+      "number": 1124,
+      "kural_transliteration": "Vaazhthal uyirkkannal aayizhai saadhal\nAdharkannal neenggum idaththu.",
+      "translation": "मिलन में यह आभूषणधारिणी मेरे प्राणों के लिए जीवन है और वियोग में वही प्राणों के लिए मृत्यु के समान है।",
+      "meaning": "उसकी उपस्थिति नायक को जीवित रखती है, जबकि उसका बिछोह मृत्यु जैसी असह्य पीड़ा देता है।",
+      "adhigaram": "प्रेम की महिमा (कादऱ् सिऱप्पुरैत्तल)"
+    },
+    {
+      "number": 1125,
+      "kural_transliteration": "Ulluvan manyaan marappin marappariyaen\nOllamark kannaal kunam.",
+      "translation": "यदि कभी भूल जाऊँ तो ही मैं इस तेजनयनी के गुणों को याद करूँ; पर मैंने उसे कभी भुलाया ही नहीं।",
+      "meaning": "स्मरण के लिए पहले विस्मृति चाहिए, और चूँकि वह हर पल उसके मन में रहती है इसलिए भूलने का प्रश्न ही नहीं उठता।",
+      "adhigaram": "प्रेम की महिमा (कादऱ् सिऱप्पुरैत्तल)"
+    },
+    {
+      "number": 1126,
+      "kural_transliteration": "Kannullin pogaar imaippin paruguvaraa\nNunniyarem kaadha lavar.",
+      "translation": "मेरे प्रियतम मेरी आँखों से कभी नहीं जाते; पलक झपकाऊँ तो भी दुखी नहीं होते—वे इतने सूक्ष्म हैं।",
+      "meaning": "प्रिय की छवि उसकी दृष्टि में स्थायी रूप से बसी है, जो पलक गिरने पर भी अडिग और सुरक्षित रहती है।",
+      "adhigaram": "प्रेम की महिमा (कादऱ् सिऱप्पुरैत्तल)"
+    },
+    {
+      "number": 1127,
+      "kural_transliteration": "Kannullaar kaadha lavaraagak kannum\nEzhudhaem karappaakku arindhu.",
+      "translation": "मेरे प्रियतम मेरी आँखों के भीतर रहते हैं, इसलिए कहीं काजल से छिप न जाएँ यह सोचकर मैं काजल भी नहीं लगाती।",
+      "meaning": "प्रेम की कोमलता इतनी गहरी है कि वह शृंगार भी छोड़ देती है ताकि प्रिय की छवि दृष्टि में धुँधली न हो।",
+      "adhigaram": "प्रेम की महिमा (कादऱ् सिऱप्पुरैत्तल)"
+    },
+    {
+      "number": 1128,
+      "kural_transliteration": "Nenjaththaar kaadha lavaraaga veythundal\nAnjudhum vaebaak karindhu.",
+      "translation": "मेरे प्रियतम मेरे हृदय में विराजते हैं, इसलिए कहीं गरमाहट उन्हें न लगे यह सोचकर मैं गरम भोजन से भी डरती हूँ।",
+      "meaning": "उन्हें निरंतर अपने सीने में धारण किए वह उनके सुख के लिए गरम अन्न तक खाने से संकोच करती है।",
+      "adhigaram": "प्रेम की महिमा (कादऱ् सिऱप्पुरैत्तल)"
+    },
+    {
+      "number": 1129,
+      "kural_transliteration": "Imaippin karappaakku arival anaiththirkae\nAedhilar ennum iv voor.",
+      "translation": "मैं जानती हूँ कि पलक झपकाने भर से प्रियतम ओझल हो जाते हैं, पर इतना देख यह नगर उन्हें निष्ठुर कह देता है।",
+      "meaning": "पलक गिरने की क्षणिक दूरी भी उसे विरह लगती है, जबकि लोग बाहर से देखकर प्रिय पर कठोरता का आरोप लगाते हैं।",
+      "adhigaram": "प्रेम की महिमा (कादऱ् सिऱप्पुरैत्तल)"
+    },
+    {
+      "number": 1130,
+      "kural_transliteration": "Uvandhuraivar ullaththul enrum igandhuraivar\nAedhilar ennum iv voor.",
+      "translation": "मेरे प्रियतम सदा मेरे हृदय में प्रसन्न रहते हैं, फिर भी यह नगर उन्हें पराया और निर्दयी कहकर बदनाम करता है।",
+      "meaning": "तन से दूर होने पर भी वे उसके हृदय में आनंदपूर्वक बसे हैं, जिसे अनजान पड़ोसी समझ नहीं पाते।",
+      "adhigaram": "प्रेम की महिमा (कादऱ् सिऱप्पुरैत्तल)"
+    },
+    {
+      "number": 1131,
+      "kural_transliteration": "Kaamam uzhandhu varundhinaarkku aemam\nMadalalladhu illai vali.",
+      "translation": "प्रेम-पीड़ा से व्याकुल लोगों के लिए ताड़-पत्र के घोड़े (मडल) पर चढ़ने के सिवा कोई और प्रबल सहारा नहीं।",
+      "meaning": "जब एकतरफा प्रेम असह्य हो जाता था, तो प्राचीन तमिल परंपरा में मडल-यात्रा सार्वजनिक निवेदन का अंतिम उपाय थी।",
+      "adhigaram": "लज्जा का त्याग (नाणुत् तुऱवुरैत्तल)"
+    },
+    {
+      "number": 1132,
+      "kural_transliteration": "Nonaa udambum uyirum madalaerum\nNaaninai neekki niruththu.",
+      "translation": "लज्जा को एक ओर रखकर मेरा असहाय तन और मन अब मडल पर चढ़ने को तत्पर हो गए हैं।",
+      "meaning": "विरह का दुख अब उसकी सहनशक्ति से बाहर हो गया है, इसलिए वह संकोच त्यागकर प्रेम प्रकट करने को तैयार है।",
+      "adhigaram": "लज्जा का त्याग (नाणुत् तुऱवुरैत्तल)"
+    },
+    {
+      "number": 1133,
+      "kural_transliteration": "Naanodu nallaanmai pandudaiyaen inrudaiyaen\nKaamutraar aerum madal.",
+      "translation": "पहले मेरे पास लज्जा और पौरुष दोनों थे; आज मेरे पास केवल प्रेमियों द्वारा चढ़ा जाने वाला मडल बचा है।",
+      "meaning": "उत्कट प्रेम ने उसके भीतर के स्वाभिमान और संयम को पीछे छोड़कर उसे पूर्णतः समर्पित कर दिया है।",
+      "adhigaram": "लज्जा का त्याग (नाणुत् तुऱवुरैत्तल)"
+    },
+    {
+      "number": 1134,
+      "kural_transliteration": "Kaamak kadumbunal uykkum naanodu\nNallaanmai ennum punai.",
+      "translation": "काम-प्रेम की प्रचंड बाढ़ लज्जा और पौरुष रूपी छोटी नावों को बहाकर ले जाती है।",
+      "meaning": "जब प्रबल अनुराग उमड़ता है, तब धैर्य और संयम की नावें उसकी धार के आगे टिक नहीं पातीं।",
+      "adhigaram": "लज्जा का त्याग (नाणुत् तुऱवुरैत्तल)"
+    },
+    {
+      "number": 1135,
+      "kural_transliteration": "Thodalaik kurundhodi thandhaal madalodu\nMaalai uzhakkum thuyar.",
+      "translation": "छोटे कंगनों की कतार पहने उस प्रिया ने मुझे मडल के साथ संध्या-काल में तड़पने का दुख भी दे दिया।",
+      "meaning": "उसकी याद और दूरी ने नायक को शाम की उदासी और खुली प्रेम-घोषणा की विवशता के बीच ला खड़ा किया।",
+      "adhigaram": "लज्जा का त्याग (नाणुत् तुऱवुरैत्तल)"
+    },
+    {
+      "number": 1136,
+      "kural_transliteration": "Madaloorthal yaamaththum ulluvaen manra\nPadalollaa paedhaikken kan.",
+      "translation": "मैं आधी रात को भी मडल पर चढ़ने की ही सोचता हूँ, क्योंकि उस भोली के कारण मेरी आँखें सोती नहीं।",
+      "meaning": "नींद से रहित रातों में भी उसका मन प्रिया को पाने की उसी अंतिम आशा पर टिका रहता है।",
+      "adhigaram": "लज्जा का त्याग (नाणुत् तुऱवुरैत्तल)"
+    },
+    {
+      "number": 1137,
+      "kural_transliteration": "Kadalanna kaamam uzhandhum madalaeraap\nPennin perundhakka thil.",
+      "translation": "समुद्र जैसी प्रेम-व्यथा सहकर भी मडल पर न चढ़ने वाले नारी-जन्म से श्रेष्ठ कोई दूसरा जन्म नहीं।",
+      "meaning": "असीम विरह-पीड़ा के बीच भी शांत धैर्य और मर्यादा निभाने वाली नारी की महिमा अतुलनीय है।",
+      "adhigaram": "लज्जा का त्याग (नाणुत् तुऱवुरैत्तल)"
+    },
+    {
+      "number": 1138,
+      "kural_transliteration": "Niraiyariyar manaliyar ennaadhu kaamam\nMaraiyirandhu manru padum.",
+      "translation": "मुझ निर्बल पर तरस खाए बिना यह प्रेम गोपनीयता की सीमा तोड़कर भरे चौराहे में प्रकट हो जाता है।",
+      "meaning": "मन में जितना भी छिपाने की कोशिश की जाए, गहरा अनुराग सबके सामने उजागर हो ही जाता है।",
+      "adhigaram": "लज्जा का त्याग (नाणुत् तुऱवुरैत्तल)"
+    },
+    {
+      "number": 1139,
+      "kural_transliteration": "Arigilaar ellaarum enraeen kaamam\nMarugin marugum marundu.",
+      "translation": "चुप रहने से सबको पता नहीं चला यह सोचकर, मेरा प्रेम भ्रमित होकर गलियों में घूमता फिरता है।",
+      "meaning": "मौन साधने पर भी प्रेम की व्याकुलता उसके व्यवहार से राह चलते लोगों को स्पष्ट दिखाई देने लगती है।",
+      "adhigaram": "लज्जा का त्याग (नाणुत् तुऱवुरैत्तल)"
+    },
+    {
+      "number": 1140,
+      "kural_transliteration": "Yaamgannin kaana naguba arivillaar\nYaambatta thaambadaa aaru.",
+      "translation": "मूर्ख लोग मेरी ही आँखों के सामने मुझ पर हँसते हैं, क्योंकि उन्होंने मेरा जैसा दुख स्वयं कभी नहीं सहा।",
+      "meaning": "जिन लोगों ने गहरे प्रेम की पीड़ा नहीं झेली, वे प्रेमी की दशा को समझे बिना उसका उपहास उड़ाते हैं।",
+      "adhigaram": "लज्जा का त्याग (नाणुत् तुऱवुरैत्तल)"
+    },
+    {
+      "number": 1141,
+      "kural_transliteration": "Alarezha aaruyir nirkum adhanaip\nPalarariyaar paakkiyath thaal.",
+      "translation": "हमारे प्रेम की चर्चा उठने से ही मेरे दुर्लभ प्राण बचे हुए हैं; सौभाग्य से बहुत लोग इसका लाभ नहीं जानते।",
+      "meaning": "गाँव में फैली अफवाहें उल्टे मिलन की आशा जगाकर उसके प्राणों को सहारा दे रही हैं।",
+      "adhigaram": "लोकापवाद का प्रसार (अलर अऱिवुरुत्तल)"
+    },
+    {
+      "number": 1142,
+      "kural_transliteration": "Malaranna kannaal arumai ariyaadhu\nAlaremakku eendhadhiv voor.",
+      "translation": "इस फूल-सी आँखों वाली का मूल्य न जानकर, इस नगर ने अफवाह फैलाकर मानो इसे मुझे सौंप दिया।",
+      "meaning": "लोगों की अनजानी बातों ने ही उस दुर्लभ प्रेम को सार्वजनिक कर मिलन का मार्ग आसान बना दिया।",
+      "adhigaram": "लोकापवाद का प्रसार (अलर अऱिवुरुत्तल)"
+    },
+    {
+      "number": 1143,
+      "kural_transliteration": "Uraaadho oorarindha kelavai adhanaip\nPeraaadhu petranna neerththu.",
+      "translation": "क्या नगरभर में फैली यह चर्चा हमारे लिए वरदान नहीं? यह तो दुर्लभ वस्तु को सहज पा लेने जैसी है।",
+      "meaning": "जो बात बदनामी जैसी दिखती है, वही प्रेमियों के लिए शीघ्र मिलन का शुभ कारण बन जाती है।",
+      "adhigaram": "लोकापवाद का प्रसार (अलर अऱिवुरुत्तल)"
+    },
+    {
+      "number": 1144,
+      "kural_transliteration": "Kavvaiyaal kavvidhu kaamam adhuvinrael\nThavvennum thanmai izhandhu.",
+      "translation": "लोगों की चर्चा से ही हमारा प्रेम और पुष्ट होता है; उसके बिना वह अपना स्वरूप खोकर सिकुड़ जाता।",
+      "meaning": "समाज की फुसफुसाहट प्रेम की लौ को बुझाने के बजाय और तेज कर देती है।",
+      "adhigaram": "लोकापवाद का प्रसार (अलर अऱिवुरुत्तल)"
+    },
+    {
+      "number": 1145,
+      "kural_transliteration": "Kaliththorum kallundal vaettatraal kaamam\nVelippadun thorum inidhu.",
+      "translation": "जैसे मदिरा पीने वाला नशा बढ़ने पर और चाहता है, वैसे ही चर्चा फैलने पर प्रेम और मधुर लगता है।",
+      "meaning": "जितनी बार प्रेम की बात बाहर आती है, प्रेमियों का एक-दूसरे के प्रति आकर्षण उतना ही बढ़ता जाता है।",
+      "adhigaram": "लोकापवाद का प्रसार (अलर अऱिवुरुत्तल)"
+    },
+    {
+      "number": 1146,
+      "kural_transliteration": "Kandadhu mannum orunaal alarmannum\nThinggalaip paambugon tatru.",
+      "translation": "प्रिय को देखा तो बस एक दिन था, पर चर्चा ऐसे फैल गई मानो राहु ने चंद्रमा को ग्रस लिया हो।",
+      "meaning": "एक क्षण की भेंट की बात चंद्रग्रहण के समाचार की भाँति पूरे नगर में तेजी से फैल गई।",
+      "adhigaram": "लोकापवाद का प्रसार (अलर अऱिवुरुत्तल)"
+    },
+    {
+      "number": 1147,
+      "kural_transliteration": "Ooravar kelavai eruvaaga annaisol\nNeeraaga neelumin noy.",
+      "translation": "यह प्रेम-रोग नगर की चर्चा को खाद और माता की डाँट को जल बनाकर निरंतर बढ़ता ही जाता है।",
+      "meaning": "घर की रोक-टोक और बाहर की बातें इस अनुराग को दबाने के बजाय और अधिक सींचकर बढ़ाती हैं।",
+      "adhigaram": "लोकापवाद का प्रसार (अलर अऱिवुरुत्तल)"
+    },
+    {
+      "number": 1148,
+      "kural_transliteration": "Neyyaal erinudhuppaem enratraal kelavaiyaal\nKaamam nudhuppaem enal.",
+      "translation": "चर्चा के द्वारा प्रेम को शांत करने की कोशिश वैसी ही है जैसे घी डालकर आग बुझाना।",
+      "meaning": "बदनामी या निंदा सच्चे प्रेम को समाप्त नहीं कर सकती; बल्कि उसकी ज्वाला को और भड़काती है।",
+      "adhigaram": "लोकापवाद का प्रसार (अलर अऱिवुरुत्तल)"
+    },
+    {
+      "number": 1149,
+      "kural_transliteration": "Alarnaana olvadho anjalombu enraar\nPalarnaana neeththak kadai.",
+      "translation": "जो पहले 'डरो मत' कहकर गए थे, अब सबके सामने छोड़कर जाएँ तो मैं लोक-लज्जा से कैसे बचूँ?",
+      "meaning": "भरोसा दिलाने वाला ही यदि साथ छोड़ दे, तो समाज की बातों का संकोच कर पाना असंभव हो जाता है।",
+      "adhigaram": "लोकापवाद का प्रसार (अलर अऱिवुरुत्तल)"
+    },
+    {
+      "number": 1150,
+      "kural_transliteration": "Thaamvaendin nalkuvar kaadhalar yaamvaendum\nKelavai edukkumiv voor.",
+      "translation": "यह नगर वही चर्चा उठा रहा है जो हम चाहते थे; अब यदि प्रियतम चाहें तो हमें सहज ही अपना लेंगे।",
+      "meaning": "नाम जुड़ जाने से अब प्रेमियों को आशा है कि प्रिय शीघ्र लौटकर उनके प्रेम को स्वीकार कर लेंगे।",
+      "adhigaram": "लोकापवाद का प्रसार (अलर अऱिवुरुत्तल)"
+    },
+    {
+      "number": 1151,
+      "kural_transliteration": "Sellaamai undael enakkurai matrunin\nValvaravu vaazhvaark kurai.",
+      "translation": "यदि न जाने की बात हो तो मुझे कहो; यदि जल्दी लौट आने की बात हो तो उन लोगों से कहो जो तब तक जीवित रहेंगे।",
+      "meaning": "नायिका व्यथित होकर कहती है कि विरह में उसके प्राण नहीं बचेंगे, इसलिए शीघ्र लौटने का वचन उसे सांत्वना नहीं देता।",
+      "adhigaram": "असह्य विरह (पिरिवु आत्रा़मै)"
+    },
+    {
+      "number": 1152,
+      "kural_transliteration": "Ingan udaiththavar paarval pirivanjum\nPungan udaiththaal punarvu.",
+      "translation": "पहले उनकी दृष्टि बड़ा सुख देती थी; आज उनके मिलन में भी विरह के भय की पीड़ा समाई है।",
+      "meaning": "अब साथ रहने के क्षणों में भी आगे आने वाले बिछोह की आशंका आनंद को फीका कर देती है।",
+      "adhigaram": "असह्य विरह (पिरिवु आत्रा़मै)"
+    },
+    {
+      "number": 1153,
+      "kural_transliteration": "Aridharo thaetram arivudaiyaar kannum\nPirivo ridaththunmai yaan.",
+      "translation": "बुद्धिमान प्रेमियों के आश्वासन पर भी पूरा भरोसा करना कठिन है, क्योंकि किसी न किसी दिन विरह आता ही है।",
+      "meaning": "प्रियतम कितने भी समझदार हों, जाने की संभावना बनी रहने के कारण मन पूरी तरह निश्चिंत नहीं हो पाता।",
+      "adhigaram": "असह्य विरह (पिरिवु आत्रा़मै)"
+    },
+    {
+      "number": 1154,
+      "kural_transliteration": "Aliththanjal enravar neeppin theliththasol\nThaeriyaarkku undo thavaru.",
+      "translation": "जो दयापूर्वक 'भय मत करो' कहकर चले जाएँ, तो क्या उनके वचन पर विश्वास करने वाली का कोई दोष है?",
+      "meaning": "वादा तोड़कर जाने वाले की गलती में उस विश्वासी हृदय का कोई अपराध नहीं जिसने स्नेहवश भरोसा किया।",
+      "adhigaram": "असह्य विरह (पिरिवु आत्रा़मै)"
+    },
+    {
+      "number": 1155,
+      "kural_transliteration": "Ombin amaindhaar pirivombal matravar\nNeenggin aridhaal punarvu.",
+      "translation": "यदि रक्षा करनी हो तो प्रिय के विरह से रक्षा करो; एक बार वे चले जाएँ तो फिर मिलन कठिन होता है।",
+      "meaning": "समझदारी इसी में है कि बिछोह आने ही न दिया जाए, क्योंकि टूटे हुए मेल को जोड़ना अत्यंत कठिन है।",
+      "adhigaram": "असह्य विरह (पिरिवु आत्रा़मै)"
+    },
+    {
+      "number": 1156,
+      "kural_transliteration": "Pirivuraikkum vangannar aayin aridhavar\nNalkuvar ennum nasai.",
+      "translation": "जो विदाई की बात कहने लायक कठोर हृदय हों, उनसे लौटकर स्नेह करने की आशा रखना व्यर्थ है।",
+      "meaning": "जो निस्संकोच दूर जाने की घोषणा कर दे, उसके भविष्य के प्रेम पर भरोसा टिक नहीं पाता।",
+      "adhigaram": "असह्य विरह (पिरिवु आत्रा़मै)"
+    },
+    {
+      "number": 1157,
+      "kural_transliteration": "Thuraivan thurandhamai thootraagol mungai\nIraiiravaa ninra valai.",
+      "translation": "दुर्बलता से मेरी कलाई से खिसकते ये कंगन क्या सबको प्रिय के छोड़ जाने की बात नहीं बता देंगे?",
+      "meaning": "शोक के कारण हाथ पतले पड़ जाने से ढीले होते कंगन चुपचाप विरह की कहानी कह देते हैं।",
+      "adhigaram": "असह्य विरह (पिरिवु आत्रा़मै)"
+    },
+    {
+      "number": 1158,
+      "kural_transliteration": "Innaadhu inaniloor vaazhthal adhaninum\nInnaadhu iniyaarp pirivu.",
+      "translation": "अपने स्नेही जनों के बिना किसी नगर में रहना दुखद है, और मधुर प्रियतम का विरह उससे भी अधिक दुखद है।",
+      "meaning": "अजनबी जगह का अकेलापन कष्टकारी होता है, किंतु प्रिय से बिछुड़ने की पीड़ा उससे कहीं गहरी है।",
+      "adhigaram": "असह्य विरह (पिरिवु आत्रा़मै)"
+    },
+    {
+      "number": 1159,
+      "kural_transliteration": "Thodirchudin alladhu kaamanoy pola\nVidirchudal aatrumo thee.",
+      "translation": "आग तो केवल छूने पर ही जलाती है; क्या वह प्रेम-रोग की तरह दूर जाने पर भी जला सकती है?",
+      "meaning": "सामान्य अग्नि के पास जाने से जलन होती है, जबकि प्रेम की ज्वाला प्रिय के दूर रहने पर अधिक दहकती है।",
+      "adhigaram": "असह्य विरह (पिरिवु आत्रा़मै)"
+    },
+    {
+      "number": 1160,
+      "kural_transliteration": "Aridhaatri allalnoy neekkip pirivaatrip\nPinirundhu vaazhvaar palar.",
+      "translation": "कठिन विरह को स्वीकार कर और दुख सहकर भी प्रिय के जाने के बाद जीवित रहने वाले संसार में बहुत हैं।",
+      "meaning": "बिछोह असह्य होते हुए भी असंख्य लोग मन में व्यथा समेटे शांत भाव से जीवन आगे बढ़ाते हैं।",
+      "adhigaram": "असह्य विरह (पिरिवु आत्रा़मै)"
+    },
+    {
+      "number": 1161,
+      "kural_transliteration": "Maraippaenman yaanihdho noyai iraippavarkku\nOotruneer pola migum.",
+      "translation": "मैं इस प्रेम-रोग को दूसरों से छिपाना चाहती हूँ, पर यह उलीचे जाते स्रोत के पानी की तरह बढ़ता ही जाता है।",
+      "meaning": "जितना अधिक वह अपनी व्याकुलता को दबाने का प्रयास करती है, वह भीतर से उतनी ही प्रबल हो उठती है।",
+      "adhigaram": "विरह व्यथा (पडरमेलिन्दु इरंगल)"
+    },
+    {
+      "number": 1162,
+      "kural_transliteration": "Karaththalum aatraenin noyainoy seythaarkku\nUraiththalum naanuth tharum.",
+      "translation": "मैं इस रोग को पूरी तरह छिपा भी नहीं पाती, और रोग देने वाले प्रियतम से कहने में लज्जा भी आती है।",
+      "meaning": "पीड़ा और संकोच के बीच फँसी नायिका न चुप रह पाती है और न खुलकर अपने मन की बात कह पाती है।",
+      "adhigaram": "विरह व्यथा (पडरमेलिन्दु इरंगल)"
+    },
+    {
+      "number": 1163,
+      "kural_transliteration": "Kaamamum naanum uyirkaavaath thoonggumen\nNonaa udambin agaththu.",
+      "translation": "मेरे असहाय शरीर के भीतर मेरे प्राण रूपी काँवर पर प्रेम और लज्जा दोनों ओर समान रूप से लटक रहे हैं।",
+      "meaning": "उसका दुर्बल जीवन दो विरोधी भारों—प्रबल अभिलाषा और संकोच—को सँभालने में निरंतर खिंच रहा है।",
+      "adhigaram": "विरह व्यथा (पडरमेलिन्दु इरंगल)"
+    },
+    {
+      "number": 1164,
+      "kural_transliteration": "Kaamak kadalmannum undae adhuneendhum\nAemap punaimannum il.",
+      "translation": "प्रेम रूपी विशाल समुद्र तो है, किंतु उसे तैरकर पार करने के लिए कोई सुरक्षित नाव नहीं है।",
+      "meaning": "अथाह विरह-सागर सामने फैला है, पर उससे बाहर निकालने वाला कोई सहारा दिखाई नहीं देता।",
+      "adhigaram": "विरह व्यथा (पडरमेलिन्दु इरंगल)"
+    },
+    {
+      "number": 1165,
+      "kural_transliteration": "Thuppin evanaavar mangol thuyarvaravu\nNadpinul aatru pavar.",
+      "translation": "जो सुखद प्रेम में ही दुख पहुँचाने में कुशल हों, वे शत्रु के विरुद्ध शक्ति की आवश्यकता पड़ने पर क्या करेंगे?",
+      "meaning": "जहाँ कोमलता होनी चाहिए वहाँ भी कठोरता दिखाने वाले प्रियतम के स्वभाव पर वह चकित रह जाती है।",
+      "adhigaram": "विरह व्यथा (पडरमेलिन्दु इरंगल)"
+    },
+    {
+      "number": 1166,
+      "kural_transliteration": "Inbam kadalmatruk kaamam ahdhadunggaal\nThunbam adhanir peridhu.",
+      "translation": "प्रेम जब हर्ष देता है तो उसका सुख समुद्र जैसा होता है; और जब सताता है तो उसका दुख समुद्र से भी बड़ा होता है।",
+      "meaning": "मिलन में असीम आनंद देने वाला प्रेम विरह में सागर से भी विशाल पीड़ा बन जाता है।",
+      "adhigaram": "विरह व्यथा (पडरमेलिन्दु इरंगल)"
+    },
+    {
+      "number": 1167,
+      "kural_transliteration": "Kaamak kadumbunal neendhik karaigaanaen\nYaamaththum yaanae ulaen.",
+      "translation": "प्रेम की तीव्र धारा में तैरती हुई भी मुझे किनारा नहीं मिलता; आधी रात को भी मैं बिल्कुल अकेली हूँ।",
+      "meaning": "निराशा और एकांत से घिरी रात्रि में उसकी तड़प का कोई अंत दिखाई नहीं देता।",
+      "adhigaram": "विरह व्यथा (पडरमेलिन्दु इरंगल)"
+    },
+    {
+      "number": 1168,
+      "kural_transliteration": "Mannuyir ellaam thuyitri aliththiraa\nEnnalladhu illai thunai.",
+      "translation": "यह दयनीय रात्रि सभी प्राणियों को सुलाकर केवल मुझे ही अपना एकमात्र साथी बनाए खड़ी है।",
+      "meaning": "सारा संसार सुख से सो रहा है और केवल विरहिणी ही जागकर इस एकाकी रात का साथ निभा रही है।",
+      "adhigaram": "विरह व्यथा (पडरमेलिन्दु इरंगल)"
+    },
+    {
+      "number": 1169,
+      "kural_transliteration": "Kodiyaar kodumaiyin thaamgodiya innaal\nNediya kazhiyum iraa.",
+      "translation": "विरह के इन दिनों में लंबा खिंचता जाने वाला रात्रि-काल जाने वाले निर्दयी की निष्ठुरता से भी अधिक क्रूर है।",
+      "meaning": "बिछोह से ज्यादा कष्ट रात के वे धीमे और अंतहीन घंटे देते हैं जो बीतने का नाम ही नहीं लेते।",
+      "adhigaram": "विरह व्यथा (पडरमेलिन्दु इरंगल)"
+    },
+    {
+      "number": 1170,
+      "kural_transliteration": "Ullambonru ulvazhich selkirpin vellaneer\nNeendhala mannoen kan.",
+      "translation": "यदि मेरी आँखें भी मेरे मन की तरह प्रियतम के पास जा सकतीं, तो उन्हें अश्रुओं की बाढ़ में न तैरना पड़ता।",
+      "meaning": "मन तुरंत प्रिय तक पहुँच जाता है; यदि दृष्टि में भी वही गति होती तो रोने की नौबत ही न आती।",
+      "adhigaram": "विरह व्यथा (पडरमेलिन्दु इरंगल)"
+    },
+    {
+      "number": 1171,
+      "kural_transliteration": "Kandhaam kaluzhva thevangolo thandaanoy\nThaamgaatta yaamgan tadhu.",
+      "translation": "ये आँखें अब क्यों रोती हैं, जबकि यह असीम रोग उन्हीं के द्वारा प्रिय को दिखाने से उत्पन्न हुआ?",
+      "meaning": "स्वयं ही प्रियतम को निहारकर प्रेम का आरंभ करने वाले नेत्र अब खुद ही आँसू बहा रहे हैं।",
+      "adhigaram": "नेत्रों की आतुरता (कण विदुप्पळितल)"
+    },
+    {
+      "number": 1172,
+      "kural_transliteration": "Therindhunaraa nokkiya ungan parindhunaraap\nPaidhal uzhappadhu evan?",
+      "translation": "बिना सोचे-समझे देखकर प्रेम कर बैठने वाले मेरे कजरारे नेत्र अब बेचैन होकर क्यों दुख सह रहे हैं?",
+      "meaning": "आरंभ में उतावलेपन से निहारने का फल अब आँखों को व्यथा और नींद की कमी के रूप में भुगतना पड़ रहा है।",
+      "adhigaram": "नेत्रों की आतुरता (कण विदुप्पळितल)"
+    },
+    {
+      "number": 1173,
+      "kural_transliteration": "Kadhumenath thaanokkith thaamae kaluzhum\nIdhunagath thakka thudaiththu.",
+      "translation": "स्वयं ही जल्दी से निहारकर अब स्वयं ही आँसू बहा रही हैं मेरी आँखें—यह तो हँसने योग्य बात है!",
+      "meaning": "पीड़ा के बीच भी वह अपने नेत्रों की इस विचित्र उलझन पर हल्की मुस्कान के साथ टिप्पणी करती है।",
+      "adhigaram": "नेत्रों की आतुरता (कण विदुप्पळितल)"
+    },
+    {
+      "number": 1174,
+      "kural_transliteration": "Peyalaatraa neerulandha ungan uyalaatraa\nUyvilnoy engan niruththu.",
+      "translation": "मुझमें कभी न छूटने वाला रोग उत्पन्न करके अब मेरी आँखें स्वयं रोने के लिए भी जल-रहित होकर सूख गईं।",
+      "meaning": "लगातार अश्रु बहाते रहने से अब मानो आँखों का पानी भी समाप्त हो गया है।",
+      "adhigaram": "नेत्रों की आतुरता (कण विदुप्पळितल)"
+    },
+    {
+      "number": 1175,
+      "kural_transliteration": "Padalaatraa paidhal uzhakkum kadalaatraak\nKaamanoy seythaen kan.",
+      "translation": "समुद्र से भी अधिक गहरे प्रेम-रोग को जगाने वाले मेरे नेत्र अब बिना सोए दुख झेल रहे हैं।",
+      "meaning": "एक दृष्टि से आरंभ हुई पीड़ा अब रातों की नींद हरकर भारी व्याकुलता बन चुकी है।",
+      "adhigaram": "नेत्रों की आतुरता (कण विदुप्पळितल)"
+    },
+    {
+      "number": 1176,
+      "kural_transliteration": "Oo inidhae emakkinnoy seythagan\nThaaam idharpat tadhu.",
+      "translation": "बड़ा अच्छा है कि जिन्होंने मुझे यह रोग दिया, वे नेत्र आज स्वयं भी उसी दुख में पड़े हैं!",
+      "meaning": "वह चुटकी लेते हुए कहती है कि हृदय को पीड़ा देने वाली आँखों को अब खुद भी वही अनुभव मिल रहा है।",
+      "adhigaram": "नेत्रों की आतुरता (कण विदुप्पळितल)"
+    },
+    {
+      "number": 1177,
+      "kural_transliteration": "Uzhandhuzhan thulneer aruga vizhaindhizhaindhu\nVaendi avarkkanda kan.",
+      "translation": "जिन नेत्रों ने ललक-ललककर प्रिय को देखा था, वे अब व्याकुल होते-होते अश्रुहीन होकर सूख जाएँ।",
+      "meaning": "प्यारभरी खीझ के साथ वह अपने आतुर नेत्रों को विरह-कष्ट का कारण मानकर उलाहना देती है।",
+      "adhigaram": "नेत्रों की आतुरता (कण विदुप्पळितल)"
+    },
+    {
+      "number": 1178,
+      "kural_transliteration": "Paenaadhu pettaar ularmanno matravark\nKaanaadhu amaivila kan.",
+      "translation": "एक ऐसे हैं जिन्होंने मन से नहीं केवल वाणी से चाहा; फिर भी उन्हें देखे बिना आँखें शांत नहीं होतीं।",
+      "meaning": "प्रिय के प्रति संदेह होने के बावजूद उसका हृदय और नेत्र उसी के दर्शन के लिए लालायित रहते हैं।",
+      "adhigaram": "नेत्रों की आतुरता (कण विदुप्पळितल)"
+    },
+    {
+      "number": 1179,
+      "kural_transliteration": "Vaaraakkaal thunjaa varindhunjaa aayidai\nAaranjar utrana kan.",
+      "translation": "प्रियतम न आएँ तो नींद नहीं आती; आ जाएँ तब भी नींद नहीं आती—दोनों के बीच मेरे नेत्र भारी कष्ट पाते हैं।",
+      "meaning": "विरह में चिंता के कारण और मिलन में हर्ष की उत्कंठा के कारण आँखों को कभी विश्राम नहीं मिलता।",
+      "adhigaram": "नेत्रों की आतुरता (कण विदुप्पळितल)"
+    },
+    {
+      "number": 1180,
+      "kural_transliteration": "Maraiberal ooraarkku aridhanraal embol\nAraibarai kannaar agaththu.",
+      "translation": "ढोल की तरह दुख उजागर करने वाली मेरी जैसी आँखों वाले लोगों का भेद जानना नगरवासियों के लिए कठिन नहीं।",
+      "meaning": "उसकी उदास आँखें ही भीतर छिपी सारी व्यथा को सबके सामने स्पष्ट प्रकट कर देती हैं।",
+      "adhigaram": "नेत्रों की आतुरता (कण विदुप्पळितल)"
+    },
+    {
+      "number": 1181,
+      "kural_transliteration": "Nayandhavarkku nalkaamai naerndhaen pasandhaven\nPanbiyaarkku uraikko pira.",
+      "translation": "मैंने प्रियतम के विरह की सहमति स्वयं दी थी; अब पीली पड़ती अपनी दशा किससे जाकर कहूँ?",
+      "meaning": "चूँकि विदाई पर उसने स्वयं हामी भरी थी, इसलिए अब वह अपनी पीड़ा किसी अन्य को नहीं कह पाती।",
+      "adhigaram": "पीलिमा का दुख (पसप्पुऱु परुवरल)"
+    },
+    {
+      "number": 1182,
+      "kural_transliteration": "Avarthandhaar ennum thagaiyaal ivarthandhen\nMaenimael oorum pasappu.",
+      "translation": "उसी प्रियतम ने यह रंग दिया है—इस अभिमान के साथ यह पीलापन मेरे पूरे तन पर फैलता जा रहा है।",
+      "meaning": "विरह की पीलिमा मानो प्रिय के अधिकार का चिह्न बनकर उसके अंगों पर उतर आई है।",
+      "adhigaram": "पीलिमा का दुख (पसप्पुऱु परुवरल)"
+    },
+    {
+      "number": 1183,
+      "kural_transliteration": "Saayalum naanum avarkondaar kaimmaaraa\nNoyum pasalaiyum thandhu.",
+      "translation": "मेरी कांति और लज्जा तो वे ले गए, और बदले में मुझे प्रेम-रोग व पीलापन देकर चले गए।",
+      "meaning": "पहले की स्वाभाविक आभा छिन गई है और अब केवल विरह-वेदना ही शेष रह गई है।",
+      "adhigaram": "पीलिमा का दुख (पसप्पुऱु परुवरल)"
+    },
+    {
+      "number": 1184,
+      "kural_transliteration": "Ulluvan manyaan uraippadhu avarthiramaal\nKallam piravo pasappu.",
+      "translation": "मैं मन में भी उन्हीं के गुण सोचती हूँ और वाणी से भी वही कहती हूँ; फिर यह पीलापन क्या कोई छल है?",
+      "meaning": "सदा प्रिय के सद्गुणों का स्मरण करने पर भी तन पर उतर आई पीलिमा उसे हैरान कर देती है।",
+      "adhigaram": "पीलिमा का दुख (पसप्पुऱु परुवरल)"
+    },
+    {
+      "number": 1185,
+      "kural_transliteration": "Uvakkaanem kaadhalar selvaar ivakkaanen\nMaeni pasappoor vadhu.",
+      "translation": "उधर देखो मेरे प्रियतम विदा होकर जा रहे हैं; इधर देखो मेरे तन पर तुरंत पीलापन छाता जा रहा है।",
+      "meaning": "प्रिय के कदम बाहर रखते ही विरह का दुख उसी क्षण उसके शरीर पर स्पष्ट दिखने लगता है।",
+      "adhigaram": "पीलिमा का दुख (पसप्पुऱु परुवरल)"
+    },
+    {
+      "number": 1186,
+      "kural_transliteration": "Vilakkatram paarkkum irulaebol kongan\nMuyakkatram paarkkum pasappu.",
+      "translation": "दीपक के बुझने की प्रतीक्षा करते अंधकार की भाँति, यह पीलिमा प्रिय के आलिंगन के ढीले पड़ने की बाट जोहती है।",
+      "meaning": "प्रेम की आभा थोड़ा भी कम होते ही विरह की छाया तुरंत भीतर प्रवेश करने को तैयार रहती है।",
+      "adhigaram": "पीलिमा का दुख (पसप्पुऱु परुवरल)"
+    },
+    {
+      "number": 1187,
+      "kural_transliteration": "Pullik kidandhaen pudaibeyarndhaen avvalavil\nAllikkol vatrae pasappu.",
+      "translation": "मैं उनके आलिंगन में थी और बस हल्का सा करवट बदला; इतने भर में पीलिमा मानो मुट्ठी भरकर फैल गई!",
+      "meaning": "तनिक सी दूरी भी न सह पाने वाली उसकी कोमल भावना इस छंद में झलकती है।",
+      "adhigaram": "पीलिमा का दुख (पसप्पुऱु परुवरल)"
+    },
+    {
+      "number": 1188,
+      "kural_transliteration": "Pasandhaal ivalenbadhu allaal ivalaith\nThurandhaar avarenbaar il.",
+      "translation": "सब यही कहते हैं कि यह पीली पड़ गई है; पर कोई यह नहीं कहता कि इसे उन्होंने छोड़ दिया।",
+      "meaning": "समाज केवल उसकी प्रकट दशा देखता है, किंतु विरह के मूल कारण की ओर कोई ध्यान नहीं देता।",
+      "adhigaram": "पीलिमा का दुख (पसप्पुऱु परुवरल)"
+    },
+    {
+      "number": 1189,
+      "kural_transliteration": "Pasakkaman pattaanggen maeni nayappiththaar\nNannilaiyar aavar enin.",
+      "translation": "यदि मेरे जाने वाले प्रियतम कुशल और उन्नत अवस्था में रहें, तो मेरा शरीर भले ही पीला पड़ जाए।",
+      "meaning": "वह अपनी निजी पीड़ा से ऊपर प्रियतम की सुरक्षा, सम्मान और कुशलता को रखती है।",
+      "adhigaram": "पीलिमा का दुख (पसप्पुऱु परुवरल)"
+    },
+    {
+      "number": 1190,
+      "kural_transliteration": "Pasappenap paerperudhal nanrae nayappiththaar\nNalkaamai thootraar enin.",
+      "translation": "यदि लोग उन्हें निष्ठुर कहकर न कोसें, तो मेरा पीली पड़ने का नाम पा लेना भी अच्छा ही है।",
+      "meaning": "प्रिय की प्रतिष्ठा पर आँच न आए, इसके लिए वह स्वयं की आलोचना भी सहर्ष स्वीकार करती है।",
+      "adhigaram": "पीलिमा का दुख (पसप्पुऱु परुवरल)"
+    },
+    {
+      "number": 1191,
+      "kural_transliteration": "Thaamveezhvaar thamveezhap petravar petraarae\nKaamaththuk kaazhil kani.",
+      "translation": "जिन्हें चाहने पर प्रियतम भी उन्हीं को चाहें, मानो उन्होंने प्रेम का गुठली-रहित मधुरतम फल पा लिया।",
+      "meaning": "परस्पर समान प्रेम पूर्ण आनंद देता है—जैसे बिना बीज का पूर्णतः मीठा और शुद्ध फल।",
+      "adhigaram": "एकाकी पीड़ा (तनिप्पडर मिगुदि)"
+    },
+    {
+      "number": 1192,
+      "kural_transliteration": "Vaazhvaarkku vaanam payandhatraal veezhvaarkku\nVeezhvaar alikkum ali.",
+      "translation": "चाहने वालों पर प्रियतम की कृपा-दृष्टि जीवों के लिए मेघों से बरसते जीवनदायी जल जैसी है।",
+      "meaning": "बदले में मिला सच्चा स्नेह मुरझाते हृदय को समय पर हुई वर्षा की भाँति नवजीवन देता है।",
+      "adhigaram": "एकाकी पीड़ा (तनिप्पडर मिगुदि)"
+    },
+    {
+      "number": 1193,
+      "kural_transliteration": "Veezhunar veezhap paduvaarkku amaiyumae\nVaazhunam ennum serukku.",
+      "translation": "'हम फिर मिलकर सुख से जिएँगे'—यह गर्वपूर्ण विश्वास उन्हीं को शोभा देता है जिन्हें प्रियतम भी चाहते हों।",
+      "meaning": "आपसी प्रेम के भरोसे विरह में भी मन निराश नहीं होता और आशा का दीपक जलता रहता है।",
+      "adhigaram": "एकाकी पीड़ा (तनिप्पडर मिगुदि)"
+    },
+    {
+      "number": 1194,
+      "kural_transliteration": "Veezhap paduvaar kezheeiyilar thaamveezhvaar\nVeezhap padaaar enin.",
+      "translation": "यदि अपने चाहे हुए प्रिय से प्रेम न मिले, तो सारा संसार जिसे चाहे वह भी भाग्यहीन ही है।",
+      "meaning": "सारे जग की प्रशंसा भी उस एक प्रिय हृदय के अभाव की पूर्ति नहीं कर सकती।",
+      "adhigaram": "एकाकी पीड़ा (तनिप्पडर मिगुदि)"
+    },
+    {
+      "number": 1195,
+      "kural_transliteration": "Naamgaadhal kondaar namakkevan seypavo\nThaamgaadhal kollaak kadai.",
+      "translation": "जिससे हम प्रेम करें वह स्वयं हमें न चाहे, तो उससे हमें भला क्या सुख मिल सकता है?",
+      "meaning": "एकतरफा समर्पण केवल पीड़ा देता है; सच्चा आनंद दोनों ओर से स्नेह होने पर ही मिलता है।",
+      "adhigaram": "एकाकी पीड़ा (तनिप्पडर मिगुदि)"
+    },
+    {
+      "number": 1196,
+      "kural_transliteration": "Orudhalaiyaan innaadhu kaamamgaap pola\nIrudhalai yaanum inidhu.",
+      "translation": "एकतरफा प्रेम दुखदायी होता है; काँवर के संतुलन की भाँति दोनों ओर बराबर प्रेम ही सुखद होता है।",
+      "meaning": "जहाँ दोनों हृदयों में समान अनुराग हो, वहीं जीवन में वास्तविक मधुरता आती है।",
+      "adhigaram": "एकाकी पीड़ा (तनिप्पडर मिगुदि)"
+    },
+    {
+      "number": 1197,
+      "kural_transliteration": "Paruvaralum paidhalum kaanaangol kaaman\nOruvarkan ninrozhugu vaan.",
+      "translation": "क्या कामदेव मेरा दुख और पीड़ा नहीं देखते, जो केवल एक ही हृदय में रहकर सता रहे हैं?",
+      "meaning": "वह कामदेव से शिकायत करती है कि यदि दोनों के मन में समान भाव होता तो इतनी एकाकी तड़प न होती।",
+      "adhigaram": "एकाकी पीड़ा (तनिप्पडर मिगुदि)"
+    },
+    {
+      "number": 1198,
+      "kural_transliteration": "Veezhvaarin injol peraaadhu ulagaththu\nVaazhvaarin vanganaar il.",
+      "translation": "अपने प्रियतम का मधुर वचन पाए बिना संसार में जीने वालों जैसा कठोर हृदय कोई नहीं।",
+      "meaning": "प्रिय की स्नेहमयी वाणी से वंचित रहकर जीवन काटना अत्यंत कठिन और दारुण स्थिति है।",
+      "adhigaram": "एकाकी पीड़ा (तनिप्पडर मिगुदि)"
+    },
+    {
+      "number": 1199,
+      "kural_transliteration": "Nasaiiyaar nalkaar eninum avarmaattu\nIsaiyum iniya sevikku.",
+      "translation": "भले ही मेरे चाहे हुए प्रियतम लौटकर स्नेह न करें, फिर भी उनके गुणों की चर्चा कानों को सुख देती है।",
+      "meaning": "प्रत्यक्ष मिलन न होने पर भी प्रिय की प्रशंसा सुनकर निष्ठावान मन को अद्भुत सांत्वना मिलती है।",
+      "adhigaram": "एकाकी पीड़ा (तनिप्पडर मिगुदि)"
+    },
+    {
+      "number": 1200,
+      "kural_transliteration": "Uraaarkku urunoy uraippaay kadalaich\nSeraaaay vaazhiya nenju.",
+      "translation": "हे हृदय! तू धन्य है; निष्ठुर व्यक्ति को अपनी भारी व्यथा सुनाने से तो समुद्र पाटना अधिक सरल है।",
+      "meaning": "जिसके मन में करुणा नहीं, उसके आगे अपना दुख रोना व्यर्थ ही श्रम करने जैसा है।",
+      "adhigaram": "एकाकी पीड़ा (तनिप्पडर मिगुदि)"
+    },
+    {
+      "number": 1201,
+      "kural_transliteration": "Ullinum theeraap perumagizh seythalaal\nKallinum kaamam inidhu.",
+      "translation": "याद करने मात्र से असीम आनंद देने के कारण प्रेम मदिरा से भी कहीं अधिक मधुर है।",
+      "meaning": "मद्य केवल पीने के समय सुख देता है, जबकि प्रेम तो स्मरण भर से अनंत हर्ष प्रदान करता है।",
+      "adhigaram": "स्मृति में विलाप (निनैन्दवर पुलंबल)"
+    },
+    {
+      "number": 1202,
+      "kural_transliteration": "Enaiththonru inidhaegaan kaamamdhaam veezhvaar\nNinaippa varuvadhonru ael.",
+      "translation": "देखो, प्रेम हर हाल में सुखद है; प्रियतम यदि केवल स्मरण भी कर लें तो विरह का दुख दूर हो जाता है।",
+      "meaning": "दूर रहने पर भी यह जान लेना कि प्रिय हमें याद करते हैं, मन की सारी थकान हर लेता है।",
+      "adhigaram": "स्मृति में विलाप (निनैन्दवर पुलंबल)"
+    },
+    {
+      "number": 1203,
+      "kural_transliteration": "Ninaippavar ponru ninaiyaarkol thummal\nSinaippadhu ponru kedum.",
+      "translation": "छींक आने जैसी होकर रुक गई; क्या मेरे प्रियतम ने मुझे याद करने का मन बनाकर फिर छोड़ दिया?",
+      "meaning": "लोक-विश्वास के अनुसार किसी के याद करने पर छींक आती है; उसी पर नायिका मधुर कल्पना करती है।",
+      "adhigaram": "स्मृति में विलाप (निनैन्दवर पुलंबल)"
+    },
+    {
+      "number": 1204,
+      "kural_transliteration": "Yaamum ulaenggol avarnenjaththu ennenjaththu\nOo ularae avar.",
+      "translation": "जैसे वे मेरे हृदय में सदा बसे हैं, क्या मैं भी उनके हृदय में बिना हटे बसी हूँ?",
+      "meaning": "उन्हें अपने भीतर निरंतर अनुभव करती हुई वह उनके मन में अपने स्थान की प्रतीक्षा करती है।",
+      "adhigaram": "स्मृति में विलाप (निनैन्दवर पुलंबल)"
+    },
+    {
+      "number": 1205,
+      "kural_transliteration": "Thamnenjaththu emmaik kadigondaar naanaarkol\nEmnenjaththu ovaa varal.",
+      "translation": "जो अपने हृदय में मेरे प्रवेश पर पहरा बिठाते हैं, क्या उन्हें मेरे मन में निरंतर आने पर लज्जा नहीं आती?",
+      "meaning": "वह प्रिय की स्मृति पर प्रेमभरी चुटकी लेती है कि वे खुद तो उसके मन से कभी जाते ही नहीं।",
+      "adhigaram": "स्मृति में विलाप (निनैन्दवर पुलंबल)"
+    },
+    {
+      "number": 1206,
+      "kural_transliteration": "Matriyaan ennulaen manno avarodiyaan\nUtranaal ulla ulaen.",
+      "translation": "मैं भला और किस कारण जीवित हूँ? उनके साथ बिताए मधुर दिनों की याद के सहारे ही साँसें चल रही हैं।",
+      "meaning": "पुराने मिलन की सुहावनी स्मृतियाँ ही विरह के कठिन समय में उसके जीवन का एकमात्र आधार हैं।",
+      "adhigaram": "स्मृति में विलाप (निनैन्दवर पुलंबल)"
+    },
+    {
+      "number": 1207,
+      "kural_transliteration": "Marappin evanaavan markol marappariyaen\nUllinum ullam sudum.",
+      "translation": "याद करने मात्र से हृदय जलता है, पर भुलाना भी नहीं जानती; यदि भूल गई तो मेरा क्या होगा?",
+      "meaning": "स्मृति में जलन होने पर भी विस्मृति का विचार तक उसके समर्पित हृदय को असह्य लगता है।",
+      "adhigaram": "स्मृति में विलाप (निनैन्दवर पुलंबल)"
+    },
+    {
+      "number": 1208,
+      "kural_transliteration": "Enaiththu ninaippinum kaayaar anaiththanro\nKaadhalar seyyum sirappu.",
+      "translation": "चाहे जितनी बार याद करूँ, वे मुझ पर क्रोध नहीं करते—प्रियतम का यही अनुपम सद्गुण है।",
+      "meaning": "संसार के लोग बार-बार याद करने से थक सकते हैं, पर प्रिय की स्मृति सदा मधुर बनी रहती है।",
+      "adhigaram": "स्मृति में विलाप (निनैन्दवर पुलंबल)"
+    },
+    {
+      "number": 1209,
+      "kural_transliteration": "Viliyumen innuyir vaerallam enbaar\nAliyinmai aatra ninaindhu.",
+      "translation": "जो कहते थे 'हम दोनों अलग नहीं,' आज उनकी निष्ठुरता सोच-सोचकर मेरे मधुर प्राण नष्ट हो रहे हैं।",
+      "meaning": "पुराने वचनों और वर्तमान विरह का विरोधाभास उसके कोमल मन को भीतर से तोड़ रहा है।",
+      "adhigaram": "स्मृति में विलाप (निनैन्दवर पुलंबल)"
+    },
+    {
+      "number": 1210,
+      "kural_transliteration": "Vidaaadhu senraaraik kanninaal kaanap\nPadaaadhi vaazhi madhi.",
+      "translation": "हे चंद्रमा! तुम अभी अस्त मत हो, ताकि मैं कभी न बिछुड़ने की बात कहकर गए प्रियतम को आँखों से खोज सकूँ।",
+      "meaning": "वह चाँदनी के बने रहने की कामना करती है ताकि दूर जाते प्रिय की राह पर निगाह टिका सके।",
+      "adhigaram": "स्मृति में विलाप (निनैन्दवर पुलंबल)"
+    },
+    {
+      "number": 1211,
+      "kural_transliteration": "Kaadhalar thoodhodu vandha kanavinukku\nYaadhusey vaengol virundhu.",
+      "translation": "प्रियतम का संदेश लेकर आए इस मधुर स्वप्न का मैं किस प्रकार आतिथ्य-सत्कार करूँ?",
+      "meaning": "नींद में प्रिय के दर्शन पाकर कृतज्ञ हुई नायिका स्वप्न को आदरणीय दूत के समान मानती है।",
+      "adhigaram": "स्वप्न दशा वर्णन (कनवुनिलै उरैत्तल)"
+    },
+    {
+      "number": 1212,
+      "kural_transliteration": "Kayalungan yaanirappath thunjir kalandhaarkku\nUyalunmai saatruvaen man.",
+      "translation": "यदि मेरे ये चंचल नेत्र मेरी प्रार्थना मानकर सो जाएँ, तो स्वप्न में प्रिय से अपने जीवित होने की बात कह दूँ।",
+      "meaning": "प्रत्यक्ष भेंट न होने के कारण वह सपने को ही अपना संदेश भेजने का माध्यम बनाना चाहती है।",
+      "adhigaram": "स्वप्न दशा वर्णन (कनवुनिलै उरैत्तल)"
+    },
+    {
+      "number": 1213,
+      "kural_transliteration": "Nanavinaal nalkaa thavaraik kanavinaal\nKaandalin unden uyir.",
+      "translation": "जाग्रत अवस्था में जो स्नेह नहीं दिखाते, उन्हें स्वप्न में देखने के कारण ही मेरे प्राण बचे हुए हैं।",
+      "meaning": "नींद में मिला क्षणिक दर्शन ही लंबे विरह में उसके टूटते साहस को थामे रखता है।",
+      "adhigaram": "स्वप्न दशा वर्णन (कनवुनिलै उरैत्तल)"
+    },
+    {
+      "number": 1214,
+      "kural_transliteration": "Kanavinaan undaagum kaamam nanavinaan\nNalkaarai naadith thararku.",
+      "translation": "स्वप्न में उपजने वाली कामना जागते समय साथ न देने वाले प्रिय को खोजकर पास लाने के लिए ही होती है।",
+      "meaning": "नींद दया करके मधुर दृश्य रचती है ताकि दिन की सूनी प्रतीक्षा को कुछ सांत्वना मिल सके।",
+      "adhigaram": "स्वप्न दशा वर्णन (कनवुनिलै उरैत्तल)"
+    },
+    {
+      "number": 1215,
+      "kural_transliteration": "Nanavinaal kandadhooum aanggae kanavundhaan\nKanda pozhudhae inidhu.",
+      "translation": "पहले जागकर पाया गया सुख भी उसी क्षण मधुर था; और अब देखा गया स्वप्न भी देखते समय ही सुखद है।",
+      "meaning": "मिलन का अनुभव हो या सपने का दर्शन—दोनों का आनंद केवल उनके वर्तमान क्षण तक ही सीमित रहता है।",
+      "adhigaram": "स्वप्न दशा वर्णन (कनवुनिलै उरैत्तल)"
+    },
+    {
+      "number": 1216,
+      "kural_transliteration": "Nanavena onrillai aayin kanavinaal\nKaadhalar neenggalar man.",
+      "translation": "यदि जागने की यह अवस्था ही न हो, तो स्वप्न में आए मेरे प्रियतम कभी मुझसे दूर न हों।",
+      "meaning": "जागते ही सपना टूट जाने की पीड़ा से वह सदा सोते ही रहने की कामना कर बैठती है।",
+      "adhigaram": "स्वप्न दशा वर्णन (कनवुनिलै उरैत्तल)"
+    },
+    {
+      "number": 1217,
+      "kural_transliteration": "Nanavinaal nalkaak kodiyaar kanavinaal\nEnemmaip peezhip padhu.",
+      "translation": "जो जागते समय आकर स्नेह नहीं जताते, वे स्वप्न में आकर मुझे यूँ क्यों सताते हैं?",
+      "meaning": "सपने में आकर आशा जगाने और जागते ही गायब हो जाने की पीड़ा वह प्रिय के सामने रखती है।",
+      "adhigaram": "स्वप्न दशा वर्णन (कनवुनिलै उरैत्तल)"
+    },
+    {
+      "number": 1218,
+      "kural_transliteration": "Thunjunggaal tholmaelar aagi vizhikkunggaal\nNenjaththar aavar viraindhu.",
+      "translation": "सोते समय वे मेरे कंधों पर विराजते हैं, और जागते ही शीघ्रता से मेरे हृदय के भीतर समा जाते हैं।",
+      "meaning": "स्वप्न हो या जागरण, प्रियतम एक पल के लिए भी उसका साथ नहीं छोड़ते।",
+      "adhigaram": "स्वप्न दशा वर्णन (कनवुनिलै उरैत्तल)"
+    },
+    {
+      "number": 1219,
+      "kural_transliteration": "Nanavinaal nalkaarai novar kanavinaal\nKaadhalark kaanaa thavar.",
+      "translation": "जो स्वप्न में भी प्रिय को नहीं देख पातीं, वे जाग्रत अवस्था में निष्ठुर बने प्रिय को दोष देती हैं।",
+      "meaning": "यदि सपने का सहारा भी न मिले तो विरह का अकेलापन और अधिक कठोर प्रतीत होता है।",
+      "adhigaram": "स्वप्न दशा वर्णन (कनवुनिलै उरैत्तल)"
+    },
+    {
+      "number": 1220,
+      "kural_transliteration": "Nanavinaal namneeththaar enbar kanavinaal\nKaanaarkol ivvoo ravar.",
+      "translation": "इस नगर के लोग कहते हैं कि प्रिय ने हमें छोड़ दिया; क्या वे स्वप्न में उनसे मिलते नहीं?",
+      "meaning": "पड़ोसियों के उलाहनों के विपरीत नायिका स्वप्न के मिलन को ही अपना वास्तविक साथ मानती है।",
+      "adhigaram": "स्वप्न दशा वर्णन (कनवुनिलै उरैत्तल)"
+    },
+    {
+      "number": 1221,
+      "kural_transliteration": "Maalaiyo allai manandhaar uyirunnum\nVaelainee vaazhi pozhudhu.",
+      "translation": "हे संध्या! तू सामान्य शाम नहीं, बल्कि विरहिणियों के प्राण हरने वाली अंत-वेला बन गई है।",
+      "meaning": "सूरज ढलते ही आने वाली शाम विरह में डूबी नायिका को मृत्यु जैसी भयावह लगती है।",
+      "adhigaram": "संध्या देख शोक (पोळुदुकंडु इरंगल)"
+    },
+    {
+      "number": 1222,
+      "kural_transliteration": "Pungannai vaazhi marulmaalai emgaelpol\nVanganna thonin thunai.",
+      "translation": "हे उदास संध्या! तू भी मुझ जैसी दुखी दिखती है; क्या तेरा साथी भी मेरे प्रिय जैसा निर्दयी है?",
+      "meaning": "वह अपने मन की उदासी को ढलते आकाश में देखकर शाम को अपना हमदर्द मान लेती है।",
+      "adhigaram": "संध्या देख शोक (पोळुदुकंडु इरंगल)"
+    },
+    {
+      "number": 1223,
+      "kural_transliteration": "Paniarumbip paidhalkol maalai thuniarumbith\nThunbam valara varum.",
+      "translation": "ओस और फीके रंग वाली यह संध्या मेरे भीतर शोक का अंकुर जगाकर पीड़ा को और बढ़ा देती है।",
+      "meaning": "ढलते प्रकाश के साथ आती ठंडी हवा उसके अकेलेपन को और गहरा कर देती है।",
+      "adhigaram": "संध्या देख शोक (पोळुदुकंडु इरंगल)"
+    },
+    {
+      "number": 1224,
+      "kural_transliteration": "Kaadhalar ilvazhi maalai kolaikkalaththu\nAedhilar pola varum.",
+      "translation": "प्रियतम के न रहने पर यह संध्या वधस्थल में आने वाले शत्रु के समान आ धमकती है।",
+      "meaning": "प्रिय की उपस्थिति के बिना गहराता अंधेरा उसे किसी क्रूर विरोधी की तरह डराता है।",
+      "adhigaram": "संध्या देख शोक (पोळुदुकंडु इरंगल)"
+    },
+    {
+      "number": 1225,
+      "kural_transliteration": "Kaalaikkuch seythananru engol evangolyaan\nMaalaikkuch seytha pagai?",
+      "translation": "मैंने प्रातःकाल का क्या भला किया था और संध्या का क्या बुरा किया जो यह मुझे यूँ सताती है?",
+      "meaning": "उसे समझ नहीं आता कि सुबह शांति क्यों देती है जबकि शाम तीखे बाणों जैसी क्यों चुभती है।",
+      "adhigaram": "संध्या देख शोक (पोळुदुकंडु इरंगल)"
+    },
+    {
+      "number": 1226,
+      "kural_transliteration": "Maalainoy seythal manandhaar agalaadha\nKaalai arindha thilaen.",
+      "translation": "जब प्रियतम मेरे पास थे, तब मैं कभी नहीं जानती थी कि संध्या इतना दुख भी दे सकती है।",
+      "meaning": "पहले जो शाम सुहावनी लगती थी, प्रिय के बिछोह ने उसका असली कठिन रूप दिखा दिया।",
+      "adhigaram": "संध्या देख शोक (पोळुदुकंडु इरंगल)"
+    },
+    {
+      "number": 1227,
+      "kural_transliteration": "Kaalai arumbip pagalellaam podhaagi\nMaalai malarumin noy.",
+      "translation": "यह प्रेम-रोग सुबह कली बनता है, दिनभर बढ़कर बड़ी कली होता है और शाम को पूरा फूल बनकर खिल उठता है।",
+      "meaning": "दिनभर धीरे-धीरे बढ़ती हुई व्याकुलता संध्या होते-होते अपने चरम पर पहुँच जाती है।",
+      "adhigaram": "संध्या देख शोक (पोळुदुकंडु इरंगल)"
+    },
+    {
+      "number": 1228,
+      "kural_transliteration": "Azhalpolum maalaikkuth thoodhaagi aayan\nKuzhalpolum kollum padai.",
+      "translation": "ग्वाले की बाँसुरी इस अग्नि जैसी संध्या की दूत बनकर मानो मेरा वध करने वाले अस्त्र जैसी बजती है।",
+      "meaning": "शाम को लौटती गायों संग गूँजती मधुर धुन भी अकेले हृदय को तीखे दर्द सी चुभती है।",
+      "adhigaram": "संध्या देख शोक (पोळुदुकंडु इरंगल)"
+    },
+    {
+      "number": 1229,
+      "kural_transliteration": "Padhimarundu paidhal uzhakkum madhimarundu\nMaalai padartharum pozhthu.",
+      "translation": "जब भ्रमित करने वाली यह शाम चारों ओर फैलती है, तो पूरा नगर भी मुझ जैसा व्यथित दिखने लगता है।",
+      "meaning": "अपने गहरे दुख में डूबी नायिका को समूचा गाँव भी उसी उदासी से भरा प्रतीत होता है।",
+      "adhigaram": "संध्या देख शोक (पोळुदुकंडु इरंगल)"
+    },
+    {
+      "number": 1230,
+      "kural_transliteration": "Porulmaalai yaalarai ulli marulmaalai\nMaayumen maayaa uyir.",
+      "translation": "धन के लिए दूर गए प्रियतम को याद करते हुए मेरे बचे-खुचे प्राण इस शाम में विलीन हो जाते हैं।",
+      "meaning": "प्रिय के परदेस-प्रवास की स्मृति संध्या के समय उसे सर्वाधिक दुर्बल बना देती है।",
+      "adhigaram": "संध्या देख शोक (पोळुदुकंडु इरंगल)"
+    },
+    {
+      "number": 1231,
+      "kural_transliteration": "Sirumai namakkozhiyach saedchenraar ulli\nNarumalar naanina kan.",
+      "translation": "मुझे दुख में छोड़ दूर गए प्रिय को याद कर रोने से मेरी आँखें सुगंधित फूलों से भी लज्जित हो गईं।",
+      "meaning": "निरंतर आँसुओं के कारण उसके पहले से सुंदर नेत्र अपनी चमक और आभा खो बैठे हैं।",
+      "adhigaram": "अंग-कांति क्षय (उरुप्पुनलन अळितल)"
+    },
+    {
+      "number": 1232,
+      "kural_transliteration": "Nayandhavar nalkaamai solluva polum\nPasandhu panivaarum kan.",
+      "translation": "पीले पड़कर अश्रु बहाते मेरे नेत्र मानो सबको प्रियतम की निष्ठुरता की कहानी सुना रहे हैं।",
+      "meaning": "बिना कुछ कहे ही उसकी गीली आँखें विरह की सारी वेदना जगजाहिर कर देती हैं।",
+      "adhigaram": "अंग-कांति क्षय (उरुप्पुनलन अळितल)"
+    },
+    {
+      "number": 1233,
+      "kural_transliteration": "Thanandhamai saala arivippa polum\nManandhanaal veenggiya thol.",
+      "translation": "मिलन के दिनों में हृष्ट-पुष्ट रहने वाले मेरे कंधे अब दुबले होकर मानो विरह की घोषणा कर रहे हैं।",
+      "meaning": "शारीरिक क्षीणता स्पष्ट रूप से उसके एकाकीपन और प्रतीक्षा की गहराई दर्शाती है।",
+      "adhigaram": "अंग-कांति क्षय (उरुप्पुनलन अळितल)"
+    },
+    {
+      "number": 1234,
+      "kural_transliteration": "Panaineenggip paindhodi sorum thunaineenggith\nTholkavin vaadiya thol.",
+      "translation": "साथी से बिछुड़कर अपनी पुरानी शोभा खो बैठे कंधे पतले पड़ गए हैं और कंगन खिसकने लगे हैं।",
+      "meaning": "मन की व्यथा से देह भी दुर्बल हो गई है, जिससे हाथों के आभूषण तक ढीले हो गए हैं।",
+      "adhigaram": "अंग-कांति क्षय (उरुप्पुनलन अळितल)"
+    },
+    {
+      "number": 1235,
+      "kural_transliteration": "Kodiyaar kodumai uraikkum thodiyodu\nTholkavin vaadiya thol.",
+      "translation": "कंगन खिसकने और शोभा मिटने से मेरे मुरझाए कंधे मेरे निर्दयी प्रिय के व्यवहार की गवाही देते हैं।",
+      "meaning": "उसके हाथों का सूनापन और कमजोरी अनकहे ही प्रिय की दूरी को प्रकट कर देती है।",
+      "adhigaram": "अंग-कांति क्षय (उरुप्पुनलन अळितल)"
+    },
+    {
+      "number": 1236,
+      "kural_transliteration": "Thodiyodu tholnegizha noval avaraik\nKodiyar enakkooral nondhu.",
+      "translation": "कंगन खिसकने से अधिक मुझे यह बात कष्ट देती है कि लोग मेरे प्रियतम को निर्दयी कहते हैं।",
+      "meaning": "उसे स्वयं की कमजोरी से ज्यादा अपने प्रिय की बदनामी सुनना अखरता है।",
+      "adhigaram": "अंग-कांति क्षय (उरुप्पुनलन अळितल)"
+    },
+    {
+      "number": 1237,
+      "kural_transliteration": "Paadu perudhiyo nenjae kodiyaarkken\nVaadudhot poosal uraiththu.",
+      "translation": "हे मन! मेरे दुबले कंधों की पुकार उस निर्दयी प्रिय को सुनाकर क्या तू यश पाएगा?",
+      "meaning": "वह अपने व्याकुल मन से पूछती है कि शिकायत करने मात्र से क्या उसका हृदय पिघलेगा।",
+      "adhigaram": "अंग-कांति क्षय (उरुप्पुनलन अळितल)"
+    },
+    {
+      "number": 1238,
+      "kural_transliteration": "Muyanggiya kaigalai ookkap pasandhadhu\nPaindhodip paedhai nudhal.",
+      "translation": "आलिंगन के हाथ जरा ढीले पड़ते ही इस कंगनधारिणी बाला का माथा पीला पड़ गया।",
+      "meaning": "उसकी प्रेम-संवेदना इतनी सूक्ष्म है कि क्षणिक ढिलाई भी उसके चेहरे पर उदासी ले आती है।",
+      "adhigaram": "अंग-कांति क्षय (उरुप्पुनलन अळितल)"
+    },
+    {
+      "number": 1239,
+      "kural_transliteration": "Muyakkidaith thanvali pozhap pasapputra\nPaedhai perumazhaik kan.",
+      "translation": "आलिंगन के बीच ठंडी हवा के प्रवेश करते ही इस सुंदरी के मेघ-से बड़े नेत्र पीले पड़ गए।",
+      "meaning": "तनिक से अंतराल से भी उसमें विरह की आशंका जाग उठती है।",
+      "adhigaram": "अंग-कांति क्षय (उरुप्पुनलन अळितल)"
+    },
+    {
+      "number": 1240,
+      "kural_transliteration": "Kannin pasappo paruvaral eythinrae\nOnnudhal seythadhu kandu.",
+      "translation": "उसके उज्ज्वल माथे पर पीलिमा देखकर मानो उसके नेत्रों की पीलिमा भी व्यथित हो उठी।",
+      "meaning": "चेहरे की उदासी पूरी दृष्टि को गहराई से मलिन कर देती है।",
+      "adhigaram": "अंग-कांति क्षय (उरुप्पुनलन अळितल)"
+    },
+    {
+      "number": 1241,
+      "kural_transliteration": "Ninaiththonru sollaayo nenjae enaiththonrum\nEvvanoy theerkkum marundhu.",
+      "translation": "हे मेरे हृदय! इस विरह-रोग को दूर करने की कोई एक दवा सोचकर मुझे क्यों नहीं बताता?",
+      "meaning": "असहाय अवस्था में वह अपने ही अंतर्मन से किसी उपाय और राहत की गुहार लगाती है।",
+      "adhigaram": "हृदय से संवाद (नेंजोड़ु किलत्तल)"
+    },
+    {
+      "number": 1242,
+      "kural_transliteration": "Kaadhal avarilar aaganee novadhu\nPaedhaimai vaazhiyen nenju.",
+      "translation": "हे मन! जब उन्हें हमसे प्रेम ही नहीं है, तो तेरा यूँ तड़पना निरी मूर्खता है।",
+      "meaning": "वह अपने मन को तर्क से समझाने का प्रयास करती है, यद्यपि अनुराग तर्क नहीं मानता।",
+      "adhigaram": "हृदय से संवाद (नेंजोड़ु किलत्तल)"
+    },
+    {
+      "number": 1243,
+      "kural_transliteration": "Irundhulli enbaridhal nenjae parindhullal\nPaidhalnoy seythaarkan il.",
+      "translation": "मेरे पास बैठकर तू क्यों उन्हें याद कर दुखी होता है? दुख देने वाले में तो ऐसी कोमलता है ही नहीं।",
+      "meaning": "जिसके भीतर करुणा शेष नहीं दिखी, उसके लिए स्वयं को जलाना व्यर्थ प्रतीत होता है।",
+      "adhigaram": "हृदय से संवाद (नेंजोड़ु किलत्तल)"
+    },
+    {
+      "number": 1244,
+      "kural_transliteration": "Kannum kolachchaeri nenjae ivaiyennaith\nThinnum avarkkaanal utru.",
+      "translation": "जब तू उनके पास जाए तो मेरी आँखें भी साथ ले जा मन; उन्हें देखने के लिए ये मुझे खाए जा रही हैं।",
+      "meaning": "मन की भाँति उसके नेत्र भी प्रिय के दर्शन हेतु अत्यधिक उतावले हो उठे हैं।",
+      "adhigaram": "हृदय से संवाद (नेंजोड़ु किलत्तल)"
+    },
+    {
+      "number": 1245,
+      "kural_transliteration": "Setraar enakkai vidalundo nenjaeyaam\nUtraal uraaa thavar.",
+      "translation": "यद्यपि हमारे चाहने पर भी वे हमें नहीं चाहते, पर क्या उन्हें शत्रु मानकर छोड़ा जा सकता है?",
+      "meaning": "बुद्धि दूर रहने की सलाह देती है, किंतु निष्ठावान हृदय प्रिय को पराया नहीं मान पाता।",
+      "adhigaram": "हृदय से संवाद (नेंजोड़ु किलत्तल)"
+    },
+    {
+      "number": 1246,
+      "kural_transliteration": "Kalandhunarththum kaadhalark kandaar pulandhunaraay\nPoykkaayvu kaaythien nenju.",
+      "translation": "हे मन! मान मनाने वाले प्रियतम को देखते ही तू रूठना भूल जाता है और झूठा क्रोध जताता है।",
+      "meaning": "प्रिय के सामने आते ही पहले से सोची सारी नाराज़गी पिघलकर स्नेह बन जाती है।",
+      "adhigaram": "हृदय से संवाद (नेंजोड़ु किलत्तल)"
+    },
+    {
+      "number": 1247,
+      "kural_transliteration": "Kaamam viduonro naanvidu nannenjae\nYaano poraeniv virandu.",
+      "translation": "हे भले मन! या तो प्रेम छोड़ दे या लज्जा छोड़ दे; मैं इन दोनों को एक साथ नहीं सह सकती।",
+      "meaning": "अभिलाषा और संकोच के दोहरे दबाव से थककर वह अपने मन से एक रास्ता चुनने को कहती है।",
+      "adhigaram": "हृदय से संवाद (नेंजोड़ु किलत्तल)"
+    },
+    {
+      "number": 1248,
+      "kural_transliteration": "Parindhavar nalkaarenru aenggip pirindhavar\nPinjelvaay paedhaien nenju.",
+      "translation": "हे भोले मन! तू 'उन्होंने स्नेह नहीं दिखाया' कहकर रोता भी है और उन्हीं के पीछे भी दौड़ता है।",
+      "meaning": "उसे अपने हृदय के इस मधुर विरोधाभास पर पीड़ा मिश्रित आश्चर्य होता है।",
+      "adhigaram": "हृदय से संवाद (नेंजोड़ु किलत्तल)"
+    },
+    {
+      "number": 1249,
+      "kural_transliteration": "Ullaththaar kaadha lavaraal ullinee\nYaaruzhaich saeriyen nenju.",
+      "translation": "जब मेरे प्रियतम पहले ही तेरे भीतर विराजमान हैं, तो तू बाहर किसे ढूँढने जाता है, मेरे मन?",
+      "meaning": "वह अपने भटकते हृदय को याद दिलाती है कि उसका प्रिय तो सदा उसी में समाया हुआ है।",
+      "adhigaram": "हृदय से संवाद (नेंजोड़ु किलत्तल)"
+    },
+    {
+      "number": 1250,
+      "kural_transliteration": "Thunnaath thurandhaarai nenjaththu udaiyaemaa\nInnum izhaththum kavin.",
+      "translation": "जो बिना साथ निभाए चले गए, उन्हें मन में बसाकर मैं अपनी शोभा अब भी खोती जा रही हूँ।",
+      "meaning": "अविचल स्मृति के कारण वह निरंतर दुर्बल और मलिन होती जा रही है।",
+      "adhigaram": "हृदय से संवाद (नेंजोड़ु किलत्तल)"
+    },
+    {
+      "number": 1251,
+      "kural_transliteration": "Kaamak kanichchi udaikkum niraiyennum\nNaanuththaazh veezhththa kadhavu.",
+      "translation": "लज्जा की कुंडी से बंद संयम के द्वार को काम-प्रेम की कुल्हाड़ी एक ही प्रहार में तोड़ देती है।",
+      "meaning": "संकोच और धैर्य की सारी दीवारें प्रबल अनुराग के आगे धराशायी हो जाती हैं।",
+      "adhigaram": "धैर्य का नाश (निरैयळितल)"
+    },
+    {
+      "number": 1252,
+      "kural_transliteration": "Kaamam enavonro kanninren nenjaththai\nYaamaththum aalum thozhil.",
+      "translation": "यह प्रेम बड़ा निर्दयी है; आधी रात को भी यह मेरे मन को दास बनाकर उस पर शासन करता है।",
+      "meaning": "अनुराग न समय देखता है और न थकान; वह हर पल मन को अपने वश में रखता है।",
+      "adhigaram": "धैर्य का नाश (निरैयळितल)"
+    },
+    {
+      "number": 1253,
+      "kural_transliteration": "Maraippaenman kaamaththai yaano kurippinrith\nThummalpol thonri vidum.",
+      "translation": "मैं प्रेम को अपने भीतर छिपाना चाहती हूँ, पर यह बिना पूछे छींक की तरह अचानक बाहर फूट पड़ता है।",
+      "meaning": "सच्ची भावना को कितना भी दबाओ, किसी न किसी क्षण वह स्वतः प्रकट हो ही जाती है।",
+      "adhigaram": "धैर्य का नाश (निरैयळितल)"
+    },
+    {
+      "number": 1254,
+      "kural_transliteration": "Niraiyudaiyaen enbaenman yaanoen kaamam\nMaraiyirandhu manru padum.",
+      "translation": "मैं अब तक खुद को बड़ा संयमी मानती थी, पर मेरा प्रेम छिपने की सीमा लाँघकर चौराहे पर आ जाता है।",
+      "meaning": "हृदय की प्रबल उमंग धीरे-धीरे संपूर्ण मर्यादा को पार कर उजागर हो जाती है।",
+      "adhigaram": "धैर्य का नाश (निरैयळितल)"
+    },
+    {
+      "number": 1255,
+      "kural_transliteration": "Setraarpin sellaap perundhagaimai kaamanoy\nUtraar arivadhonru anru.",
+      "translation": "त्याग देने वाले के पीछे न जाने का स्वाभिमान प्रेम-रोग से ग्रस्त व्यक्ति के बस की बात नहीं।",
+      "meaning": "ऊँचा आत्मसम्मान केवल उन्हीं तक सीमित रहता है जो गहरे प्रेम की पीड़ा से अछूते हैं।",
+      "adhigaram": "धैर्य का नाश (निरैयळितल)"
+    },
+    {
+      "number": 1256,
+      "kural_transliteration": "Setravar pinjaeral vaendi aliththaro\nEtrennai utra thuyar.",
+      "translation": "मुझ पर आया यह कैसा दुख है जो तिरस्कार करने वाले के पीछे भी मुझे दौड़ने को विवश करता है!",
+      "meaning": "प्रेम की अद्भुत विवशता को देखकर वह स्वयं भी चकित और व्यथित हो जाती है।",
+      "adhigaram": "धैर्य का नाश (निरैयळितल)"
+    },
+    {
+      "number": 1257,
+      "kural_transliteration": "Naanena onro ariyalam kaamaththaal\nPaeniyaar pedpa seyin.",
+      "translation": "जब हमारे प्रियतम हमारी अभिलाषा पूरी कर दें, तो हम लज्जा नाम की कोई चीज जानते ही नहीं।",
+      "meaning": "आपसी स्नेह और पूर्ण समर्पण में सारा संकोच स्वाभाविक रूप से विलीन हो जाता है।",
+      "adhigaram": "धैर्य का नाश (निरैयळितल)"
+    },
+    {
+      "number": 1258,
+      "kural_transliteration": "Panmaayak kalvan panimozhi anronam\nPenmai udaikkum padai.",
+      "translation": "मायावी प्रियतम की नम्र वाणी ही क्या हमारे नारी-धैर्य के दुर्ग को तोड़ने वाली सेना नहीं है?",
+      "meaning": "उनके कोमल और विनीत शब्द हर प्रकार की कठोरता और दूरी को सहज पिघला देते हैं।",
+      "adhigaram": "धैर्य का नाश (निरैयळितल)"
+    },
+    {
+      "number": 1259,
+      "kural_transliteration": "Pulappal enachchenraen pullinaen nenjam\nKalaththal uruvadhu kandu.",
+      "translation": "मैं उनसे रूठने के लिए गई थी, पर अपने मन को उनसे मिलते देखकर उन्हें गले लगा बैठी।",
+      "meaning": "क्रोध का सारा संकल्प प्रिय की मुस्कान और स्नेह देखते ही आलिंगन में बदल गया।",
+      "adhigaram": "धैर्य का नाश (निरैयळितल)"
+    },
+    {
+      "number": 1260,
+      "kural_transliteration": "Ninandheeyil ittanna nenjinaarkku undo\nPunarndhoodi nirpaem enal.",
+      "translation": "जिसका हृदय आग में डाली चर्बी की तरह पिघलता हो, क्या उसमें मिलकर रूठे रहने की शक्ति होती है?",
+      "meaning": "कोमल हृदय प्रिय के पास पहुँचते ही पिघल जाता है और देर तक नाराज़ नहीं रह पाता।",
+      "adhigaram": "धैर्य का नाश (निरैयळितल)"
+    },
+    {
+      "number": 1261,
+      "kural_transliteration": "Vaalatrup purkenra kannum avarchenra\nNaalotrith thaeyndha viral.",
+      "translation": "उनका रास्ता देखते-देखते मेरी आँखें फीकी पड़ गईं और दिन गिनते-गिनते उँगलियाँ घिस गईं।",
+      "meaning": "लंबी प्रतीक्षा ने उसकी दृष्टि और हाथों दोनों पर अपने गहरे निशान छोड़ दिए हैं।",
+      "adhigaram": "आगमन की आतुरता (अवरवयिन विदुंबल)"
+    },
+    {
+      "number": 1262,
+      "kural_transliteration": "Ilanggizhaay inru marappinen tholmael\nKalanggazhiyum kaarigai neeththu.",
+      "translation": "हे सखी! यदि आज भी मैं उन्हें भूल जाऊँ तो मेरी शोभा नष्ट होकर हाथों के कंगन खिसक पड़ेंगे।",
+      "meaning": "विरह-पीड़ा में भी उनकी याद ही उसके भीतर शक्ति और निष्ठा की रक्षा करती है।",
+      "adhigaram": "आगमन की आतुरता (अवरवयिन विदुंबल)"
+    },
+    {
+      "number": 1263,
+      "kural_transliteration": "Urannasaii ullam thunaiyaagach senraar\nVaralnasaii innum ulaen.",
+      "translation": "विजय की चाह से साहस को साथी बनाकर विदेश गए प्रिय के लौट आने की आशा में ही मैं जीवित हूँ।",
+      "meaning": "कर्तव्य के कारण दूर गए प्रियतम के पुनरागमन की उम्मीद ही उसके प्राणों का सहारा है।",
+      "adhigaram": "आगमन की आतुरता (अवरवयिन विदुंबल)"
+    },
+    {
+      "number": 1264,
+      "kural_transliteration": "Koodiya kaamam pirindhaar varavullik\nKodugo taerumen nenju.",
+      "translation": "पूर्व मिलन को याद कर, विरह में गए प्रिय के आगमन की राह देखने मेरा मन वृक्ष की डाल तक चढ़ जाता है।",
+      "meaning": "उसकी उत्कंठा इतनी प्रबल है कि वह दूर क्षितिज तक उन्हें देखने को बेचैन रहती है।",
+      "adhigaram": "आगमन की आतुरता (अवरवयिन विदुंबल)"
+    },
+    {
+      "number": 1265,
+      "kural_transliteration": "Kaangaman konganaik kannaarak kandabin\nNeenggumen mendhol pasappu.",
+      "translation": "मैं प्रियतम को जी भरकर देख सकूँ; देखते ही मेरे कोमल कंधों की पीलिमा स्वतः मिट जाएगी।",
+      "meaning": "उनकी एक झलक ही लंबे बिछोह की सारी थकान और उदासी मिटा देने का सामर्थ्य रखती है।",
+      "adhigaram": "आगमन की आतुरता (अवरवयिन विदुंबल)"
+    },
+    {
+      "number": 1266,
+      "kural_transliteration": "Varugaman kongan orunaal paruguvan\nPaidhalnoy ellaam keda.",
+      "translation": "मेरे प्रियतम एक दिन मेरे पास आएँ; फिर मैं इस विरह-रोग को पूर्णतः समाप्त करने के लिए उस सुख का पान करूँगी।",
+      "meaning": "पुनर्मिलन का एक दिन भी महीनों के दुख को धो डालने वाला अमृत बन जाता है।",
+      "adhigaram": "आगमन की आतुरता (अवरवयिन विदुंबल)"
+    },
+    {
+      "number": 1267,
+      "kural_transliteration": "Pulappaengol pulluvaen kollo kalappaengol\nKananna kaelir viran.",
+      "translation": "मेरी आँखों जैसे प्रियतम आएँगे तो मैं उनसे रूठूँगी, गले लगूँगी या सीधे प्रेम में लीन हो जाऊँगी?",
+      "meaning": "उनके आने की कल्पना में ही उसके मन में मधुर झिझक और असीम आनंद एक साथ उमड़ पड़ते हैं।",
+      "adhigaram": "आगमन की आतुरता (अवरवयिन विदुंबल)"
+    },
+    {
+      "number": 1268,
+      "kural_transliteration": "Vinaigalandhu venreega vaendhan manaigalandhu\nMaalai ayarkam virundhu.",
+      "translation": "राजा इस कार्य में विजयी हों, तब घर लौटकर पत्नी के संग संध्या-काल का उत्सव मनाएँगे।",
+      "meaning": "प्रवास में गया प्रेमी भी ठीक उसी उत्कंठा से विजय और शीघ्र गृह-वापसी की कामना करता है।",
+      "adhigaram": "आगमन की आतुरता (अवरवयिन विदुंबल)"
+    },
+    {
+      "number": 1269,
+      "kural_transliteration": "Orunaal ezhunaalpol sellumjaen senraar\nVarunaalvaiththu aenggu pavarkku.",
+      "translation": "दूर देश गए प्रियतम के लौटने के दिन की प्रतीक्षा करती स्त्रियों के लिए एक दिन सात दिनों सा बीतता है।",
+      "meaning": "इंतज़ार में समय की गति अत्यंत धीमी होकर हर पल को बहुत लंबा बना देती है।",
+      "adhigaram": "आगमन की आतुरता (अवरवयिन विदुंबल)"
+    },
+    {
+      "number": 1270,
+      "kural_transliteration": "Perinennaam petrakkaal ennaam urinennaam\nUllam udaindhukkak kaal.",
+      "translation": "यदि दुख न सह पाने से हृदय ही टूट जाए, तो फिर उन्हें वापस पाकर भी क्या लाभ होगा?",
+      "meaning": "वह चाहती है कि आशा पूरी तरह बिखरने से पहले ही पुनर्मिलन का सुखद क्षण आ जाए।",
+      "adhigaram": "आगमन की आतुरता (अवरवयिन विदुंबल)"
+    },
+    {
+      "number": 1271,
+      "kural_transliteration": "Karappinung kaiyigan thollaanin ungan\nUraikkal uruvadhon rundu.",
+      "translation": "यद्यपि तुम छिपाने की कोशिश करती हो, फिर भी तुम्हारे कजरारे नेत्र सीमा लाँघकर मुझे कुछ कहना चाहते हैं।",
+      "meaning": "नायक उसके संकोची और अर्थपूर्ण नेत्रों में छिपे स्नेह के संकेत को सहज पढ़ लेता है।",
+      "adhigaram": "संकेत अभिव्यक्ति (कुरिप्पऱिवुरुत्तल)"
+    },
+    {
+      "number": 1272,
+      "kural_transliteration": "Kanniraindha kaarigaik kaambaerthot paedhaikkup\nPenniraindha neermai peridhu.",
+      "translation": "सुंदर आँखों और बाँस से कंधों वाली मेरी प्रियतमा में पूर्ण नारीत्व का गुण प्रचुर मात्रा में शोभित है।",
+      "meaning": "उसकी प्रत्येक मुद्रा में कोमलता, गरिमा और परिपक्व स्त्री-सौंदर्य झलकता है।",
+      "adhigaram": "संकेत अभिव्यक्ति (कुरिप्पऱिवुरुत्तल)"
+    },
+    {
+      "number": 1273,
+      "kural_transliteration": "Maniyil thigazhtharu noolpol madandhai\nAniyil thigazhvadhonru undu.",
+      "translation": "जैसे पिरोए हुए मोतियों के भीतर चमकता धागा दिखता है, वैसे ही इसके सौंदर्य में एक मधुर संकेत झलकता है।",
+      "meaning": "ऊपरी सौंदर्य के भीतर छिपा उसका सच्चा अनुराग पारदर्शी रत्न के सूत्र सा स्पष्ट दिखता है।",
+      "adhigaram": "संकेत अभिव्यक्ति (कुरिप्पऱिवुरुत्तल)"
+    },
+    {
+      "number": 1274,
+      "kural_transliteration": "Mugaimokkul ulladhu naatrambol paedhai\nNagaimokkul ulladhon rundu.",
+      "translation": "जैसे खिलती कली में छिपी सुगंध रहती है, वैसे ही इसकी हल्की मुस्कान में एक गुप्त संदेश बसा है।",
+      "meaning": "उसकी मंद मुस्कान में अनकहा प्रेम छिपा हुआ है, जो उपयुक्त क्षण में खिल उठता है।",
+      "adhigaram": "संकेत अभिव्यक्ति (कुरिप्पऱिवुरुत्तल)"
+    },
+    {
+      "number": 1275,
+      "kural_transliteration": "Seridhodi seythirandha kallam urudhuyar\nTheerkkum marundhonru udaiththu.",
+      "translation": "चूड़ियों वाली इस सुंदरी का वह गुप्त संकेत मेरी बड़ी व्यथा को हरने वाली अचूक औषधि है।",
+      "meaning": "उसकी एक संक्षिप्त मधुर दृष्टि ही नायक के सारे संताप को शांत कर देती है।",
+      "adhigaram": "संकेत अभिव्यक्ति (कुरिप्पऱिवुरुत्तल)"
+    },
+    {
+      "number": 1276,
+      "kural_transliteration": "Peridhaatrip pedpak kalaththal aridhaatri\nAnbinmai soozhva thudaiththu.",
+      "translation": "अत्यधिक प्रेम कर मिलना कभी-कभी भावी विरह और दूर चले जाने के संकेत को भी अपने भीतर छिपाए रहता है।",
+      "meaning": "गहन आसक्ति के भीतर मन में अनजाना भय भी रहता है कि कहीं यह निकटता घट न जाए।",
+      "adhigaram": "संकेत अभिव्यक्ति (कुरिप्पऱिवुरुत्तल)"
+    },
+    {
+      "number": 1277,
+      "kural_transliteration": "Thannan thuraivan thanandhamai namminum\nMunnam unarndha valai.",
+      "translation": "शीतल तट वाले प्रियतम के विरह को मुझसे पहले ही मेरे कंगनों ने समझकर कलाई छोड़ दी।",
+      "meaning": "शोक के शारीरिक चिह्न कभी-कभी मन के पूरी तरह स्वीकार करने से पहले ही प्रकट हो जाते हैं।",
+      "adhigaram": "संकेत अभिव्यक्ति (कुरिप्पऱिवुरुत्तल)"
+    },
+    {
+      "number": 1278,
+      "kural_transliteration": "Nerunatruch senraarem kaadhalar yaamum\nEzhunaalaem maeni pasandhu.",
+      "translation": "मेरे प्रियतम तो कल ही गए थे, पर मेरा शरीर सात दिनों के विरह जैसा पीला पड़ गया है।",
+      "meaning": "प्रेम में समय की गणना बदल जाती है; एक दिन की दूरी भी सप्ताह भर जैसी लगती है।",
+      "adhigaram": "संकेत अभिव्यक्ति (कुरिप्पऱिवुरुत्तल)"
+    },
+    {
+      "number": 1279,
+      "kural_transliteration": "Thodinokki mendholum nokki adinokki\nAhdhaan tavalchey thadhu.",
+      "translation": "अपनी चूड़ियों, कोमल कंधों और चरणों की ओर देखकर उसने जो संकेत दिया, वह साथ चलने की सहमति ही थी।",
+      "meaning": "उसकी मौन भाव-भंगिमाओं ने शब्दों के बिना ही प्रिय के संग प्रस्थान की तत्परता प्रकट कर दी।",
+      "adhigaram": "संकेत अभिव्यक्ति (कुरिप्पऱिवुरुत्तल)"
+    },
+    {
+      "number": 1280,
+      "kural_transliteration": "Penninaal penmai udaiththenba kanninaal\nKaamanoy solli iravu.",
+      "translation": "नेत्रों से प्रेम-पीड़ा व्यक्त कर न जाने की प्रार्थना करना नारीत्व का सबसे कोमल स्वरूप माना जाता है।",
+      "meaning": "मौन, अश्रुभरी दृष्टि की विनती किसी भी बड़े भाषण से अधिक गहरी संवेदना जताती है।",
+      "adhigaram": "संकेत अभिव्यक्ति (कुरिप्पऱिवुरुत्तल)"
+    },
+    {
+      "number": 1281,
+      "kural_transliteration": "Ullak kaliththalum kaana magizhthalum\nKallukkil kaamaththir kundu.",
+      "translation": "सोचते ही आनंद और देखते ही हर्ष—ये दोनों गुण मदिरा में नहीं, केवल प्रेम में ही होते हैं।",
+      "meaning": "मद्य केवल पीने पर सुख देता है, जबकि प्रेम स्मरण और दर्शन दोनों से उल्लास भरता है।",
+      "adhigaram": "पुनर्मिलन की उत्कंठा (पुणर्चि विदुंबल)"
+    },
+    {
+      "number": 1282,
+      "kural_transliteration": "Thinaiththunaiyum oodaamai vaendum panaiththunaiyum\nKaamam niraiya varin.",
+      "translation": "जब प्रेम ताड़ के पेड़ जितना विशाल हो, तो उसमें तिल के दाने जितना भी मान-क्रोध नहीं करना चाहिए।",
+      "meaning": "गहरे और उदार प्रेम में छोटी-मोटी बातों पर रूठकर समय गँवाना उचित नहीं।",
+      "adhigaram": "पुनर्मिलन की उत्कंठा (पुणर्चि विदुंबल)"
+    },
+    {
+      "number": 1283,
+      "kural_transliteration": "Paenaadhu pedpavae seyyinum konganaik\nKaanaa thamaiyala kan.",
+      "translation": "भले ही वे मेरी अनदेखी कर अपनी मनमानी करें, फिर भी उन्हें देखे बिना मेरे नेत्र शांत नहीं होते।",
+      "meaning": "छोटी नाराज़गी के बावजूद निष्ठावान दृष्टि सदा प्रिय के दर्शन की ही कामना करती है।",
+      "adhigaram": "पुनर्मिलन की उत्कंठा (पुणर्चि विदुंबल)"
+    },
+    {
+      "number": 1284,
+      "kural_transliteration": "Oodarkan senraenman thozhi adhumarandhu\nKoodarkan senradhu en nenju.",
+      "translation": "हे सखी! मैं तो उनसे रूठने गई थी, पर मेरा हृदय उसे भूलकर उनसे मिलने ही दौड़ पड़ा।",
+      "meaning": "गहरे प्रेम के सामने क्षणिक अभिमान और नाराज़गी अधिक देर तक टिक नहीं पाती।",
+      "adhigaram": "पुनर्मिलन की उत्कंठा (पुणर्चि विदुंबल)"
+    },
+    {
+      "number": 1285,
+      "kural_transliteration": "Ezhudhunggaal kolkaanaak kannaebol kongan\nPazhigaanaen kanda idaththu.",
+      "translation": "जैसे काजल लगाते समय आँखें सलाई नहीं देख पातीं, वैसे ही प्रिय के सामने आने पर मुझे उनके दोष नहीं दिखते।",
+      "meaning": "निकटता हर शिकायत को मिटा देती है; उन्हें देखते ही सारा उलाहना विस्मृत हो जाता है।",
+      "adhigaram": "पुनर्मिलन की उत्कंठा (पुणर्चि विदुंबल)"
+    },
+    {
+      "number": 1286,
+      "kural_transliteration": "Kaanunggaal kaanaen thavaraaya kaanaakkaal\nKaanaen thavaral lavai.",
+      "translation": "जब मैं उन्हें देखती हूँ तो उनके दोष नहीं देखती; और जब नहीं देखती तो उनके गुण भी नहीं दिखते।",
+      "meaning": "उपस्थिति में प्रेम केवल अच्छाई देखता है, और अनुपस्थिति में हर छोटी बात बड़ी लगने लगती है।",
+      "adhigaram": "पुनर्मिलन की उत्कंठा (पुणर्चि विदुंबल)"
+    },
+    {
+      "number": 1287,
+      "kural_transliteration": "Uyththal arindhu punalpaay pavaraebol\nPoyththal arindhen pulandhu.",
+      "translation": "यह जानते हुए कि धार बहा ले जाएगी, फिर भी नदी में कूदने वाले की तरह मान करने से क्या लाभ?",
+      "meaning": "वह स्वयं अपने न टिक पाने वाले क्रोध पर हँसकर मान-मनौव्वल के खेल को स्वीकार करती है।",
+      "adhigaram": "पुनर्मिलन की उत्कंठा (पुणर्चि विदुंबल)"
+    },
+    {
+      "number": 1288,
+      "kural_transliteration": "Iliththakka innaa seyinum kaliththaarkkuk\nKallatrae kalvanin maarpu.",
+      "translation": "छलिए! चाहे जितना अपमान और कष्ट दो, तुम्हारा वक्ष मदहोश प्रेमियों के लिए पुनः चाही जाने वाली मदिरा जैसा है।",
+      "meaning": "रूठने के बाद भी प्रिय का आलिंगन इतना मधुर होता है कि हृदय फिर वहीं लौट आता है।",
+      "adhigaram": "पुनर्मिलन की उत्कंठा (पुणर्चि विदुंबल)"
+    },
+    {
+      "number": 1289,
+      "kural_transliteration": "Malarinum mellidhu kaamam silaradhan\nSevvi thalaippadu vaar.",
+      "translation": "प्रेम फूल से भी अधिक कोमल है; इसकी सही मर्यादा जानकर सुख लेने वाले बहुत कम हैं।",
+      "meaning": "प्रेम को संवेदनशीलता और कोमलता से निभाने वाले ही उसका सच्चा और पूर्ण आनंद पा पाते हैं।",
+      "adhigaram": "पुनर्मिलन की उत्कंठा (पुणर्चि विदुंबल)"
+    },
+    {
+      "number": 1290,
+      "kural_transliteration": "Kannin thuniththae kalangginaal pulludhal\nEnninum thaanvidhup putru.",
+      "translation": "आँखों में हल्का मान लाकर वह मुझसे भी अधिक जल्दी गले लगने की आतुरता में मिल गई।",
+      "meaning": "उसकी बनावटी नाराज़गी कुछ ही क्षणों में स्नेह और मधुर मिलन में पिघल गई।",
+      "adhigaram": "पुनर्मिलन की उत्कंठा (पुणर्चि विदुंबल)"
+    },
+    {
+      "number": 1291,
+      "kural_transliteration": "Avarnenju avarkkaadhal kandum evannenjae\nNeeemakku aagaa thadhu.",
+      "translation": "हे मन! यह देखकर भी कि उनका मन उन्हीं के साथ है, तू मेरा पक्ष क्यों नहीं लेता?",
+      "meaning": "वह अपने हृदय को उलाहना देती है कि वह स्वयं की शांति छोड़कर प्रिय की ओर क्यों झुकता है।",
+      "adhigaram": "हृदय से मान (नेंजोड़ु पुलत्तल)"
+    },
+    {
+      "number": 1292,
+      "kural_transliteration": "Uraaa thavarkkanda kannum avaraich\nSeraaarenach saeriyen nenju.",
+      "translation": "यह देखते हुए भी कि वे हमसे प्रेम नहीं करते, मेरा मन यही मानकर उनके पास जाता है कि वे घृणा नहीं करेंगे।",
+      "meaning": "गहरी आशा और विश्वास उसे बार-बार प्रिय की ओर ही खींच ले जाते हैं।",
+      "adhigaram": "हृदय से मान (नेंजोड़ु पुलत्तल)"
+    },
+    {
+      "number": 1293,
+      "kural_transliteration": "Kettaarkku nattaaril enbadho nenjaenee\nPettaanggu avarpin selal.",
+      "translation": "हे मन! क्या तू यह सोचकर अपनी मर्जी से उनके पीछे जाता है कि दुखी लोगों का कोई मित्र नहीं होता?",
+      "meaning": "वह आत्मसम्मान की याद दिलाते हुए अपने व्याकुल हृदय को प्यार से टोकती है।",
+      "adhigaram": "हृदय से मान (नेंजोड़ु पुलत्तल)"
+    },
+    {
+      "number": 1294,
+      "kural_transliteration": "Inianna ninnodu soozhvaaryaar nenjae\nThuniseythu thuvvaaykaan matru.",
+      "translation": "तू मान करके उसका स्वाद नहीं ले पाता; अब तेरे साथ बैठकर भला कौन विचार करेगा, हे मन?",
+      "meaning": "शीघ्र ही पिघल जाने वाले अपने सरल हृदय से वह मीठी झल्लाहट जताती है।",
+      "adhigaram": "हृदय से मान (नेंजोड़ु पुलत्तल)"
+    },
+    {
+      "number": 1295,
+      "kural_transliteration": "Peraaamai anjum perinbirivu anjum\nAraaa idumbaiththen nenju.",
+      "translation": "न मिलें तो न मिलने का डर; मिल जाएँ तो बिछड़ने का डर—मेरे मन को सदा यही चिंता घेरे रहती है।",
+      "meaning": "गहन प्रेम अपने साथ विरह और संयोग दोनों में एक कोमल आशंका लिए रहता है।",
+      "adhigaram": "हृदय से मान (नेंजोड़ु पुलत्तल)"
+    },
+    {
+      "number": 1296,
+      "kural_transliteration": "Thaniyae irundhu ninaiththakkaal ennaith\nThiniya irundhadhen nenju.",
+      "translation": "जब अकेले बैठकर उनकी गलतियाँ याद कीं, तो मेरा अपना मन ही मानो मुझे खाने को तैयार हो गया।",
+      "meaning": "एकांत में पुरानी शिकायतों को दोहराने से पीड़ा और अधिक भारी हो जाती है।",
+      "adhigaram": "हृदय से मान (नेंजोड़ु पुलत्तल)"
+    },
+    {
+      "number": 1297,
+      "kural_transliteration": "Naanum marandhaen avarmarak kallaaen\nMaanaa madanenjir pattu.",
+      "translation": "उन्हें न भूल पाने वाले अपने भोले मन के साथ रहकर मैंने अपनी लज्जा तक भुला दी।",
+      "meaning": "अविरल प्रेम ने संकोच की सभी पुरानी सीमाओं को पार कर दिया है।",
+      "adhigaram": "हृदय से मान (नेंजोड़ु पुलत्तल)"
+    },
+    {
+      "number": 1298,
+      "kural_transliteration": "Ellin ilivaamenru enni avarthiram\nUllum uyirkkaadhal nenju.",
+      "translation": "उनकी निंदा करना अनुचित है—यह सोचकर मेरा प्राण-प्रिय मन केवल उनके अच्छे गुणों को ही याद करता है।",
+      "meaning": "आहत होने पर भी सच्चा हृदय प्रिय के सम्मान की रक्षा ही चुनता है।",
+      "adhigaram": "हृदय से मान (नेंजोड़ु पुलत्तल)"
+    },
+    {
+      "number": 1299,
+      "kural_transliteration": "Thunbaththirku yaarae thunaiyaavaar thaamudaiya\nNenjan thunaiyal vazhi.",
+      "translation": "दुख आने पर जब अपना ही मन साथ न दे, तो भला दूसरा कौन सहायक हो सकता है?",
+      "meaning": "भीतरी धैर्य के अभाव में बाहरी सांत्वना अधिक काम नहीं आती।",
+      "adhigaram": "हृदय से मान (नेंजोड़ु पुलत्तल)"
+    },
+    {
+      "number": 1300,
+      "kural_transliteration": "Thanjam thamarallar aedhilaar thaamudaiya\nNenjam thamaral vazhi.",
+      "translation": "जब अपना स्वयं का मन ही अपना न रहे, तो पराए लोगों का पराया बने रहना बिल्कुल स्वाभाविक है।",
+      "meaning": "मन की दृढ़ता से ही जीवन की प्रत्येक स्थिति को सँभाला जा सकता है।",
+      "adhigaram": "हृदय से मान (नेंजोड़ु पुलत्तल)"
+    },
+    {
+      "number": 1301,
+      "kural_transliteration": "Pullaa thiraaap pulaththai avarurum\nAllalnoy kaangam siridhu.",
+      "translation": "गले न लगकर थोड़ा रूठ जाओ, ताकि उनके मन में उठती मधुर बेचैनी को हम देख सकें।",
+      "meaning": "प्रणय में हल्का मान प्रिय के सच्चे स्नेह और ध्यान को और स्पष्ट उजागर करता है।",
+      "adhigaram": "प्रणय मान (पुलवि)"
+    },
+    {
+      "number": 1302,
+      "kural_transliteration": "Uppamain thatraal pulavi adhusiridhu\nMikkatraal neela vidal.",
+      "translation": "प्रणय-मान भोजन में ठीक मात्रा के नमक जैसा है; उसे अधिक लंबा खींचना नमक ज्यादा होने जैसा है।",
+      "meaning": "उचित मात्रा का मान प्रेम का स्वाद बढ़ाता है, पर अधिक खिंच जाने से मिठास बिगड़ जाती है।",
+      "adhigaram": "प्रणय मान (पुलवि)"
+    },
+    {
+      "number": 1303,
+      "kural_transliteration": "Alandhaarai allalnoy seythatraal thammaip\nPulandhaaraip pullaa vidal.",
+      "translation": "रूठे हुए प्रिय को मनाकर गले न लगाना दुखी व्यक्ति को और अधिक कष्ट पहुँचाने जैसा है।",
+      "meaning": "हल्की नाराज़गी के तुरंत बाद स्नेहपूर्वक मना लेना ही सच्चे प्रेम की मर्यादा है।",
+      "adhigaram": "प्रणय मान (पुलवि)"
+    },
+    {
+      "number": 1304,
+      "kural_transliteration": "Oodi yavarai unaraamai vaadiya\nValli mudhalarin thatru.",
+      "translation": "रूठे प्रेमी को न मनाना पहले से मुरझाई बेल की जड़ ही काट देने के समान है।",
+      "meaning": "समय पर सांत्वना न मिलने से कोमल संबंध भीतर से टूट सकता है।",
+      "adhigaram": "प्रणय मान (पुलवि)"
+    },
+    {
+      "number": 1305,
+      "kural_transliteration": "Nalaththagai nallavarkku aeer pulaththagai\nPooanna kannaar agaththu.",
+      "translation": "अच्छे गुणों वाले पुरुष की सच्ची शोभा फूल-नयनी प्रिया के मान को प्यार से मनाने में ही है।",
+      "meaning": "प्रिया की प्यारी नाराज़गी को कोमलता से स्वीकार करना ही प्रेमी की उदारता है।",
+      "adhigaram": "प्रणय मान (पुलवि)"
+    },
+    {
+      "number": 1306,
+      "kural_transliteration": "Thuniyum pulaviyum illaayin kaamam\nKaniyum karukkaayum atru.",
+      "translation": "बड़े और छोटे मान के बिना प्रेम बहुत पके हुए या बिल्कुल कच्चे फल की तरह बेस्वाद हो जाता है।",
+      "meaning": "हल्की नोकझोंक और मधुर मेल ही प्रेम को सदा ताजा और संतुलित बनाए रखते हैं।",
+      "adhigaram": "प्रणय मान (पुलवि)"
+    },
+    {
+      "number": 1307,
+      "kural_transliteration": "Oodalin undaanggor thunbam punarvadhu\nNeeduva thanru kol enru.",
+      "translation": "मान करने में भी एक हल्की पीड़ा छिपी रहती है—कहीं मिलन का सुख आगे लंबा न चले यह सोचकर।",
+      "meaning": "बनावटी दूरी के भीतर भी समय खोने की एक कोमल चिंता बनी रहती है।",
+      "adhigaram": "प्रणय मान (पुलवि)"
+    },
+    {
+      "number": 1308,
+      "kural_transliteration": "Nodhal evanmatru nondhaarenru ahdhariyum\nKaadhalar illaa vazhi.",
+      "translation": "जब यह समझने वाला प्रियतम ही न हो कि हम दुखी हैं, तो रूठने या दुखी होने से क्या लाभ?",
+      "meaning": "प्रणय का मान वहीं अर्थपूर्ण होता है जहाँ सामने वाला हृदय आपकी मौन भावना पढ़ सके।",
+      "adhigaram": "प्रणय मान (पुलवि)"
+    },
+    {
+      "number": 1309,
+      "kural_transliteration": "Neerum nizhaladhu inidhae pulaviyum\nVeezhunar kannae inidhu.",
+      "translation": "जल छाया के पास ही मधुर लगता है; वैसे ही मान भी केवल सच्चे प्रेमी के साथ ही सुखद होता है।",
+      "meaning": "जहाँ गहरा स्नेह हो, वहीं छोटी नाराज़गी खेल जैसी प्यारी प्रतीत होती है।",
+      "adhigaram": "प्रणय मान (पुलवि)"
+    },
+    {
+      "number": 1310,
+      "kural_transliteration": "Oodal unangga viduvaarodu ennenjam\nKooduvaem enbadhu avaa.",
+      "translation": "मान में मुरझा जाने देने वाले प्रिय के साथ भी फिर जुड़ने की इच्छा मेरे मन के प्रबल अनुराग से ही है।",
+      "meaning": "थोड़ी उदासी के बाद भी भीतर का सच्चा प्रेम पुनः उसी की ओर लौट जाता है।",
+      "adhigaram": "प्रणय मान (पुलवि)"
+    },
+    {
+      "number": 1311,
+      "kural_transliteration": "Penniyalaar ellaarum kannin podhuunbar\nNannaen paraththanin maarpu.",
+      "translation": "सभी स्त्रियाँ तुम्हें आँखों से साझा मानकर देखती हैं; हे चंचल! मैं तुम्हारे वक्ष को नहीं छूऊँगी।",
+      "meaning": "सबकी निगाहों के आकर्षण बने प्रिय पर वह मधुर ईर्ष्या और प्रणय-मान जताती है।",
+      "adhigaram": "मान की सूक्ष्मता (पुलवि नुणुक्कम)"
+    },
+    {
+      "number": 1312,
+      "kural_transliteration": "Oodi irundhaemaath thumminaar yaamdhammai\nNeeduvaazh kenbaak karindhu.",
+      "translation": "हमारे रूठे होने पर उन्होंने जानबूझकर छींका, यह जानकर कि मैं उन्हें दीर्घायु का आशीष दूँगी!",
+      "meaning": "नाराज़गी के बीच भी स्नेहपूर्ण आदत से वह उनके छींकते ही मंगलकामना बोल पड़ती है।",
+      "adhigaram": "मान की सूक्ष्मता (पुलवि नुणुक्कम)"
+    },
+    {
+      "number": 1313,
+      "kural_transliteration": "Kottuppooch soodinum kaayum oruththiyaik\nKaattiya soodineer enru.",
+      "translation": "यदि मैं डाल पर खिला साधारण फूल भी पहन लूँ, तो वह रूठकर पूछती है—किसको दिखाने के लिए सजाया है?",
+      "meaning": "प्यारी ईर्ष्या के इस मधुर संवाद में वह साधारण शृंगार को भी छेड़छाड़ का कारण बना लेती है।",
+      "adhigaram": "मान की सूक्ष्मता (पुलवि नुणुक्कम)"
+    },
+    {
+      "number": 1314,
+      "kural_transliteration": "Yaarinum kaadhalam enraenaa oodinaal\nYaarinum yaarinum enru.",
+      "translation": "मैंने कहा 'हम सबसे अधिक प्रेम करते हैं'; वह तुरंत रूठ गई—'किससे अधिक? किससे अधिक?'",
+      "meaning": "प्रशंसा के एक सरल वाक्य पर भी वह चुलबुले संदेह से मीठा मान कर बैठती है।",
+      "adhigaram": "मान की सूक्ष्मता (पुलवि नुणुक्कम)"
+    },
+    {
+      "number": 1315,
+      "kural_transliteration": "Immaip pirappil piriyalam enraenaak\nKannirai neerkon tanal.",
+      "translation": "मैंने वचन दिया 'इस जन्म में हम नहीं बिछड़ेंगे'; यह सुनकर अगले जन्म की चिंता से उसकी आँखें भर आईं।",
+      "meaning": "उसकी कोमल कल्पना इस जीवन की सीमा लाँघकर आने वाले जन्मों के लिए भी साथ चाहती है।",
+      "adhigaram": "मान की सूक्ष्मता (पुलवि नुणुक्कम)"
+    },
+    {
+      "number": 1316,
+      "kural_transliteration": "Ullinaen enraenmar renmarandheer enrennaip\nPullaal pulaththak kanal.",
+      "translation": "मैंने कहा 'मैंने तुम्हें याद किया'; वह बोली 'तो पहले क्यों भूले?' और बिना गले लगे रूठ गई।",
+      "meaning": "चंचल तर्क के साथ वह चाहती है कि प्रिय के मन से एक पल को भी उसकी स्मृति न हटे।",
+      "adhigaram": "मान की सूक्ष्मता (पुलवि नुणुक्कम)"
+    },
+    {
+      "number": 1317,
+      "kural_transliteration": "Vazhuththinaal thumminaen aaga azhiththazhudhaal\nYaarullith thummineer enru.",
+      "translation": "मेरे छींकने पर उसने 'शतायु हों' कहा, पर तुरंत रो पड़ी—'आपको किसने याद किया जो छींक आई?'",
+      "meaning": "आशीर्वाद और प्यारी ईर्ष्या के इस संगम से वह मधुर प्रणय-नाटक रच देती है।",
+      "adhigaram": "मान की सूक्ष्मता (पुलवि नुणुक्कम)"
+    },
+    {
+      "number": 1318,
+      "kural_transliteration": "Thummuch seruppa azhudhaal numarullal\nEmmai maraiththiro enru.",
+      "translation": "उसके मान से डरकर मैंने छींक रोक ली, तो वह रो पड़ी—'किसका स्मरण मुझसे छिपा रहे हैं?'",
+      "meaning": "छींकना हो या रोकना, प्रेमी की हर छोटी हरकत उसकी प्यारी छेड़छाड़ का विषय बन जाती है।",
+      "adhigaram": "मान की सूक्ष्मता (पुलवि नुणुक्कम)"
+    },
+    {
+      "number": 1319,
+      "kural_transliteration": "Thannai unarththinum kaayum pirarkkumneer\nInneerar aagudhir enru.",
+      "translation": "मनाने पर भी वह रूठकर कहती है—'आप दूसरों के साथ भी ऐसे ही मधुर व्यवहार करते होंगे!'",
+      "meaning": "उसे शांत करने की कोशिश को भी वह चुलबुले अंदाज़ में प्यार की परीक्षा बना लेती है।",
+      "adhigaram": "मान की सूक्ष्मता (पुलवि नुणुक्कम)"
+    },
+    {
+      "number": 1320,
+      "kural_transliteration": "Ninaiththirundhu nokkinum kaayum anaiththuneer\nYaarulli nokkineer enru.",
+      "translation": "मैं शांत बैठकर उसके सौंदर्य को निहारूँ तो भी वह पूछती है—'किसे याद कर तुलना कर रहे हैं?'",
+      "meaning": "मौन प्रशंसा भी इस मधुर प्रणय-क्रीड़ा में प्यारे प्रश्नों का कारण बन जाती है।",
+      "adhigaram": "मान की सूक्ष्मता (पुलवि नुणुक्कम)"
+    },
+    {
+      "number": 1321,
+      "kural_transliteration": "Illai thavaravarkku aayinum oodudhal\nValladhu avaralikku maaru.",
+      "translation": "यद्यपि उनमें कोई दोष न हो, फिर भी उनसे थोड़ा रूठना उनके प्रेम को और अधिक बढ़ाने में समर्थ है।",
+      "meaning": "हल्का प्रणय-मान प्रिय के हृदय में अतिरिक्त स्नेह और कोमल ध्यान जगा देता है।",
+      "adhigaram": "मान का आनंद (ऊडलुवगै)"
+    },
+    {
+      "number": 1322,
+      "kural_transliteration": "Oodalin thonrum sirudhuni nallali\nVaadinum paadu perum.",
+      "translation": "मान से उपजने वाला छोटा दुख, भले ही क्षण भर को स्नेह फीका करे, अंततः बड़ा सम्मान पाता है।",
+      "meaning": "क्षणिक दूरी के बाद लौटा हुआ प्रेम और भी अधिक गहरा और उज्ज्वल होकर चमकता है।",
+      "adhigaram": "मान का आनंद (ऊडलुवगै)"
+    },
+    {
+      "number": 1323,
+      "kural_transliteration": "Pulaththalin puththaelnaadu undo nilaththodu\nNeeriyain thannaar agaththu.",
+      "translation": "मिट्टी और जल की भाँति घुले-मिले प्रेमियों से मान करने से बढ़कर क्या कोई स्वर्गलोक भी है?",
+      "meaning": "पूर्णतः एक हुए हृदयों के बीच हल्का मान स्वर्ग से भी अधिक आनंददायक होता है।",
+      "adhigaram": "मान का आनंद (ऊडलुवगै)"
+    },
+    {
+      "number": 1324,
+      "kural_transliteration": "Pulli vidaaap pulaviyul thonrumen\nUllam udaikkum padai.",
+      "translation": "गले लगकर न छोड़ने वाले मान के भीतर ही मेरे हृदय को पिघला देने वाला अस्त्र उत्पन्न होता है।",
+      "meaning": "बनावटी नाराज़गी के भीतर छिपा गहरा स्नेह मन के सारे संकोच को तोड़ देता है।",
+      "adhigaram": "मान का आनंद (ऊडलुवगै)"
+    },
+    {
+      "number": 1325,
+      "kural_transliteration": "Thavarilar aayinum thaamveezhvaar menrol\nAgaralin aanggon rudaiththu.",
+      "translation": "दोष न होने पर भी मान के कारण प्रिय की कोमल बाहों से क्षणिक दूरी में एक अलग ही आनंद है।",
+      "meaning": "थोड़ा ठहरकर पुनः आलिंगन में लौटने से मिलन का स्वाद दोगुना हो जाता है।",
+      "adhigaram": "मान का आनंद (ऊडलुवगै)"
+    },
+    {
+      "number": 1326,
+      "kural_transliteration": "Unalinum undadhu aralinidhu kaamam\nPunarthalin oodal inidhu.",
+      "translation": "खाने से अधिक खाए हुए का पचना सुखद है; वैसे ही प्रेम में मिलन से अधिक मान सुखद होता है।",
+      "meaning": "जैसे भोजन के बाद संतोष मिलता है, वैसे ही प्रणय में हल्का मान आनंद को और गहरा करता है।",
+      "adhigaram": "मान का आनंद (ऊडलुवगै)"
+    },
+    {
+      "number": 1327,
+      "kural_transliteration": "Oodalil thotravar venraar adhumannum\nKoodalir kaanap padum.",
+      "translation": "प्रणय-मान में जो पहले हार मान ले वही सच्चा विजेता है—यह मिलन के सुख में स्पष्ट दिखता है।",
+      "meaning": "अभिमान त्यागकर पहले झुक जाने से ही दोनों हृदयों को मधुर मिलन की सच्ची जीत मिलती है।",
+      "adhigaram": "मान का आनंद (ऊडलुवगै)"
+    },
+    {
+      "number": 1328,
+      "kural_transliteration": "Oodip peruguvam kollo nudhalveyarppak\nKoodalil thonriya uppu.",
+      "translation": "माथे पर पसीना ला देने वाला मिलन का वह मधुर सुख क्या हम मान करके फिर प्राप्त कर पाएँगे?",
+      "meaning": "मान के बाद मिलने वाली गहरी निकटता को वह बार-बार जीने की अभिलाषा रखती है।",
+      "adhigaram": "मान का आनंद (ऊडलुवगै)"
+    },
+    {
+      "number": 1329,
+      "kural_transliteration": "Ooduga manno oliyizhai yaamirappa\nNeeduga manno iraa.",
+      "translation": "मेरी उज्ज्वल आभूषणधारिणी प्रिया थोड़ी देर और रूठी रहे, और उसे मनाते हुए यह रात और लंबी हो जाए!",
+      "meaning": "उसे स्नेह से मनाने की प्रक्रिया ही इतनी प्रिय है कि नायक चाहता है यह रात समाप्त ही न हो।",
+      "adhigaram": "मान का आनंद (ऊडलुवगै)"
+    },
+    {
+      "number": 1330,
+      "kural_transliteration": "Oodudhal kaamaththirku inbam adharkinbam\nKoodi muyanggap perin.",
+      "translation": "प्रेम को सच्चा आनंद मान से मिलता है, और उस मान को सच्चा आनंद पुनः मिलन के आलिंगन से प्राप्त होता है।",
+      "meaning": "हल्का प्रणय-मान प्रेम में रस भरता है और मधुर मिलन उस मान को पूर्णता प्रदान करता है।",
+      "adhigaram": "मान का आनंद (ऊडलुवगै)"
+    }
+  ]
+}

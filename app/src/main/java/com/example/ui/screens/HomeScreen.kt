@@ -94,6 +94,7 @@ fun HomeScreen(
     isLoadingDaily: Boolean = false,
     onOpenSettings: () -> Unit = {},
     onOpenWebsite: () -> Unit = {},
+    onOpenAiChat: () -> Unit = {},
     selectedLanguage: AppLanguage = AppLanguage.TAMIL,
     dailyTranslationStatus: TranslationStatus = TranslationStatus.OriginalTamil
 ) {
@@ -193,6 +194,15 @@ fun HomeScreen(
             item(key = "read_online_website", contentType = "read_online_website") {
                 ReadOnlineWebsiteCard(
                     onOpenWebsite = onOpenWebsite,
+                    modifier = Modifier.padding(horizontal = 18.dp)
+                )
+            }
+
+            // Warm Ask AI Companion entry point on Home Screen (bottom tabs unchanged)
+            item(key = "ask_ai_chat", contentType = "ask_ai_chat") {
+                AskAiBannerCard(
+                    onOpenAiChat = onOpenAiChat,
+                    selectedLanguage = selectedLanguage,
                     modifier = Modifier.padding(horizontal = 18.dp)
                 )
             }
@@ -943,3 +953,108 @@ private fun ReadOnlineWebsiteCard(
     }
 }
 
+@Composable
+private fun AskAiBannerCard(
+    onOpenAiChat: () -> Unit,
+    selectedLanguage: AppLanguage,
+    modifier: Modifier = Modifier
+) {
+    val olaColors = LocalOlaichuvadiColors.current
+    val aiText = remember(selectedLanguage) { aiChatStringsFor(selectedLanguage) }
+    Surface(
+        onClick = onOpenAiChat,
+        shape = RoundedCornerShape(22.dp),
+        color = Color.Transparent,
+        shadowElevation = 6.dp,
+        border = BorderStroke(
+            width = 1.2.dp,
+            brush = Brush.horizontalGradient(
+                listOf(
+                    olaColors.goldBright.copy(alpha = 0.85f),
+                    olaColors.magenta.copy(alpha = 0.7f),
+                    olaColors.goldLeaf.copy(alpha = 0.75f)
+                )
+            )
+        ),
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(22.dp))
+            .background(
+                Brush.horizontalGradient(
+                    listOf(
+                        Color(0xFF7B1045),
+                        Color(0xFF4A148C),
+                        Color(0xFF8C5308)
+                    )
+                )
+            )
+            .testTag("home_ask_ai_card")
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Surface(
+                shape = CircleShape,
+                color = Color(0x33FFFFFF),
+                border = BorderStroke(1.dp, olaColors.goldBright.copy(alpha = 0.8f))
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.AutoAwesome,
+                    contentDescription = null,
+                    tint = Color(0xFFFFE082),
+                    modifier = Modifier
+                        .padding(9.dp)
+                        .size(20.dp)
+                )
+            }
+
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = aiText.homeCardTitle,
+                    fontFamily = serifFontFamilyFor(selectedLanguage),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp,
+                    color = Color.White,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = aiText.homeCardSubtitle,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Medium,
+                    color = Color(0xFFF6E6F9),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            Surface(
+                shape = RoundedCornerShape(50),
+                color = olaColors.goldBright
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(
+                        text = aiText.homeCardCta,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF281203)
+                    )
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                        contentDescription = null,
+                        tint = Color(0xFF281203),
+                        modifier = Modifier.size(14.dp)
+                    )
+                }
+            }
+        }
+    }
+}

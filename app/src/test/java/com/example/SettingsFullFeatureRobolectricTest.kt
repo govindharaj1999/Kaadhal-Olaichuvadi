@@ -22,6 +22,7 @@ import com.example.data.KuralEntity
 import com.example.data.KuralSection
 import com.example.data.KuralTranslationRepository
 import com.example.data.PreferencesRepository
+import com.example.data.TranslationSource
 import com.example.data.TranslationStatus
 import com.example.ui.i18n.LocalAppUiStrings
 import com.example.ui.i18n.ProvideAppLanguage
@@ -33,6 +34,7 @@ import com.example.ui.screens.SettingsScreen
 import com.example.ui.theme.KaadhalOlaichuvadiTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -67,13 +69,13 @@ class SettingsFullFeatureRobolectricTest {
             "Assamese", "Bengali", "Bodo", "Dogri", "English", "Gujarati",
             "Hindi", "Kannada", "Kashmiri", "Konkani", "Maithili",
             "Malayalam", "Manipuri", "Marathi", "Nepali", "Odia",
-            "Punjabi", "Sanskrit", "Santali", "Sindhi", "Tamil",
+            "Punjabi", "Sanskrit", "Santali", "Sindhi", "Tamil", "Tanglish",
             "Telugu", "Urdu"
         )
         val actualNames = AppLanguage.entries.map { it.englishName }
-        assertEquals(23, AppLanguage.entries.size)
+        assertEquals(24, AppLanguage.entries.size)
         assertEquals(expectedEnglishNames, actualNames)
-        assertEquals(23, AppLanguage.entries.map { it.code }.toSet().size)
+        assertEquals(24, AppLanguage.entries.map { it.code }.toSet().size)
         assertTrue(AppLanguage.URDU.isRtl)
         assertTrue(AppLanguage.KASHMIRI.isRtl)
         assertEquals(AppLanguage.TAMIL, AppLanguage.default)
@@ -134,9 +136,18 @@ class SettingsFullFeatureRobolectricTest {
         )
 
         AppLanguage.entries.filter { it != AppLanguage.TAMIL }.forEach { lang ->
-            val status = repo.getTranslationStatus(lang, KuralCollection.ORIGINAL_KAADHAL.id, 1)
-            assertTrue("Expected NotAvailable for ${lang.englishName}", status is TranslationStatus.NotAvailable)
-            assertEquals(0, repo.getAvailableTranslationCount(lang, KuralCollection.ORIGINAL_KAADHAL.id))
+            if (lang == AppLanguage.ENGLISH) {
+                val status1 = repo.getTranslationStatus(lang, KuralCollection.ORIGINAL_KAADHAL.id, 1)
+                assertTrue("Expected Available for bundled English Original Kaadhal Kural 1", status1 is TranslationStatus.Available)
+                assertEquals(TranslationSource.BUNDLED, (status1 as TranslationStatus.Available).entry.sourceType)
+                val status2 = repo.getTranslationStatus(lang, KuralCollection.ORIGINAL_KAADHAL.id, 2)
+                assertTrue("Expected NotAvailable for English Original Kaadhal Kural 2", status2 is TranslationStatus.NotAvailable)
+                assertEquals(1, repo.getAvailableTranslationCount(lang, KuralCollection.ORIGINAL_KAADHAL.id))
+            } else {
+                val status = repo.getTranslationStatus(lang, KuralCollection.ORIGINAL_KAADHAL.id, 1)
+                assertTrue("Expected NotAvailable for ${lang.englishName}", status is TranslationStatus.NotAvailable)
+                assertEquals(0, repo.getAvailableTranslationCount(lang, KuralCollection.ORIGINAL_KAADHAL.id))
+            }
         }
 
         val parsed = KuralTranslationRepository.parseTranslationJson(
@@ -145,6 +156,59 @@ class SettingsFullFeatureRobolectricTest {
         )
         assertEquals(1, parsed.size)
         assertEquals("Sample L1", parsed[1]?.line1)
+
+        // Bundled flat Kamathuppal datasets (1081..1330) load for THIRUVALLUVAR only;
+        // Original Kaadhal English Kural 1 loads from translations/en/original_kaadhal_1330.json
+        assertEquals(250, repo.getAvailableTranslationCount(AppLanguage.ENGLISH, KuralCollection.THIRUVALLUVAR.id))
+        assertEquals(250, repo.getAvailableTranslationCount(AppLanguage.TANGLISH, KuralCollection.THIRUVALLUVAR.id))
+        assertEquals(1, repo.getAvailableTranslationCount(AppLanguage.ENGLISH, KuralCollection.ORIGINAL_KAADHAL.id))
+        assertEquals(0, repo.getAvailableTranslationCount(AppLanguage.TANGLISH, KuralCollection.ORIGINAL_KAADHAL.id))
+
+        val en1081 = repo.getTranslationStatus(AppLanguage.ENGLISH, KuralCollection.THIRUVALLUVAR.id, 1081)
+        assertTrue(en1081 is TranslationStatus.Available)
+        val enEntry = (en1081 as TranslationStatus.Available).entry
+        assertEquals("Anangu kol aai mayil kolo kanam kulai", enEntry.line1)
+        assertEquals("Madhar kol maalum en nenju.", enEntry.line2)
+        assertEquals("Recognition of Beauty (Thagaiyanangurutthal)", enEntry.chapterName)
+        assertEquals(TranslationSource.BUNDLED, enEntry.sourceType)
+
+        val tg1081 = repo.getTranslationStatus(AppLanguage.TANGLISH, KuralCollection.THIRUVALLUVAR.id, 1081)
+        assertTrue(tg1081 is TranslationStatus.Available)
+        val tgEntry = (tg1081 as TranslationStatus.Available).entry
+        assertEquals("Thagaiyanangurutthal", tgEntry.chapterName)
+        assertEquals(
+            "Ival oru devathaiya, illa azhagiya mayila, illa kanamaana kammal potta sadhaarana penna? En manasu romba kuzhambi pogudhu.",
+            tgEntry.meaning
+        )
+
+        val tg1330 = repo.getTranslationStatus(AppLanguage.TANGLISH, KuralCollection.THIRUVALLUVAR.id, 1330)
+        assertTrue(tg1330 is TranslationStatus.Available)
+        assertTrue(repo.getTranslationStatus(AppLanguage.ENGLISH, KuralCollection.THIRUVALLUVAR.id, 1) is TranslationStatus.NotAvailable)
+
+        // All 24 AppLanguage entries have a schema-compliant flat JSON file in assets/translations/
+        AppLanguage.entries.forEach { lang ->
+            val raw = context.assets.open("translations/${lang.code}.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
+            val json = JSONObject(raw)
+            assertEquals("language_code mismatch for ${lang.code}", lang.code, json.getString("language_code"))
+            val declaredName = json.getString("language_name")
+            assertTrue(
+                "language_name mismatch for ${lang.code}: $declaredName",
+                declaredName == lang.englishName || declaredName == lang.nativeName
+            )
+            assertTrue("Missing kurals array for ${lang.code}", json.has("kurals"))
+        }
+        assertEquals(250, repo.getAvailableTranslationCount(AppLanguage.HINDI, KuralCollection.THIRUVALLUVAR.id))
+        assertEquals(250, repo.getAvailableTranslationCount(AppLanguage.TELUGU, KuralCollection.THIRUVALLUVAR.id))
+        assertEquals(250, repo.getAvailableTranslationCount(AppLanguage.MALAYALAM, KuralCollection.THIRUVALLUVAR.id))
+        assertEquals(250, repo.getAvailableTranslationCount(AppLanguage.KANNADA, KuralCollection.THIRUVALLUVAR.id))
+        assertEquals(0, repo.getAvailableTranslationCount(AppLanguage.HINDI, KuralCollection.ORIGINAL_KAADHAL.id))
+        assertEquals(0, repo.getAvailableTranslationCount(AppLanguage.TELUGU, KuralCollection.ORIGINAL_KAADHAL.id))
+        assertEquals(0, repo.getAvailableTranslationCount(AppLanguage.MALAYALAM, KuralCollection.ORIGINAL_KAADHAL.id))
+        assertEquals(0, repo.getAvailableTranslationCount(AppLanguage.KANNADA, KuralCollection.ORIGINAL_KAADHAL.id))
+        assertTrue(repo.getTranslationStatus(AppLanguage.HINDI, KuralCollection.THIRUVALLUVAR.id, 1) is TranslationStatus.NotAvailable)
+        assertTrue(repo.getTranslationStatus(AppLanguage.TELUGU, KuralCollection.THIRUVALLUVAR.id, 1) is TranslationStatus.NotAvailable)
+        assertTrue(repo.getTranslationStatus(AppLanguage.MALAYALAM, KuralCollection.THIRUVALLUVAR.id, 1) is TranslationStatus.NotAvailable)
+        assertTrue(repo.getTranslationStatus(AppLanguage.KANNADA, KuralCollection.THIRUVALLUVAR.id, 1) is TranslationStatus.NotAvailable)
     }
 
     @Test

@@ -1,0 +1,1756 @@
+{
+  "language_code": "tg",
+  "language_name": "Tanglish",
+  "kurals": [
+    {
+      "number": 1081,
+      "kural_transliteration": "Anangu kol aai mayil kolo kanam kulai\nMadhar kol maalum en nenju.",
+      "translation": "Ival oru devathaiya, illa azhagiya mayila, illa kanamaana kammal potta sadhaarana penna? En manasu romba kuzhambi pogudhu.",
+      "meaning": "Avalai mudhal murai paarkkum podhu, aval manushiya illa devathaiya endru enni avanoda manasu mayangi kuzhambugiradhu.",
+      "adhigaram": "Thagaiyanangurutthal"
+    },
+    {
+      "number": 1082,
+      "kural_transliteration": "Nokkinaal nokkedhir nokkudhal thaakkananggu\nThaanaikkon tanna thudaiththu.",
+      "translation": "Aval paarkkum paarvaikku edhire paarkkuradhu, oru dheivam muzhu padaiyoda vandhu thaakkura maadhiri irukku.",
+      "meaning": "Avalin oru edhirpaarvaiye avan idhayathai muzhu padai thaakkura alavukku balama aati vekkudhu.",
+      "adhigaram": "Thagaiyanangurutthal (Azhagai Unardhal)"
+    },
+    {
+      "number": 1083,
+      "kural_transliteration": "Pandariyaen kootren padhanai iniyarindhaen\nPendagaiyaal paeramark kattu.",
+      "translation": "Yeman nu solravanai munnadi enakku theriyadhu; ippo therinjukitten, avan pen azhagoda periya por seira kangal kondu irukkaan.",
+      "meaning": "Uyir edukkura yeman eppadi iruppaan nu theriyama irundhavan, avalin azhagiya periya kangalil andha sakthiyai paarkiraan.",
+      "adhigaram": "Thagaiyanangurutthal (Azhagai Unardhal)"
+    },
+    {
+      "number": 1084,
+      "kural_transliteration": "Kandaar uyirunnum thotraththaal pendagaip\nPaedhaikku amarththana kan.",
+      "translation": "Menmaiyana indha pennoda kangal, paarkkuravanga uyirai edukkura thotrathoda irukku.",
+      "meaning": "Iyalbila romba menmaiyana pen aanaalum, avalin kangal avvalavu koorumaiyoda paarkkuravangalai mayakkudhu.",
+      "adhigaram": "Thagaiyanangurutthal (Azhagai Unardhal)"
+    },
+    {
+      "number": 1085,
+      "kural_transliteration": "Kootramo kanno pinaiyo madavaral\nNokkamim moonrum udaiththu.",
+      "translation": "Idhu yemana, kanna, illai pen maana? Indha ilam pennoda paarvaiyil indha moondru thanmaiyum irukku.",
+      "meaning": "Avalin oru paarvaiyil yemanoda vegam, kannoda azhagu, maanin naanam moondrum onna kalandhu irukku.",
+      "adhigaram": "Thagaiyanangurutthal (Azhagai Unardhal)"
+    },
+    {
+      "number": 1086,
+      "kural_transliteration": "Kodumburuvam kodaa maraippin nadungganjar\nSeyyala manival kan.",
+      "translation": "Avaloda valaindha puruvangal konamaal neraga irundhu marachaa, aval kangal ennai ipdi nadunga vaikkaadhu.",
+      "meaning": "Puruvangal meluku irundhu kangalai kaatturadhaala dhaan, avanala aval paarvaiyin mayakkathai thaanga mudiyala.",
+      "adhigaram": "Thagaiyanangurutthal (Azhagai Unardhal)"
+    },
+    {
+      "number": 1087,
+      "kural_transliteration": "Kadaaak kalitrinmaer kadpadaam maadhar\nPadaaa mulaimael thugil.",
+      "translation": "Avaloda maarbil irukkura aadai, madham pidicha yaanai mela potta mugappadaam maadhiri irukku.",
+      "meaning": "Velipadaiyaaga azhagai marachirundhaalum, andha aadai oru balamana yaanaiyin mukappadaam maadhiri manasai thaakkudhu.",
+      "adhigaram": "Thagaiyanangurutthal (Azhagai Unardhal)"
+    },
+    {
+      "number": 1088,
+      "kural_transliteration": "Onnudhar koo udaindhadhae njaadpinul\nNannaarum udkumen peedu.",
+      "translation": "Porkkalathila edhirigalum bayappadura en veeram, avaloda oli veesum netrikku munnadi thothu pochche!",
+      "meaning": "Evvalavu periya veerana irundhaalum, kaadhalichavalin azhagana netri munnadi avan veeram ellaam adangi pogudhu.",
+      "adhigaram": "Thagaiyanangurutthal (Azhagai Unardhal)"
+    },
+    {
+      "number": 1089,
+      "kural_transliteration": "Pinaiyaer madanokkum naanum udaiyaadku\nAniyevano aedhila thandhu.",
+      "translation": "Maan maadhiri paarvaiyum naanamum irukkura ivalukku, edhukku velila irundhu vera nagaigal podanum?",
+      "meaning": "Avaloda iyalbana naanamum azhagu paarvaiyum dhaan unmaiyana alankaaram; pudhu nagaigal edhuvum thevaiyillai.",
+      "adhigaram": "Thagaiyanangurutthal (Azhagai Unardhal)"
+    },
+    {
+      "number": 1090,
+      "kural_transliteration": "Undaarkan alladhu adunaraak kaamambol\nKandaar magizhcheythal inru.",
+      "translation": "Kallu kudichavangala mattum dhaan mayakkum; aana kaadhal, paakkuravangalaiye mayakki santhoshappaduthum.",
+      "meaning": "Madhu kudichaa mattum dhaan bodhai varum; kaadhal paatha udane manasula periya magizhchiya kodukkum.",
+      "adhigaram": "Thagaiyanangurutthal (Azhagai Unardhal)"
+    },
+    {
+      "number": 1091,
+      "kural_transliteration": "Irunokku ivalungan ulladhu orunokku\nNoynokkon rannoy marundhu.",
+      "translation": "Avaloda mai potta kangalila rendu paarvai irukku: onnu kaadhal noi undaakkum, innoru andha noikku marundhu.",
+      "meaning": "Avaloda oru paarvai manasula valiyai undaakkum; innoru menmaiyana paarvai adhe valiyai aathi vekkum.",
+      "adhigaram": "Kuripparithal (Kurippai Aridhal)"
+    },
+    {
+      "number": 1092,
+      "kural_transliteration": "Kangalavu kollum sirunokkam kaamaththil\nSembaagam anru peridhu.",
+      "translation": "Thirudith thirudi paarkkura avaloda chinna paarvai, kaadhalila paadhi illa; adha vida periya pagudhi.",
+      "meaning": "Yaarum theriyama parimaarikura andha oru nodi paarvai dhaan kaadhaloda miga mukkiyamaana magizhchi.",
+      "adhigaram": "Kuripparithal (Kurippai Aridhal)"
+    },
+    {
+      "number": 1093,
+      "kural_transliteration": "Nokkinaal nokki irainjinaal ahdhaval\nYaappinul attiya neer.",
+      "translation": "Ennai paatha, naan paathadhume thalai kuninja; adhu aval valarkkura anbula oothura thanni maadhiri.",
+      "meaning": "Paathu sirikkaama naanathoda thalai kuniyuradhu, avanga naduvula malarura kaadhalai valarkkura adaiyaalam.",
+      "adhigaram": "Kuripparithal (Kurippai Aridhal)"
+    },
+    {
+      "number": 1094,
+      "kural_transliteration": "Yaannokkum kaalai nilannokkum nokkaakkaal\nThaannokki mella nagum.",
+      "translation": "Naan paakkumbodhu aval tharaiyai paappaa; naan paakkaadhappo aval ennai paathu mellama sirippaa.",
+      "meaning": "Naanam kaaranama nerla paakka thayangura aval, avan thirumbina udane ragasiyama paathu magizhvaa.",
+      "adhigaram": "Kuripparithal (Kurippai Aridhal)"
+    },
+    {
+      "number": 1095,
+      "kural_transliteration": "Kurikkondu nokkaamai allaal orugan\nSirakkaniththaal pola nagum",
+      "translation": "Ennai neraga paakkaadha maadhiri nadichaalum, oru kannai surukki mellama sirippaa.",
+      "meaning": "Velipadaiyaaga kaattaama, oru kannoda chinna kurumbu paarvaiyil avaloda kaadhalai velippaduthuvaa.",
+      "adhigaram": "Kuripparithal (Kurippai Aridhal)"
+    },
+    {
+      "number": 1096,
+      "kural_transliteration": "Uraaa thavarpol solinum seraaarchol\nOllai unarap padum.",
+      "translation": "Velila theriyadhavanga maadhiri kadumaiya pesinaalum, manasula anbu vachirukkura sol vegama purinjidum.",
+      "meaning": "Porumaiyoda paathaal, koabam maadhiri pesura vaarthai kulla irukkura unmai anbu odane therinjidum.",
+      "adhigaram": "Kuripparithal (Kurippai Aridhal)"
+    },
+    {
+      "number": 1097,
+      "kural_transliteration": "Seraaach sirusollum setraarpol nokkum\nUraaarponru utraar kurippu.",
+      "translation": "Pagai illaama sollura chinna kadumsollum, edhiri maadhiri paarkkura paarvaiyum kaadhalargalin ragasiya kurippu.",
+      "meaning": "Velipadaiyaaga vilagi irukkura maadhiri kaattinalum, adhu ulla irukkura aazhamaana kaadhalin adaiyaalam dhaan.",
+      "adhigaram": "Kuripparithal (Kurippai Aridhal)"
+    },
+    {
+      "number": 1098,
+      "kural_transliteration": "Asaiyiyarku undaandor aeeryaan nokkap\nPasaiyinal paiya nagum.",
+      "translation": "Naan paakkumbodhu anboda mellama sirikkura avalukku, appo oru thani azhage vandhududhu.",
+      "meaning": "Menmaiyana iyalbu konda aval, avan paarvaikku badhilaaga sinna punnagai pottaal innum azhaga thondruvaa.",
+      "adhigaram": "Kuripparithal (Kurippai Aridhal)"
+    },
+    {
+      "number": 1099,
+      "kural_transliteration": "Aedhilaar polap podhunokku nokkudhal\nKaadhalaar kannae ula.",
+      "translation": "Theriyadhavanga maadhiri saadhaaranamaa paakkuradhu, unmaiyila kaadhal irukkura vangakitta mattum irukkura gunam.",
+      "meaning": "Veliyila irukkuravanga sandhegam padama irukka, kaadhalargal apdi podhuvaga paakkura maadhiri nadippaanga.",
+      "adhigaram": "Kuripparithal (Kurippai Aridhal)"
+    },
+    {
+      "number": 1100,
+      "kural_transliteration": "Kannodu kaninai nokkokkin vaaychchorkal\nEnna payanum ila.",
+      "translation": "Rendu peroda kangalum ore maadhiri anboda pesikkitta, vaaichchollukku oru velaiyum illa.",
+      "meaning": "Kangal vazhiyaaga manasu purinjikitta piragu, vaarthaiyal solluradhu ellaam avasiyame illaama poidum.",
+      "adhigaram": "Kuripparithal (Kurippai Aridhal)"
+    },
+    {
+      "number": 1101,
+      "kural_transliteration": "Kandugaettu unduyirththu utrariyum aimbulanum\nOndhodi kannae ula.",
+      "translation": "Paarkkuradhu, kekkuradhu, suvaikkuradhu, nugarvadhu, thottu unarvadhu nu aimbulangaloda inbamum indha azhagi kitta irukku.",
+      "meaning": "Oli veesum valaiyal anindha avaloda iruppila, ulagathoda ellaa aimbulana inbangalum serndhu kidaikkudhu.",
+      "adhigaram": "Punarchchi Magizhthal (Serkaiyil Magizhchi)"
+    },
+    {
+      "number": 1102,
+      "kural_transliteration": "Pinikku marundhu piraman aniyizhai\nThannoykkuth thaanae marundhu.",
+      "translation": "Matra noigalukku ellaam marundhu vera edhila irukkum; aana ivalaala vandha kaadhal noikku ival dhaan marundhu.",
+      "meaning": "Udal noigalai vera marundhu theerkkum; manasa pattrina kaadhal valiyai kaadhalichaval mattum dhaan theerppaa.",
+      "adhigaram": "Punarchchi Magizhthal (Serkaiyil Magizhchi)"
+    },
+    {
+      "number": 1103,
+      "kural_transliteration": "Thaamveezhvaar menrol thuyilin inidhugol\nThaamaraik kannaan ulagu.",
+      "translation": "Thaamarai kannan Vishnuyoda sorgam kooda, pidichavaloda menmaiyana tholila thoonguradha vida inbamaga irukkuma?",
+      "meaning": "Thaan virumbura kaadhaliyoda anaippu kudukkum magizhchikku sorgam kooda eedaguma nu aacharyappadugiraan.",
+      "adhigaram": "Punarchchi Magizhthal (Serkaiyil Magizhchi)"
+    },
+    {
+      "number": 1104,
+      "kural_transliteration": "Neenggin therooum kurugunggaal thannennum\nTheeyaandup petraal ival?",
+      "translation": "Vilagi ponaa sududhu, pakkathila vandhaa kulirudhu—ipdi oru pudhu neruppai ival enga irundhu kondu vandhaa?",
+      "meaning": "Saadhaarana neruppu kitta ponaa sudum; aana ivaloda kaadhal neruppu pirinjaa dhaan sududhu, serndhaa kulirudhu.",
+      "adhigaram": "Punarchchi Magizhthal (Serkaiyil Magizhchi)"
+    },
+    {
+      "number": 1105,
+      "kural_transliteration": "Vaetta pozhudhin avaiyavai polumae\nThottaar kadhuppinaal thol.",
+      "translation": "Poo soodiya avaloda tholgal, manasu endha inbathai nenachalum adhe inbathai appodhe tharum.",
+      "meaning": "Avan virumbura ellaa magizhchiyum avalai anaitthirukkumbodhe muzhusa kidaikkudhu.",
+      "adhigaram": "Punarchchi Magizhthal (Serkaiyil Magizhchi)"
+    },
+    {
+      "number": 1106,
+      "kural_transliteration": "Urudhoru uyirthalirppath theendalaal paedhaikku\nAmizhthin iyanrana thol.",
+      "translation": "Thodumbodhellaam uyir thulirkkura maadhiri irukkuradhaala, avaloda tholgal amirdhathala senja maadhiri irukku.",
+      "meaning": "Avaloda oru theendal kooda uyirukku puthunarchi kudukkuradhaala, adhu dheiva amirdham maadhiri thonudhu.",
+      "adhigaram": "Punarchchi Magizhthal (Serkaiyil Magizhchi)"
+    },
+    {
+      "number": 1107,
+      "kural_transliteration": "Thammil irundhu thamadhubaaththu undatraal\nAmmaa arivai muyakku.",
+      "translation": "Azhagiya maannira pennai thazhuvuradhu, than veetila irundhu uzhaicha porulai pagirndhu saappidura maadhiri.",
+      "meaning": "Unmai uzhaippin santhoshathai veetla pagirndhu unbura niraivu, avaloda anaippila irukku.",
+      "adhigaram": "Punarchchi Magizhthal (Serkaiyil Magizhchi)"
+    },
+    {
+      "number": 1108,
+      "kural_transliteration": "Veezhum iruvarkku inidhae valiyidai\nPozhap padaaa muyakku.",
+      "translation": "Oruvarai oruvar virumbura iruvarukkum, kaathu kooda naduvula pogama kattippidikkuradhu dhaan inbam.",
+      "meaning": "Ullangal romba nerunginaa, idaiyila siru idaveli kooda illaatha anaippu dhaan migavum inimai.",
+      "adhigaram": "Punarchchi Magizhthal (Serkaiyil Magizhchi)"
+    },
+    {
+      "number": 1109,
+      "kural_transliteration": "Oodal unarthal punarthal ivaigaamam\nKoodiyaar petra payan.",
+      "translation": "Ooduradhu, purinjikkuradhu, meendum seruradhu—idhu dhaan kaadhalil serndhavangalukku kidaikkura unmai payan.",
+      "meaning": "Chinna sandai, anbaana samadhaanam, meendum nerukkam indha moondrum dhaan kaadhalai alagaakkudhu.",
+      "adhigaram": "Punarchchi Magizhthal (Serkaiyil Magizhchi)"
+    },
+    {
+      "number": 1110,
+      "kural_transliteration": "Aridhoru ariyaamai kandatraal kaamam\nSeridhorum saeyizhai maattu.",
+      "translation": "Pusthagangal padikka padikka innum theriyaadhadhu irukkuradha pola, ivaloda serkkaiyil kaadhal innum pudhusa puriyudhu.",
+      "meaning": "Evvalavu pazhaginaalum salikkaama, ovvoru tharunamum kaadhalin pudhu aazham velippadudhu.",
+      "adhigaram": "Punarchchi Magizhthal (Serkaiyil Magizhchi)"
+    },
+    {
+      "number": 1111,
+      "kural_transliteration": "Nanneerai vaazhi anichchamae ninninum\nMenneeral yaamveezh paval.",
+      "translation": "Anicham poove, nee romba menmaiyana poova irukke; aana naan virumbura aval unna vida romba menmaiyanaval.",
+      "meaning": "Ulagathila migavum menmaiya sollura anicham poo kooda avaloda menmaikku munnadi thothudum.",
+      "adhigaram": "Nalam Punainthu Uraitthal (Azhagai Pugazhdhal)"
+    },
+    {
+      "number": 1112,
+      "kural_transliteration": "Malarkaanin maiyaaththi nenjae ivalkan\nPalarkaanum poovokkum enru.",
+      "translation": "Manase, pala per paarkkura poovai paathu aval kan maadhiri nu nenaichu nee yen mayangure?",
+      "meaning": "Avaloda kangalukku ulagathila irukkura saadhaarana malargalai oppidu panni manasu thavaraga mayangudhu.",
+      "adhigaram": "Nalam Punainthu Uraitthal (Azhagai Pugazhdhal)"
+    },
+    {
+      "number": 1113,
+      "kural_transliteration": "Murimaeni muththam muruval verinaatram\nVaelungan vaeyththo lavadku.",
+      "translation": "Moongil thol konda ivalukku thulir dhaan udambu, muthu dhaan sirippu, iyalbu manam, vel dhaan kangal.",
+      "meaning": "Avaloda ovvoru azhagum iyarkaiyoda sirandhana porulgaloda oppidakkoodiyadha irukku.",
+      "adhigaram": "Nalam Punainthu Uraitthal (Azhagai Pugazhdhal)"
+    },
+    {
+      "number": 1114,
+      "kural_transliteration": "Kaanin kuvalai kavizhndhu nilannokkum\nMaanizhai kannovvaem enru.",
+      "translation": "Kuvalai malargalukku paarvai irundhaa, avaloda kangalukku eedagala nu thalai kuninju tharaiyai paarkkum.",
+      "meaning": "Azhagaana malargal kooda avaloda kannoda oliyai paathu naanathoda thalai thaazhthi nikkum.",
+      "adhigaram": "Nalam Punainthu Uraitthal (Azhagai Pugazhdhal)"
+    },
+    {
+      "number": 1115,
+      "kural_transliteration": "Anichchappook kaalkalaiyaal peythaal nugappirku\nNalla padaaa parai.",
+      "translation": "Kaambu edukkaama anicham poo soodinaa, avaloda mellia idaiyila adhu baarama irundhu thuyaram tharum.",
+      "meaning": "Avaloda udambu avvalavu menmai; oru chinna poovin kaambu kooda avalukku kanama thonum.",
+      "adhigaram": "Nalam Punainthu Uraitthal (Azhagai Pugazhdhal)"
+    },
+    {
+      "number": 1116,
+      "kural_transliteration": "Madhiyum madandhai muganum ariyaa\nPadhiyin kalanggiya meen.",
+      "translation": "Nilavukkum ivaloda mugathukkum vidhiyaasam theriyaama, natchathirangal ellaam thadumaari suthudhu.",
+      "meaning": "Avaloda mugam nilavu maadhiri jolikkuradhaala, vaanathula irukkura meengalum kuzhambipogudhu.",
+      "adhigaram": "Nalam Punainthu Uraitthal (Azhagai Pugazhdhal)"
+    },
+    {
+      "number": 1117,
+      "kural_transliteration": "Aruvaay niraindha avirmadhikkup pola\nMaruvundo maadhar mugaththu.",
+      "translation": "Valarum nilavila irukkura karuppu kalangam maadhiri, indha pennoda mugathula kalangam irukka? Illave illai!",
+      "meaning": "Nilaiyana oli konda avaloda mugam, nilavila irukkura karai pola edhuvume illaama suththama irukku.",
+      "adhigaram": "Nalam Punainthu Uraitthal (Azhagai Pugazhdhal)"
+    },
+    {
+      "number": 1118,
+      "kural_transliteration": "Maadhar mugambol olivida vallaiyael\nKaadhalai vaazhi madhi.",
+      "translation": "Nilave, indha pennoda mugam maadhiri unnala oli veesa mudinjaa, neeyum en kaadhalukku urimaiyava.",
+      "meaning": "Avaloda mugathuku samamaaga pragaasicha mattum dhaan nilavukkum andha alavu anbu kidaikkum nu solluraan.",
+      "adhigaram": "Nalam Punainthu Uraitthal (Azhagai Pugazhdhal)"
+    },
+    {
+      "number": 1119,
+      "kural_transliteration": "Malaranna kannaal mugamoththi yaayin\nPalarkaanath thonral madhi.",
+      "translation": "Malarpponra kangal konda avaloda mugathuku eedaga irukkanum na, nilave pala per paakkura maadhiri varaadhe.",
+      "meaning": "Aval mugam pola irukkura nilavai ellaarum paakkuradha virumbaama, avalai pola nilavum maraiyanum nu solluraan.",
+      "adhigaram": "Nalam Punainthu Uraitthal (Azhagai Pugazhdhal)"
+    },
+    {
+      "number": 1120,
+      "kural_transliteration": "Anichchamum annaththin thooviyum maadhar\nAdikku nerunjip pazham.",
+      "translation": "Anicham poovum anna paravaiyin siragum kooda, avaloda menmaiyana kaalgalukku nerunji mullu maadhiri irukkum.",
+      "meaning": "Avaloda paadham avvalavu menmai; migavum menmaiyaana porulgale avalukku kuththura maadhiri thonum.",
+      "adhigaram": "Nalam Punainthu Uraitthal (Azhagai Pugazhdhal)"
+    },
+    {
+      "number": 1121,
+      "kural_transliteration": "Paalodu thaengalan thatrae panimozhi\nVaaleyiru ooriya neer.",
+      "translation": "Menmaiya pesura ivaloda vellai pallila oorura neer, paaloda theen kalandhadhu maadhiri inikkum.",
+      "meaning": "Avaloda siru sollum nerukkamum paalum theenum kalandha maadhiri alavillaadha inimai tharum.",
+      "adhigaram": "Kaadhar Sirappuraitthal (Kaadhalin Perumai)"
+    },
+    {
+      "number": 1122,
+      "kural_transliteration": "Udambodu uyiridai ennamar ranna\nMadandhaiyodu emmidai nadpu.",
+      "translation": "Indha pennum naanum serndhirukkura bandham, udambukkum uyirukkum naduvula irukkura bandham maadhiri.",
+      "meaning": "Udambai vittu uyir piriyadhadha pola, engal naduvula irukkura anbu pirikka mudiyadhadhu.",
+      "adhigaram": "Kaadhar Sirappuraitthal (Kaadhalin Perumai)"
+    },
+    {
+      "number": 1123,
+      "kural_transliteration": "Karumaniyir paavaaynee podhaayaam veezhum\nThirunudharku illai idam.",
+      "translation": "En kannoda karumaniyila irukkura paavaiye, konjam veliya po; naan virumbura ivalukku irukka idam illai.",
+      "meaning": "Than kannukkul aval mattume irukkanum nu aasaiyoda sollura kaadhal kural idhu.",
+      "adhigaram": "Kaadhar Sirappuraitthal (Kaadhalin Perumai)"
+    },
+    {
+      "number": 1124,
+      "kural_transliteration": "Vaazhthal uyirkkannal aayizhai saadhal\nAdharkannal neenggum idaththu.",
+      "translation": "Azhagiya nagaigal anindha ival serndhirundhaa uyirukku vaazhkkai; pirinju ponaa uyirukku saavu.",
+      "meaning": "Avaloda nerukkam uyirai vaazha vekkudhu; pirivu uyire pogura alavukku vedhanai tharudhu.",
+      "adhigaram": "Kaadhar Sirappuraitthal (Kaadhalin Perumai)"
+    },
+    {
+      "number": 1125,
+      "kural_transliteration": "Ulluvan manyaan marappin marappariyaen\nOllamark kannaal kunam.",
+      "translation": "Marandha dhaan naan ninaikka mudiyum; aana avaloda gunangalai naan orupodhum marandhadhe illai.",
+      "meaning": "Eppodhum manasula irukkuradhaala, avalai marandhu meendum ninaichu paakkura vaaipe illai.",
+      "adhigaram": "Kaadhar Sirappuraitthal (Kaadhalin Perumai)"
+    },
+    {
+      "number": 1126,
+      "kural_transliteration": "Kannullin pogaar imaippin paruguvaraa\nNunniyarem kaadha lavar.",
+      "translation": "En kaadhalar en kannukkulla irundhu poga maattaar; kannai moodinaalum nogama iruppaar, avvalavu nunukkam.",
+      "meaning": "Imai moodinalum kalangaadha alavukku, kaadhalar en kannoda ninaivil nerungiyirukkaar.",
+      "adhigaram": "Kaadhar Sirappuraitthal (Kaadhalin Perumai)"
+    },
+    {
+      "number": 1127,
+      "kural_transliteration": "Kannullaar kaadha lavaraagak kannum\nEzhudhaem karappaakku arindhu.",
+      "translation": "En kaadhalar en kannukkulla irukkuradhaala, mai ezhudhinaa avar marainjuduvaar nu maiye poda maatten.",
+      "meaning": "Avaroda ninaivu kannila maraiyakoodaadhu nu alangaaram seiyya kooda thayangura anbu.",
+      "adhigaram": "Kaadhar Sirappuraitthal (Kaadhalin Perumai)"
+    },
+    {
+      "number": 1128,
+      "kural_transliteration": "Nenjaththaar kaadha lavaraaga veythundal\nAnjudhum vaebaak karindhu.",
+      "translation": "En kaadhalar en nenjila irukkuradhaala, sooda edhuvum saappittaa avarukku soodagum nu bayappaduren.",
+      "meaning": "Idhayathila kooda avarukku chinna kashdam vandhura koodaadhu nu nenaikkura aazhamaana kaadhal.",
+      "adhigaram": "Kaadhar Sirappuraitthal (Kaadhalin Perumai)"
+    },
+    {
+      "number": 1129,
+      "kural_transliteration": "Imaippin karappaakku arival anaiththirkae\nAedhilar ennum iv voor.",
+      "translation": "Imaikkumbodhu avar maraiyuradhu enakku theriyum; adha vache indha ooravanga avarai anbilladhavar nu solluraanga.",
+      "meaning": "Unmai nerukkathai purinjikkaama, velila theriyura siru idaiveliyai paathu oor thappa solludhu.",
+      "adhigaram": "Kaadhar Sirappuraitthal (Kaadhalin Perumai)"
+    },
+    {
+      "number": 1130,
+      "kural_transliteration": "Uvandhuraivar ullaththul enrum igandhuraivar\nAedhilar ennum iv voor.",
+      "translation": "En kaadhalar eppodhum en manasula santhoshama irukkaar; aana adhu theriyaama oor avarai pirinjittaaru nu pazhikkudhu.",
+      "meaning": "Velipadaiyaaga thoorama irundhaalum, manasukkulla avar eppodhum engirukkuraar nu oorukku theriyala.",
+      "adhigaram": "Kaadhar Sirappuraitthal (Kaadhalin Perumai)"
+    },
+    {
+      "number": 1131,
+      "kural_transliteration": "Kaamam uzhandhu varundhinaarkku aemam\nMadalalladhu illai vali.",
+      "translation": "Kaadhalil thavichavangalukku madal yeruradha thavira vera balamaana vazhi edhuvum illai.",
+      "meaning": "Kaadhal kidaikkaama romba kashtappadubavangalukku, oorukku velipadaiyaaga arivikkura madal dhaan kadaisi aadharaavu.",
+      "adhigaram": "Naanut Thuravuraitthal (Naanathai Vidudhal)"
+    },
+    {
+      "number": 1132,
+      "kural_transliteration": "Nonaa udambum uyirum madalaerum\nNaaninai neekki niruththu.",
+      "translation": "Piriya thaangaadha en udambum uyirum, naanathai vittuttu madal yerura mudivukku vandhuduchu.",
+      "meaning": "Vedhanai thaangama, naanam ellathaiyum thalli vachu than kaadhalai velippadutha thudikkiraan.",
+      "adhigaram": "Naanut Thuravuraitthal (Naanathai Vidudhal)"
+    },
+    {
+      "number": 1133,
+      "kural_transliteration": "Naanodu nallaanmai pandudaiyaen inrudaiyaen\nKaamutraar aerum madal.",
+      "translation": "Munnadi naanamum nalla aanmaiyum enkitta irundhuchu; ippo kaadhal migundhavanga yerura madal mattum dhaan irukku.",
+      "meaning": "Adakkamum dhairiyamum ellaam kaadhaloda aazhathuku munnadi karainju poiduchu.",
+      "adhigaram": "Naanut Thuravuraitthal (Naanathai Vidudhal)"
+    },
+    {
+      "number": 1134,
+      "kural_transliteration": "Kaamak kadumbunal uykkum naanodu\nNallaanmai ennum punai.",
+      "translation": "Naanamum aanmaiyum nu sollura padagugalai, kaadhal ennum periya vellam adichukondu poidudhu.",
+      "meaning": "Kattuppaadu ellaam balamana kaadhal vellathula nillama oodi pogudhu.",
+      "adhigaram": "Naanut Thuravuraitthal (Naanathai Vidudhal)"
+    },
+    {
+      "number": 1135,
+      "kural_transliteration": "Thodalaik kurundhodi thandhaal madalodu\nMaalai uzhakkum thuyar.",
+      "translation": "Chinna valaiyal potta kaadhali, madal yerura ennamoda maalai nerathu thuyarathaiyum koduththaa.",
+      "meaning": "Avaloda ninaivu avanai maalai thanimaiyilum velipadaiyaana kaadhal arivippilum thalli vittuduchu.",
+      "adhigaram": "Naanut Thuravuraitthal (Naanathai Vidudhal)"
+    },
+    {
+      "number": 1136,
+      "kural_transliteration": "Madaloorthal yaamaththum ulluvaen manra\nPadalollaa paedhaikken kan.",
+      "translation": "Nalliravilum madal yeruradhaiye nenaikkiren; avaloda pirivaala en kangal thoongaama irukku.",
+      "meaning": "Thookkamillaatha iravugalil kooda avalai adaiyum oru vazhiyaagave madal thonudhu.",
+      "adhigaram": "Naanut Thuravuraitthal (Naanathai Vidudhal)"
+    },
+    {
+      "number": 1137,
+      "kural_transliteration": "Kadalanna kaamam uzhandhum madalaeraap\nPennin perundhakka thil.",
+      "translation": "Kadal pola kaadhal valiya thaangiyum madal yeraama irukkura pen piraviyai vida periya sirappu illai.",
+      "meaning": "Evvalavu periya kaadhal vedhanai irundhaalum porumaiyoda adakkikkolla therinjadhu pennin perumai.",
+      "adhigaram": "Naanut Thuravuraitthal (Naanathai Vidudhal)"
+    },
+    {
+      "number": 1138,
+      "kural_transliteration": "Niraiyariyar manaliyar ennaadhu kaamam\nMaraiyirandhu manru padum.",
+      "translation": "Ivangakitta kattuppaadu illai, paavam nu kooda paakkaama kaadhal ragasiyathai vittu velila therinjidudhu.",
+      "meaning": "Ulla maraikka muyarchi panninaalum, unmaiyana kaadhal thaana oorukku velippadudhu.",
+      "adhigaram": "Naanut Thuravuraitthal (Naanathai Vidudhal)"
+    },
+    {
+      "number": 1139,
+      "kural_transliteration": "Arigilaar ellaarum enraeen kaamam\nMarugin marugum marundu.",
+      "translation": "Amaidhiya irundha yaarum theriyadhu nu nenachen; aana en kaadhal theruvula suthura alavukku paraviduchu.",
+      "meaning": "Maunam kaathaalum manasoda mayakkam velipadaiyaaga therindhu pogudhu.",
+      "adhigaram": "Naanut Thuravuraitthal (Naanathai Vidudhal)"
+    },
+    {
+      "number": 1140,
+      "kural_transliteration": "Yaamgannin kaana naguba arivillaar\nYaambatta thaambadaa aaru.",
+      "translation": "Naan pattadha thaangaadhadhaala arivilladhavanga en kan munnadiye ennai paathu sirikkuraanga.",
+      "meaning": "Kaadhal valiyai anubavikkadhavanga, anubavikuravangalai purinjikkaama kelis seiraanga.",
+      "adhigaram": "Naanut Thuravuraitthal (Naanathai Vidudhal)"
+    },
+    {
+      "number": 1141,
+      "kural_transliteration": "Alarezha aaruyir nirkum adhanaip\nPalarariyaar paakkiyath thaal.",
+      "translation": "Enga kaadhalai pathi oor pechu vandhadhaala dhaan en uyir pogaama irukku; pala perukku adhu theriyaadhu.",
+      "meaning": "Ooril pesura kisu kisu pechu, edhirpaaraadha vagaiyila serkaiyoda nambikkaiyai kodukkudhu.",
+      "adhigaram": "Alar Arivurutthal (Oor Pechu Paravudhal)"
+    },
+    {
+      "number": 1142,
+      "kural_transliteration": "Malaranna kannaal arumai ariyaadhu\nAlaremakku eendhadhiv voor.",
+      "translation": "Indha poo kannazhagiyoda arumai theriyaama, ooravanga alar pesi avalai enakku koduthuttaanga.",
+      "meaning": "Theriyaama pesina oor pechu, kaadhalargalai nerungura oru nalla vaayppaaga maariduchu.",
+      "adhigaram": "Alar Arivurutthal (Oor Pechu Paravudhal)"
+    },
+    {
+      "number": 1143,
+      "kural_transliteration": "Uraaadho oorarindha kelavai adhanaip\nPeraaadhu petranna neerththu.",
+      "translation": "Oor ellaam therinja indha pechu namakku nanmai ille? Kidaikkaadhadhu kidaicha maadhiri irukku.",
+      "meaning": "Kettadhaga theriyura vambupechu, unmaiyila avanga serkkaikku urudhiyaana aadharaavaga irukku.",
+      "adhigaram": "Alar Arivurutthal (Oor Pechu Paravudhal)"
+    },
+    {
+      "number": 1144,
+      "kural_transliteration": "Kavvaiyaal kavvidhu kaamam adhuvinrael\nThavvennum thanmai izhandhu.",
+      "translation": "Oor sollura pechula dhaan enga kaadhal valarudhu; adhu illana konjam surungi poidum.",
+      "meaning": "Thadaiyum pechum dhaan kaadhaloda vaegathaiyum aazhathaiyum adhigamaakkudhu.",
+      "adhigaram": "Alar Arivurutthal (Oor Pechu Paravudhal)"
+    },
+    {
+      "number": 1145,
+      "kural_transliteration": "Kaliththorum kallundal vaettatraal kaamam\nVelippadun thorum inidhu.",
+      "translation": "Kallu kudichavan innum kudikka aasaipaduvadhu pola, kaadhal oorukku theriya theriya innum inikkudhu.",
+      "meaning": "Ragasiyam veliyaga veliyaga kaadhalargalukku andha bandham innum magizhchiya kodukkudhu.",
+      "adhigaram": "Alar Arivurutthal (Oor Pechu Paravudhal)"
+    },
+    {
+      "number": 1146,
+      "kural_transliteration": "Kandadhu mannum orunaal alarmannum\nThinggalaip paambugon tatru.",
+      "translation": "Avarai paathadhu ore oru naal dhaan; aana adha pathina pechu nilavai paambu pudicha maadhiri paraviduchu.",
+      "meaning": "Oru nodi sandhippu, periya grahana seidhi maadhiri oor muzhukka vegama paraviduchu.",
+      "adhigaram": "Alar Arivurutthal (Oor Pechu Paravudhal)"
+    },
+    {
+      "number": 1147,
+      "kural_transliteration": "Ooravar kelavai eruvaaga annaisol\nNeeraaga neelumin noy.",
+      "translation": "Oor pechu uramaaga, amma thitturadhu thanniyaga vachu indha kaadhal noi innum valarudhu.",
+      "meaning": "Kattuppaadugalaalum vimarsanangalaalum kaadhal adangaama innum sezhippa valarudhu.",
+      "adhigaram": "Alar Arivurutthal (Oor Pechu Paravudhal)"
+    },
+    {
+      "number": 1148,
+      "kural_transliteration": "Neyyaal erinudhuppaem enratraal kelavaiyaal\nKaamam nudhuppaem enal.",
+      "translation": "Oor pechu moolama kaadhalai adakkalam nu nenaikkuradhu, neiyai oothi neruppai anaikkura maadhiri.",
+      "meaning": "Velipadai vimarsanam kaadhalai anaikkaadhu; innum kozhundhu vittu eriyave seiyyum.",
+      "adhigaram": "Alar Arivurutthal (Oor Pechu Paravudhal)"
+    },
+    {
+      "number": 1149,
+      "kural_transliteration": "Alarnaana olvadho anjalombu enraar\nPalarnaana neeththak kadai.",
+      "translation": "Bayappadaadhe nu sonnavar ippo ellaarum sirikkira maadhiri pirinju ponaa, oor pechuku naan eppadi vetkappaduven?",
+      "meaning": "Nambikkai koduththavar kai vidumbodhu, samooka pechuku bayandhu nirkuradhu arthamillaama pogudhu.",
+      "adhigaram": "Alar Arivurutthal (Oor Pechu Paravudhal)"
+    },
+    {
+      "number": 1150,
+      "kural_transliteration": "Thaamvaendin nalkuvar kaadhalar yaamvaendum\nKelavai edukkumiv voor.",
+      "translation": "Naanga virumbura pechai indha ooravangale ezhuppuraanga; ini avar manasu vachaa serkkai nadakkum.",
+      "meaning": "Oor muzhukka therinjitta piragu, kaadhalar thirumbi vandhaa vazhi ellam sugama irukkum.",
+      "adhigaram": "Alar Arivurutthal (Oor Pechu Paravudhal)"
+    },
+    {
+      "number": 1151,
+      "kural_transliteration": "Sellaamai undael enakkurai matrunin\nValvaravu vaazhvaark kurai.",
+      "translation": "Pogaama iruppen na enakku sollu; poittu vegama varuven na adhukku varaikkum uyiroda irukkuravangakitta sollu.",
+      "meaning": "Pirivaiye thaanga mudiyadha manasuku, vegama varuven nu sollura vaakku aarudhal tharaadhu.",
+      "adhigaram": "Pirivu Aatraamai (Pirivai Thaanga Mudiyamai)"
+    },
+    {
+      "number": 1152,
+      "kural_transliteration": "Ingan udaiththavar paarval pirivanjum\nPungan udaiththaal punarvu.",
+      "translation": "Munnadi avar paarvai periya inbam koduthuchu; ippo serkkaiyila kooda pirinju povaaro nu bayam irukku.",
+      "meaning": "Koodi irukkura nerathulayum varapora pirivoda acham magizhchiyai kuraikkudhu.",
+      "adhigaram": "Pirivu Aatraamai (Pirivai Thaanga Mudiyamai)"
+    },
+    {
+      "number": 1153,
+      "kural_transliteration": "Aridharo thaetram arivudaiyaar kannum\nPirivo ridaththunmai yaan.",
+      "translation": "Arivullavargalidathulayum oru naal pirivu varum; adhaala piriyamaatten nu solluradhai namburaadhu kashtam.",
+      "meaning": "Evvalavu nambikkaiyulla urava irundhaalum, kaalam pirikkum nu nenaikkumbodhu manasu thayangudhu.",
+      "adhigaram": "Pirivu Aatraamai (Pirivai Thaanga Mudiyamai)"
+    },
+    {
+      "number": 1154,
+      "kural_transliteration": "Aliththanjal enravar neeppin theliththasol\nThaeriyaarkku undo thavaru.",
+      "translation": "Anboda bayappadaadhe nu sonnavar pirinju ponaa, andha vaarthaiyai nambina vangamela thappu irukka?",
+      "meaning": "Vaakku koduththavar maari ponaa, adhai unmainu nambinavar eppadi kurai udayavar aavaar?",
+      "adhigaram": "Pirivu Aatraamai (Pirivai Thaanga Mudiyamai)"
+    },
+    {
+      "number": 1155,
+      "kural_transliteration": "Ombin amaindhaar pirivombal matravar\nNeenggin aridhaal punarvu.",
+      "translation": "Kaappaathunum na kaadhalar piriyama irukkuradha kaappaathanum; pirinju ponaa meendum seruradhu kashtam.",
+      "meaning": "Pirivu varama munnadiye paathukkuradhu dhaan buddhisaalithanam; pirinja piragu serkka mudiyadhu.",
+      "adhigaram": "Pirivu Aatraamai (Pirivai Thaanga Mudiyamai)"
+    },
+    {
+      "number": 1156,
+      "kural_transliteration": "Pirivuraikkum vangannar aayin aridhavar\nNalkuvar ennum nasai.",
+      "translation": "Pirivai pathi pesura alavukku kal manasu irundhaa, avar thirumbi vandhu anbu kaattuvaar nu namburaadhu veen.",
+      "meaning": "Vilagi pogiradhai theliva solluravar meendum nerunguvaar nu nenaichu kaathirukkuradhu kastam.",
+      "adhigaram": "Pirivu Aatraamai (Pirivai Thaanga Mudiyamai)"
+    },
+    {
+      "number": 1157,
+      "kural_transliteration": "Thuraivan thurandhamai thootraagol mungai\nIraiiravaa ninra valai.",
+      "translation": "Ilaiyadha en kaiyil irundhu kazhalura valaiyalgal, avar ennai vittu pirinjadha oorukku sollaama irukkuma?",
+      "meaning": "Thuyarathila udambu ilachu valaiyal kazhaluradhe, avar pirinjitta seidhiyai velipaduthudhu.",
+      "adhigaram": "Pirivu Aatraamai (Pirivai Thaanga Mudiyamai)"
+    },
+    {
+      "number": 1158,
+      "kural_transliteration": "Innaadhu inaniloor vaazhthal adhaninum\nInnaadhu iniyaarp pirivu.",
+      "translation": "Anbulla vangal illaadha oorila vaazhuradhu kashtam; aana pidichavaroda pirivu adha vida romba kashtam.",
+      "meaning": "Thanimai valikkum, aana neesichavargalai pirinju irukkuradhu adha vida aazhama valikkum.",
+      "adhigaram": "Pirivu Aatraamai (Pirivai Thaanga Mudiyamai)"
+    },
+    {
+      "number": 1159,
+      "kural_transliteration": "Thodirchudin alladhu kaamanoy pola\nVidirchudal aatrumo thee.",
+      "translation": "Neruppu thottaa dhaan sudum; kaadhal noi maadhiri thoorama ponaalum suduma?",
+      "meaning": "Saadhaarana thee pakkathila irundhaa sudum; aana pirivu thee thoorama irukkurappo dhaan adhigam sudum.",
+      "adhigaram": "Pirivu Aatraamai (Pirivai Thaanga Mudiyamai)"
+    },
+    {
+      "number": 1160,
+      "kural_transliteration": "Aridhaatri allalnoy neekkip pirivaatrip\nPinirundhu vaazhvaar palar.",
+      "translation": "Piriyamudiyadha pirivai thaangi, thuyarathai adakki, pirinja pinnaadiyum uyiroda vaazhuravanga ulagila pala per.",
+      "meaning": "Kashtam evvalavu perusa irundhaalum, kaadhal pirivai maunama thaangi vaazhuravanga niraiya irukkaanga.",
+      "adhigaram": "Pirivu Aatraamai (Pirivai Thaanga Mudiyamai)"
+    },
+    {
+      "number": 1161,
+      "kural_transliteration": "Maraippaenman yaanihdho noyai iraippavarkku\nOotruneer pola migum.",
+      "translation": "Indha noiyai yaarum theriyama maraikka paakkiren; aana adhu oothu thanni maadhiri innum melongudhu.",
+      "meaning": "Evvalavu maraikka muyarchi pannaalum, manasoda yekkam adhigamaagi veliya therinjidudhu.",
+      "adhigaram": "Padarmelindhu Irangal (Manavaliyil Vaadudhal)"
+    },
+    {
+      "number": 1162,
+      "kural_transliteration": "Karaththalum aatraenin noyainoy seythaarkku\nUraiththalum naanuth tharum.",
+      "translation": "Indha vedhanaiyai maraikkavum mudiyala; adhai undaakkina kaadhalarkitta sollavum vetkama irukku.",
+      "meaning": "Thuyarathai adakkavum mudiyama, sollavum thayangura nadunilaiyil manasu thavikkudhu.",
+      "adhigaram": "Padarmelindhu Irangal (Manavaliyil Vaadudhal)"
+    },
+    {
+      "number": 1163,
+      "kural_transliteration": "Kaamamum naanum uyirkaavaath thoonggumen\nNonaa udambin agaththu.",
+      "translation": "Thaanga mudiyadha en udambula, uyirai kambaga vachu kaadhalum naanamum rendu pakkam thungudhu.",
+      "meaning": "Aasaiyum vetkamum rendu edai pola irukka, uyir naduvula sikkikittu kashtappadudhu.",
+      "adhigaram": "Padarmelindhu Irangal (Manavaliyil Vaadudhal)"
+    },
+    {
+      "number": 1164,
+      "kural_transliteration": "Kaamak kadalmannum undae adhuneendhum\nAemap punaimannum il.",
+      "translation": "Kaadhal ennum periya kadal irukku; aana adhai neendhi kadakka paadhugaappaana padagu illai.",
+      "meaning": "Pirivu kadal pola parandhu irundhaalum, adhula irundhu thappikka oru vazhiyum theriyala.",
+      "adhigaram": "Padarmelindhu Irangal (Manavaliyil Vaadudhal)"
+    },
+    {
+      "number": 1165,
+      "kural_transliteration": "Thuppin evanaavar mangol thuyarvaravu\nNadpinul aatru pavar.",
+      "translation": "Inbamaana anbuleye thuyaram thara therinjavar, unmai porila balam thevaipadumbodhu enna aavaaro?",
+      "meaning": "Kaadhalil kooda menmai kaattaadha avar, edhirigala edhirkkumbodhu evvalavu kadumaiya iruppaaro nu yosikkiraa.",
+      "adhigaram": "Padarmelindhu Irangal (Manavaliyil Vaadudhal)"
+    },
+    {
+      "number": 1166,
+      "kural_transliteration": "Inbam kadalmatruk kaamam ahdhadunggaal\nThunbam adhanir peridhu.",
+      "translation": "Kaadhal santhoshappaduthumbodhu adhu kadal alavu inbam; thuyarappaduthumbodhu kadalai vida periya thunbam.",
+      "meaning": "Anbu niranjirundhaa ellaiyillaadha magizhchi; pirivu vandhaa kadalai vida aazhamaana vali.",
+      "adhigaram": "Padarmelindhu Irangal (Manavaliyil Vaadudhal)"
+    },
+    {
+      "number": 1167,
+      "kural_transliteration": "Kaamak kadumbunal neendhik karaigaanaen\nYaamaththum yaanae ulaen.",
+      "translation": "Kaadhal vellathula neendhi karaai theriyala; nalliravilum naan thaniyaagave irukken.",
+      "meaning": "Irulaana raathiriyila thunaiyum illama, thuyarathuku mudivum theriyama manasu thavikkudhu.",
+      "adhigaram": "Padarmelindhu Irangal (Manavaliyil Vaadudhal)"
+    },
+    {
+      "number": 1168,
+      "kural_transliteration": "Mannuyir ellaam thuyitri aliththiraa\nEnnalladhu illai thunai.",
+      "translation": "Paavam indha iravu! Ella uyirgalaiyum thoonga vachuttu, ennai thavira vera thunai illaama nikkudhu.",
+      "meaning": "Ulagame amaidhiya thoongumbodhu, kaathirukkum kaadhaliyoda thunai indha iravu mattum dhaan.",
+      "adhigaram": "Padarmelindhu Irangal (Manavaliyil Vaadudhal)"
+    },
+    {
+      "number": 1169,
+      "kural_transliteration": "Kodiyaar kodumaiyin thaamgodiya innaal\nNediya kazhiyum iraa.",
+      "translation": "Pirinju pona kodiyavaroda kodumaiyai vida, mudiyama neendukitte pogura indha raathirigal kodumai.",
+      "meaning": "Thanimaiyil ovvoru nodiyum oru yugam maadhiri kazhiyuradhu pirivai vida kodiyadha irukku.",
+      "adhigaram": "Padarmelindhu Irangal (Manavaliyil Vaadudhal)"
+    },
+    {
+      "number": 1170,
+      "kural_transliteration": "Ullambonru ulvazhich selkirpin vellaneer\nNeendhala mannoen kan.",
+      "translation": "Manasu maadhiri en kangalum avar irukkura idathukku poga mudinjaa, kanneer vellathula neendha vendiyadhillai.",
+      "meaning": "Ennam udane avar pakkathukku pogudhu; kangalukkum andha sakthi irundhaa alugaiye irukkaadhu.",
+      "adhigaram": "Padarmelindhu Irangal (Manavaliyil Vaadudhal)"
+    },
+    {
+      "number": 1171,
+      "kural_transliteration": "Kandhaam kaluzhva thevangolo thandaanoy\nThaamgaatta yaamgan tadhu.",
+      "translation": "Theeraadha indha kaadhal noi kangal kaattiyadhaala vandhuchu; apdi irukkumbodhu kangal yen ippo alugudhu?",
+      "meaning": "Thaaney avar azhagai kaattiyadhu, ippo thaaney kanneer vadikkiradhu nu kangalai kelvi kekkiraa.",
+      "adhigaram": "Kan Vidhuppazhithal (Kangal Kaathirundhu Kalangudhal)"
+    },
+    {
+      "number": 1172,
+      "kural_transliteration": "Therindhunaraa nokkiya ungan parindhunaraap\nPaidhal uzhappadhu evan?",
+      "translation": "Aaraayama avasaramaga paathu kaadhal kondu, ippo purinjikkaama vedhanaippaduradhu yen en kangale?",
+      "meaning": "Mudhalil yosikkaama aasai patta kangal, ippo adoda vilaivaaga alugaiyil vaadudhu.",
+      "adhigaram": "Kan Vidhuppazhithal (Kangal Kaathirundhu Kalangudhal)"
+    },
+    {
+      "number": 1173,
+      "kural_transliteration": "Kadhumenath thaanokkith thaamae kaluzhum\nIdhunagath thakka thudaiththu.",
+      "translation": "Thaanaga vegama paathuttu ippo thaanaga alugudhu en kangal—idhu sirikka vendiya vishayam dhaan!",
+      "meaning": "Valikkullayum thaan kanneerai nenachu than kangalai kurumbaaga paarthu sirikkiraa.",
+      "adhigaram": "Kan Vidhuppazhithal (Kangal Kaathirundhu Kalangudhal)"
+    },
+    {
+      "number": 1174,
+      "kural_transliteration": "Peyalaatraa neerulandha ungan uyalaatraa\nUyvilnoy engan niruththu.",
+      "translation": "Thappikka mudiyadha noiyai enkitta undaakki vachuttu, ippo aluga kooda thanni illaama kangal varandhuduchu.",
+      "meaning": "Neenda kaalama azhudhadhaala kanneer kooda theendhu poi, varanda soga nilaiyil kangal irukku.",
+      "adhigaram": "Kan Vidhuppazhithal (Kangal Kaathirundhu Kalangudhal)"
+    },
+    {
+      "number": 1175,
+      "kural_transliteration": "Padalaatraa paidhal uzhakkum kadalaatraak\nKaamanoy seythaen kan.",
+      "translation": "Kadalum thaangadha kaadhal valiyai undaakkina en kangal, ippo thoonga mudiyama thavikkudhu.",
+      "meaning": "Avaloda parvai undaakkina kaadhal, ippo avalukke thookkathai keduththu thuyaram tharudhu.",
+      "adhigaram": "Kan Vidhuppazhithal (Kangal Kaathirundhu Kalangudhal)"
+    },
+    {
+      "number": 1176,
+      "kural_transliteration": "Oo inidhae emakkinnoy seythagan\nThaaam idharpat tadhu.",
+      "translation": "Enakku indha noiyai kodutha en kangal, thaanum ippo adhe vedhanaiyai paduradhu romba nalladhu dhaan!",
+      "meaning": "En manasai thuyarathula thallina kangalukku ippo adhe anubavam kidaichirukku nu kurumba solluraa.",
+      "adhigaram": "Kan Vidhuppazhithal (Kangal Kaathirundhu Kalangudhal)"
+    },
+    {
+      "number": 1177,
+      "kural_transliteration": "Uzhandhuzhan thulneer aruga vizhaindhizhaindhu\nVaendi avarkkanda kan.",
+      "translation": "Aasaiyoda avarai paatha en kangal, thookkamillaama alaindhu alaindhu ulla irukkura neere theendhu pogattum.",
+      "meaning": "Manasu muzhukka yekkam vacha kangalai, valikku kaaranamaaga karudhi sellama thittugiraa.",
+      "adhigaram": "Kan Vidhuppazhithal (Kangal Kaathirundhu Kalangudhal)"
+    },
+    {
+      "number": 1178,
+      "kural_transliteration": "Paenaadhu pettaar ularmanno matravark\nKaanaadhu amaivila kan.",
+      "translation": "Manasula virumbaama vaarthaiyila mattum anbu kaattinavar irukkaar; aana avarai paakkaama kangal amaidhiyaagala.",
+      "meaning": "Avan anbu nilaiyilladha maadhiri therinjaalum, kangal innum avarai paarkkave thudikkudhu.",
+      "adhigaram": "Kan Vidhuppazhithal (Kangal Kaathirundhu Kalangudhal)"
+    },
+    {
+      "number": 1179,
+      "kural_transliteration": "Vaaraakkaal thunjaa varindhunjaa aayidai\nAaranjar utrana kan.",
+      "translation": "Avar varaama irundhaa thoongala; vandhaalum thoongala—rendukkum naduvula en kangal romba kashtappadudhu.",
+      "meaning": "Pirivil kavalaiyaal thookkam illa; serkkaiyil magizhchiyaal thookkam illa.",
+      "adhigaram": "Kan Vidhuppazhithal (Kangal Kaathirundhu Kalangudhal)"
+    },
+    {
+      "number": 1180,
+      "kural_transliteration": "Maraiberal ooraarkku aridhanraal embol\nAraibarai kannaar agaththu.",
+      "translation": "Parai adikura maadhiri thuyarathai kaattura en kangal irukkumbodhu, ooravangalaala ragasiyathai kandupidikkiradhu sulabam.",
+      "meaning": "Manasoda unmai sogathai kangale oorukku velipadaiyaaga solli vidudhu.",
+      "adhigaram": "Kan Vidhuppazhithal (Kangal Kaathirundhu Kalangudhal)"
+    },
+    {
+      "number": 1181,
+      "kural_transliteration": "Nayandhavarkku nalkaamai naerndhaen pasandhaven\nPanbiyaarkku uraikko pira.",
+      "translation": "Pirivukku naanum sammadhichen; ippo pasalai vandha en nilaimaiyai vera yaarkitta poi solluven?",
+      "meaning": "Thaaney oppukonda pirivaala, indha sogathai yaarmela pazhi poda mudiyum nu yosikkiraa.",
+      "adhigaram": "Pasappuru Paruvaral (Pasalai Thuyaram)"
+    },
+    {
+      "number": 1182,
+      "kural_transliteration": "Avarthandhaar ennum thagaiyaal ivarthandhen\nMaenimael oorum pasappu.",
+      "translation": "Avar dhaan koduthaar nu perumaiyoda indha pasalai niram en udambu muzhukka paravudhu.",
+      "meaning": "Kaadhalar pirivoda adaiyaalamaaga manasoda sogam udambula niram maarra vendiyadhaa theriyudhu.",
+      "adhigaram": "Pasappuru Paruvaral (Pasalai Thuyaram)"
+    },
+    {
+      "number": 1183,
+      "kural_transliteration": "Saayalum naanum avarkondaar kaimmaaraa\nNoyum pasalaiyum thandhu.",
+      "translation": "En azhagaiyum naanathaiyum avar eduthukkittaar; badhilukku kaadhal noiyum pasalaiyum koduththaar.",
+      "meaning": "Munnadi irundha malarchiyai vittuttu, pirivu thuyaram mattum enkitta micham irukku.",
+      "adhigaram": "Pasappuru Paruvaral (Pasalai Thuyaram)"
+    },
+    {
+      "number": 1184,
+      "kural_transliteration": "Ulluvan manyaan uraippadhu avarthiramaal\nKallam piravo pasappu.",
+      "translation": "Naan nenaikuradhum pesuradhum avaroda nalla gunangala dhaan; appo indha pasalai vandhadhu yedhaavadhu soodhaa?",
+      "meaning": "Eppodhum avar nalla ninaivugalila irundhaalum, indha vedhanai niram yen vandhuchu nu aacharyappadugiraa.",
+      "adhigaram": "Pasappuru Paruvaral (Pasalai Thuyaram)"
+    },
+    {
+      "number": 1185,
+      "kural_transliteration": "Uvakkaanem kaadhalar selvaar ivakkaanen\nMaeni pasappoor vadhu.",
+      "translation": "Anga paaru, en kaadhalar pirinju poraar; inga paaru, en udambula pasalai vegama paravudhu.",
+      "meaning": "Avar kaal eduthu veliya vacha nodiyileye manasoda vedhanai udambula velippadudhu.",
+      "adhigaram": "Pasappuru Paruvaral (Pasalai Thuyaram)"
+    },
+    {
+      "number": 1186,
+      "kural_transliteration": "Vilakkatram paarkkum irulaebol kongan\nMuyakkatram paarkkum pasappu.",
+      "translation": "Vilakku anaiyuradha paathu kaathirukkura irulu maadhiri, avaroda anaippu konjam vilaguradha pasalai paathukku irukku.",
+      "meaning": "Oru siru nerukkam kurainjaalum, odane pirivoda niram parava thayara irukku.",
+      "adhigaram": "Pasappuru Paruvaral (Pasalai Thuyaram)"
+    },
+    {
+      "number": 1187,
+      "kural_transliteration": "Pullik kidandhaen pudaibeyarndhaen avvalavil\nAllikkol vatrae pasappu.",
+      "translation": "Avarai kattippidichu paduthen, pakkathila konjam thirumbinen; adhukkullaye pasalai ellaam vandhu paraviduchu!",
+      "meaning": "Konja nodi vilagal kooda thaanga mudiyadha alavukku avaloda anbu migavum nunukkamaga irukku.",
+      "adhigaram": "Pasappuru Paruvaral (Pasalai Thuyaram)"
+    },
+    {
+      "number": 1188,
+      "kural_transliteration": "Pasandhaal ivalenbadhu allaal ivalaith\nThurandhaar avarenbaar il.",
+      "translation": "Ival pasalai adainjittaa nu dhaan ellaarum solluraanga; aana avarai vittu pirinju ponaaru nu yaarum sollala.",
+      "meaning": "Vedhanaiyai anubavikkura avalaiye kavanikkura oor, pirivukku kaaranamaanavarai ethuvum sollala.",
+      "adhigaram": "Pasappuru Paruvaral (Pasalai Thuyaram)"
+    },
+    {
+      "number": 1189,
+      "kural_transliteration": "Pasakkaman pattaanggen maeni nayappiththaar\nNannilaiyar aavar enin.",
+      "translation": "Avar nalla nilaiyila iruppaaru na, en udambu venumnaalum pasalai adainji pogattum.",
+      "meaning": "Than sogathai vida kaadhalaroda nalamum vetriyum dhaan mukkiyam nu nenaikkiraa.",
+      "adhigaram": "Pasappuru Paruvaral (Pasalai Thuyaram)"
+    },
+    {
+      "number": 1190,
+      "kural_transliteration": "Pasappenap paerperudhal nanrae nayappiththaar\nNalkaamai thootraar enin.",
+      "translation": "Pirinja avarai yaarum pazhikkaama irundhaa, naan pasalai adainjaven nu per vaanguraadhu kooda nalladhe.",
+      "meaning": "Avar peyarukku oru kalangam varakkoodaadhu nu than vedhanaiyai kooda santhoshama yethukkiraa.",
+      "adhigaram": "Pasappuru Paruvaral (Pasalai Thuyaram)"
+    },
+    {
+      "number": 1191,
+      "kural_transliteration": "Thaamveezhvaar thamveezhap petravar petraarae\nKaamaththuk kaazhil kani.",
+      "translation": "Thaan virumburavar thannaiyum virumbura baakkiyam kidaichavanga, kaadhalila vidhai illaadha nalla pazham saappitta maadhiri.",
+      "meaning": "Iru pakkamum samamaana anbu irundhaa, adhu kashdam illaadha muzhu inimaiyai tharum.",
+      "adhigaram": "Thanippadar Migudhi (Thanimai Thuyar)"
+    },
+    {
+      "number": 1192,
+      "kural_transliteration": "Vaazhvaarkku vaanam payandhatraal veezhvaarkku\nVeezhvaar alikkum ali.",
+      "translation": "Virumburavangalukku kaadhalar kaattura anbu, uyirgalukku maegam mazhai peidhu kaappaathura maadhiri.",
+      "meaning": "Thakkana nerathula kidaikkura badhil anbu, vaadudha manasukku puthu uyir kodukkum.",
+      "adhigaram": "Thanippadar Migudhi (Thanimai Thuyar)"
+    },
+    {
+      "number": 1193,
+      "kural_transliteration": "Veezhunar veezhap paduvaarkku amaiyumae\nVaazhunam ennum serukku.",
+      "translation": "Kaadhalaraala virumbappadubavangalukku dhaan, meendum vandhaa vaazhvom nu sollura perumai porundhum.",
+      "meaning": "Unmai anbu thirumbi kidaikkum nu nambikkai irundhaa, pirivilum manasu thalaraadhu.",
+      "adhigaram": "Thanippadar Migudhi (Thanimai Thuyar)"
+    },
+    {
+      "number": 1194,
+      "kural_transliteration": "Veezhap paduvaar kezheeiyilar thaamveezhvaar\nVeezhap padaaar enin.",
+      "translation": "Ulagame pugazhndhu virumbinaalum, thaan virumburavar virumbaatti adhu baakkiyamillaadha vaazhkkai dhaan.",
+      "meaning": "Oor muzhukka anbu kidaichaalum, pidicha oru manasoda anbu illanaa kuraive irukkum.",
+      "adhigaram": "Thanippadar Migudhi (Thanimai Thuyar)"
+    },
+    {
+      "number": 1195,
+      "kural_transliteration": "Naamgaadhal kondaar namakkevan seypavo\nThaamgaadhal kollaak kadai.",
+      "translation": "Naam kaadhal kondavar namakku badhilaaga kaadhal kaattaatti, avaraala namakku enna nanmai?",
+      "meaning": "Oru pakka kaadhal manasukku niraivai tharaadhu; iru manasum serndhaa dhaan magizhchi.",
+      "adhigaram": "Thanippadar Migudhi (Thanimai Thuyar)"
+    },
+    {
+      "number": 1196,
+      "kural_transliteration": "Orudhalaiyaan innaadhu kaamamgaap pola\nIrudhalai yaanum inidhu.",
+      "translation": "Kaadhal oru pakkama irundhaa kashtam; kaavadi baaram maadhiri rendu pakkamum samama irundhaa inbam.",
+      "meaning": "Anbu rendu manasulayum ore alavu irukkumbodhu dhaan vaazhkkai inimaiyaga pogum.",
+      "adhigaram": "Thanippadar Migudhi (Thanimai Thuyar)"
+    },
+    {
+      "number": 1197,
+      "kural_transliteration": "Paruvaralum paidhalum kaanaangol kaaman\nOruvarkan ninrozhugu vaan.",
+      "translation": "En valiyaiyum sogathaiyum Manmadhan paakkaliyaa? Oru pakkam mattum ninnu ennai vaatturaane.",
+      "meaning": "Rendu per manasulayum samama kaadhalai vachirundhaa indha alavu thanimai vali irukkaadhu.",
+      "adhigaram": "Thanippadar Migudhi (Thanimai Thuyar)"
+    },
+    {
+      "number": 1198,
+      "kural_transliteration": "Veezhvaarin injol peraaadhu ulagaththu\nVaazhvaarin vanganaar il.",
+      "translation": "Pidichavaroda iniya sollai kooda kekaama ulagila vaazhuravangalai vida kal manasukaaranga illai.",
+      "meaning": "Kaadhalichavaroda anbu kural illaama vaazhuradhu romba kashdamaana anubavam.",
+      "adhigaram": "Thanippadar Migudhi (Thanimai Thuyar)"
+    },
+    {
+      "number": 1199,
+      "kural_transliteration": "Nasaiiyaar nalkaar eninum avarmaattu\nIsaiyum iniya sevikku.",
+      "translation": "Avar thirumbi vandhu anbu kaattaatti kooda, avarai pathina nalla pugazhai kekkuradhe kaadhukku inbam.",
+      "meaning": "Nerla kidaikkaatti kooda, avar nallavar nu kekkuradhu anbulla manasukku oru aarudhal.",
+      "adhigaram": "Thanippadar Migudhi (Thanimai Thuyar)"
+    },
+    {
+      "number": 1200,
+      "kural_transliteration": "Uraaarkku urunoy uraippaay kadalaich\nSeraaaay vaazhiya nenju.",
+      "translation": "En manase, anbilladhavarkitta poi un sogathai sollure; adha vida kadalai mooduraadhu sulabam.",
+      "meaning": "Purinjikka manasilladhavarkitta vedhanaiyai solluradhaala oru payanum illai nu manasukku solluraa.",
+      "adhigaram": "Thanippadar Migudhi (Thanimai Thuyar)"
+    },
+    {
+      "number": 1201,
+      "kural_transliteration": "Ullinum theeraap perumagizh seythalaal\nKallinum kaamam inidhu.",
+      "translation": "Kudichappo mattum magizhchi thara kallai vida, nenachale theeraadha magizhchi thara kaadhal dhaan inimai.",
+      "meaning": "Ninaivilaye nilaitthirukkura magizhchi tharuvadhu unmaiyana kaadhaloda thani sirappu.",
+      "adhigaram": "Ninaindhuvar Pulambal (Ninaivil Vaadudhal)"
+    },
+    {
+      "number": 1202,
+      "kural_transliteration": "Enaiththonru inidhaegaan kaamamdhaam veezhvaar\nNinaippa varuvadhonru ael.",
+      "translation": "Pidichavar nammai nenachaale pirivu thuyaram poidum; adhaala kaadhal endha alavilum inbam dhaan.",
+      "meaning": "Thoorama irundhaalum avar ninaivil naanga irukkom nu therinjaale manasu lesaagidum.",
+      "adhigaram": "Ninaindhuvar Pulambal (Ninaivil Vaadudhal)"
+    },
+    {
+      "number": 1203,
+      "kural_transliteration": "Ninaippavar ponru ninaiyaarkol thummal\nSinaippadhu ponru kedum.",
+      "translation": "Thummal varura maadhiri vandhu ninnuduchu; en kaadhalar ennai nenaikkura maadhiri nenachu vittuttaara?",
+      "meaning": "Yaaravadhu nenacha thummal varum nu nambikkaiyil, thummal ninnadhukku kurumbu karpanai seigiraa.",
+      "adhigaram": "Ninaindhuvar Pulambal (Ninaivil Vaadudhal)"
+    },
+    {
+      "number": 1204,
+      "kural_transliteration": "Yaamum ulaenggol avarnenjaththu ennenjaththu\nOo ularae avar.",
+      "translation": "En manasula avar irukkuradhu maadhiri, avar manasulayum naan pogaama irukkenaa?",
+      "meaning": "En ninaivula eppodhum avar dhaan irukkaar; avar nenjil enakku adhe idam irukkuma nu aenguraa.",
+      "adhigaram": "Ninaindhuvar Pulambal (Ninaivil Vaadudhal)"
+    },
+    {
+      "number": 1205,
+      "kural_transliteration": "Thamnenjaththu emmaik kadigondaar naanaarkol\nEmnenjaththu ovaa varal.",
+      "translation": "Avar manasula ennai vara vidaama kaaval vachuttu, en manasula oyaama varra avarukku vetkam illiya?",
+      "meaning": "Than ninaivaal ennai muzhusa aatchi seiyyura avarai sellama kelaai seigiraa.",
+      "adhigaram": "Ninaindhuvar Pulambal (Ninaivil Vaadudhal)"
+    },
+    {
+      "number": 1206,
+      "kural_transliteration": "Matriyaan ennulaen manno avarodiyaan\nUtranaal ulla ulaen.",
+      "translation": "Avaroda serndhu irundha naatgalai nenachu paakkuradhaala dhaan naan uyiroda irukken; vera enna kaaranam?",
+      "meaning": "Pazhaya azhagiya ninaivugal dhaan pirivu kaalathila uyirai thaangura balama irukku.",
+      "adhigaram": "Ninaindhuvar Pulambal (Ninaivil Vaadudhal)"
+    },
+    {
+      "number": 1207,
+      "kural_transliteration": "Marappin evanaavan markol marappariyaen\nUllinum ullam sudum.",
+      "translation": "Marakkama nenachaalum manasu sududhu; oru velai marandhuttaa naan enna aaven?",
+      "meaning": "Ninaivula vali irundhaalum, avarai marakkura nilaiyai kooda nenaichu paakka mudiyala.",
+      "adhigaram": "Ninaindhuvar Pulambal (Ninaivil Vaadudhal)"
+    },
+    {
+      "number": 1208,
+      "kural_transliteration": "Enaiththu ninaippinum kaayaar anaiththanro\nKaadhalar seyyum sirappu.",
+      "translation": "Evvalavu dhaan nenachaalum avar en mela koabappada maattaar; adhu dhaan kaadhalar seira periya sirappu.",
+      "meaning": "Matravangala adikkadi ninaichaa salippu varalaam; aana kaadhalaroda ninaivu eppodhum anba irukkum.",
+      "adhigaram": "Ninaindhuvar Pulambal (Ninaivil Vaadudhal)"
+    },
+    {
+      "number": 1209,
+      "kural_transliteration": "Viliyumen innuyir vaerallam enbaar\nAliyinmai aatra ninaindhu.",
+      "translation": "Namma rendu perum vera illa nu sonnavar, ippo anbillaama irukkuradha nenachu en uyir vaadudhu.",
+      "meaning": "Munnadi sonna azhagiya vaarthaiyoda ippo irukkura pirivu othupogaama manasu thavikkudhu.",
+      "adhigaram": "Ninaindhuvar Pulambal (Ninaivil Vaadudhal)"
+    },
+    {
+      "number": 1210,
+      "kural_transliteration": "Vidaaadhu senraaraik kanninaal kaanap\nPadaaadhi vaazhi madhi.",
+      "translation": "Nilave, piriyama irundhu ippo pirinju ponavarai en kannala thedi paakkura maadhiri maraivaama iru.",
+      "meaning": "Thoorama poravarai oru murai paakka, nilavoda velicham thodarnthu irukkanum nu venduraa.",
+      "adhigaram": "Ninaindhuvar Pulambal (Ninaivil Vaadudhal)"
+    },
+    {
+      "number": 1211,
+      "kural_transliteration": "Kaadhalar thoodhodu vandha kanavinukku\nYaadhusey vaengol virundhu.",
+      "translation": "Kaadhalar anuppina thoodhoda vandha kanavukku, naan enna virundhu vachu mariyaadhai seiven?",
+      "meaning": "Thookkathila avaroda darisanam kidaichadhuku, andha kanave oru migaperiya parisaa irukku.",
+      "adhigaram": "Kanavunilai Uraitthal (Kanavil Kaandhal)"
+    },
+    {
+      "number": 1212,
+      "kural_transliteration": "Kayalungan yaanirappath thunjir kalandhaarkku\nUyalunmai saatruvaen man.",
+      "translation": "En kangal naan ketkura maadhiri thoonginaa, kanavula varra avarukku naan thappi pizhaichirukkura seidhiyai solluven.",
+      "meaning": "Nerla pesa mudiyadha soga seidhiyai kanavu vazhiyaaga sollanum nu aasai padugiraa.",
+      "adhigaram": "Kanavunilai Uraitthal (Kanavil Kaandhal)"
+    },
+    {
+      "number": 1213,
+      "kural_transliteration": "Nanavinaal nalkaa thavaraik kanavinaal\nKaandalin unden uyir.",
+      "translation": "Nanavila vandhu anbu kaattaadhavarai, kanavila paakkuradhaala dhaan en uyir innum irukku.",
+      "meaning": "Kanavu tharum andha chinna magizhchi dhaan uyirai idhuvarai kaappaathikittu irukku.",
+      "adhigaram": "Kanavunilai Uraitthal (Kanavil Kaandhal)"
+    },
+    {
+      "number": 1214,
+      "kural_transliteration": "Kanavinaan undaagum kaamam nanavinaan\nNalkaarai naadith thararku.",
+      "translation": "Nanavila varaadhavarai thedi koottittu vara dhaan, kanavila avaroda ninaivu kaadhal katchigal varudhu.",
+      "meaning": "Nerla kidaikkaadha anbai kanavu oru vazhiyaaga manasukku thirumba kodukkudhu.",
+      "adhigaram": "Kanavunilai Uraitthal (Kanavil Kaandhal)"
+    },
+    {
+      "number": 1215,
+      "kural_transliteration": "Nanavinaal kandadhooum aanggae kanavundhaan\nKanda pozhudhae inidhu.",
+      "translation": "Munnadi nanavila anubavicha inbam appo mattum dhaan inichuchu; ippo varra kanavum paakkurappo mattum dhaan inbam.",
+      "meaning": "Kanava irundhaalum ninaiva irundhaalum, adhu nadakkura nerathula dhaan muzhu inbam kidaikkudhu.",
+      "adhigaram": "Kanavunilai Uraitthal (Kanavil Kaandhal)"
+    },
+    {
+      "number": 1216,
+      "kural_transliteration": "Nanavena onrillai aayin kanavinaal\nKaadhalar neenggalar man.",
+      "translation": "Nanavu nu onnu illaama irundhaa, kanavila vandha en kaadhalar ennai vittu piriyaama iruppaar.",
+      "meaning": "Vizhichitta piriva thavira, thodarnthu kanavilaye avaroda irukkanum nu aasai padugiraa.",
+      "adhigaram": "Kanavunilai Uraitthal (Kanavil Kaandhal)"
+    },
+    {
+      "number": 1217,
+      "kural_transliteration": "Nanavinaal nalkaak kodiyaar kanavinaal\nEnemmaip peezhip padhu.",
+      "translation": "Nanavila vandhu anbu kaattaadha avar, kanavila vandhu ennai yen ipdi thuyarappaduthuraar?",
+      "meaning": "Kanavila vandhu kaadhala kaattittu, vizhicha udane maraivaadhaala varra vedhanaiyai solluraa.",
+      "adhigaram": "Kanavunilai Uraitthal (Kanavil Kaandhal)"
+    },
+    {
+      "number": 1218,
+      "kural_transliteration": "Thunjunggaal tholmaelar aagi vizhikkunggaal\nNenjaththar aavar viraindhu.",
+      "translation": "Thoongumbodhu thol mela iruppaar; kanna thurakkumbodhu vegama en nenjukkulla poiduvaar.",
+      "meaning": "Kanavulayum nanavulayum avar ennai vittu oru nodi kooda veliya pogama irukkaar.",
+      "adhigaram": "Kanavunilai Uraitthal (Kanavil Kaandhal)"
+    },
+    {
+      "number": 1219,
+      "kural_transliteration": "Nanavinaal nalkaarai novar kanavinaal\nKaadhalark kaanaa thavar.",
+      "translation": "Kanavilayum kaadhalarai paakkaadhavanga, nanavila anbu kaattaadha kaadhalarai nondhukkuvaanga.",
+      "meaning": "Kanavu kooda aarudhal tharaama ponaa, pirivu thuyaram innum kashtama theriyum.",
+      "adhigaram": "Kanavunilai Uraitthal (Kanavil Kaandhal)"
+    },
+    {
+      "number": 1220,
+      "kural_transliteration": "Nanavinaal namneeththaar enbar kanavinaal\nKaanaarkol ivvoo ravar.",
+      "translation": "Nanavila ennai vittu pirinjittaaru nu ooravanga solluraanga; avanga kanavila avarai paakkuradhillaiyaa?",
+      "meaning": "Kanavila enga serkkai thodarudhu nu puriyama ooravanga thappaa pesuraanga nu solluraa.",
+      "adhigaram": "Kanavunilai Uraitthal (Kanavil Kaandhal)"
+    },
+    {
+      "number": 1221,
+      "kural_transliteration": "Maalaiyo allai manandhaar uyirunnum\nVaelainee vaazhi pozhudhu.",
+      "translation": "Maalai nerame, nee saadhaarana maalaai illa; pirinju irukkura pengaloda uyirai edukkura kaalama irukke!",
+      "meaning": "Velicham mangura maalai neram, kaadhal pirivil irukkura manasuku miga kodiyadha maaridudhu.",
+      "adhigaram": "Pozhudhukandu Irangal (Maalai Thuyaram)"
+    },
+    {
+      "number": 1222,
+      "kural_transliteration": "Pungannai vaazhi marulmaalai emgaelpol\nVanganna thonin thunai.",
+      "translation": "Mayangura maalaiye, neeyum enna maadhiri kashtappaduriyaa? Un thunaiyum en kaadhalar pola kal manasaa?",
+      "meaning": "Malarndha vaanam mangi sogama theriyuradhai paathu, maalaiyai than sogathuku thunaiya pesuraa.",
+      "adhigaram": "Pozhudhukandu Irangal (Maalai Thuyaram)"
+    },
+    {
+      "number": 1223,
+      "kural_transliteration": "Paniarumbip paidhalkol maalai thuniarumbith\nThunbam valara varum.",
+      "translation": "Pani vilundhu mangalaaga varra maalai neram, en manasula thuyarathai innum valarkka varudhu.",
+      "meaning": "Kulirndha kaathum mangiya velichamum, pirinju irukkura yekkathai innum adhigamaakkudhu.",
+      "adhigaram": "Pozhudhukandu Irangal (Maalai Thuyaram)"
+    },
+    {
+      "number": 1224,
+      "kural_transliteration": "Kaadhalar ilvazhi maalai kolaikkalaththu\nAedhilar pola varum.",
+      "translation": "Kaadhalar illaadha ippo, kolai kalathula edhiri varra maadhiri maalai neram ennai thedi varudhu.",
+      "meaning": "Avar thunai illaadha maalai neram, oru bayangara edhiri maadhiri manasai mirattudhu.",
+      "adhigaram": "Pozhudhukandu Irangal (Maalai Thuyaram)"
+    },
+    {
+      "number": 1225,
+      "kural_transliteration": "Kaalaikkuch seythananru engol evangolyaan\nMaalaikkuch seytha pagai?",
+      "translation": "Kaalai nerathuku naan enna nalladhu senjen? Ennai ipdi kashtappaduthura maalai nerathuku enna theemai senjen?",
+      "meaning": "Kaalaiyil aarudhal thara pozhudhu, maalaiyil yen ipdi pagai kaattudhu nu vedhanaiyoda kekkiraa.",
+      "adhigaram": "Pozhudhukandu Irangal (Maalai Thuyaram)"
+    },
+    {
+      "number": 1226,
+      "kural_transliteration": "Maalainoy seythal manandhaar agalaadha\nKaalai arindha thilaen.",
+      "translation": "Avar en pakkathila irundha kaalathula, maalai neram ipdi valikkum nu enakku theriyave theriyadhu.",
+      "meaning": "Kaadhalar kooda irukkurappo azhaga therinja maalai, avar illaadhappo valiyai kaattudhu.",
+      "adhigaram": "Pozhudhukandu Irangal (Maalai Thuyaram)"
+    },
+    {
+      "number": 1227,
+      "kural_transliteration": "Kaalai arumbip pagalellaam podhaagi\nMaalai malarumin noy.",
+      "translation": "Indha kaadhal noi kaalaiyil arumbaaga thondri, pagal muzhukka valarndhu, maalaiyil muzhu poo aaga malarudhu.",
+      "meaning": "Oru naal muzhukka konjam konjama koodura yekkam, maalaiyil ucharamaaga vedhanai tharudhu.",
+      "adhigaram": "Pozhudhukandu Irangal (Maalai Thuyaram)"
+    },
+    {
+      "number": 1228,
+      "kural_transliteration": "Azhalpolum maalaikkuth thoodhaagi aayan\nKuzhalpolum kollum padai.",
+      "translation": "Aayan oodhuradhu pullaanguzhal, neruppu maadhiri sudura maalai nerathuku thoodhaaga vandhu ennai kolra aayudhama irukku.",
+      "meaning": "Iniya isaiyaaga irukka vendiya kuzhal osai kooda, pirivu nerathila manasai kuththura vali tharudhu.",
+      "adhigaram": "Pozhudhukandu Irangal (Maalai Thuyaram)"
+    },
+    {
+      "number": 1229,
+      "kural_transliteration": "Padhimarundu paidhal uzhakkum madhimarundu\nMaalai padartharum pozhthu.",
+      "translation": "Arivu mayangura maadhiri maalai paravumbodhu, indha oor muzhukkum enna maadhiri thuyarappadudhu.",
+      "meaning": "Than sogathala paarvaikku theriyura oor ellame mayangi sogama irukkura maadhiri thonudhu.",
+      "adhigaram": "Pozhudhukandu Irangal (Maalai Thuyaram)"
+    },
+    {
+      "number": 1230,
+      "kural_transliteration": "Porulmaalai yaalarai ulli marulmaalai\nMaayumen maayaa uyir.",
+      "translation": "Porul theda pirinju ponavarai nenachu, irundhum illaadha en uyir indha maalaiyil vaadudhu.",
+      "meaning": "Kaadhalar velinaattu payanam ponadhoda ninaivu, maalai nerathila uyirai romba balaveena paduthudhu.",
+      "adhigaram": "Pozhudhukandu Irangal (Maalai Thuyaram)"
+    },
+    {
+      "number": 1231,
+      "kural_transliteration": "Sirumai namakkozhiyach saedchenraar ulli\nNarumalar naanina kan.",
+      "translation": "Thuyarathai enkitta vittuttu thoorama ponavarai nenachu azhudhadhaala, en kangal azhagu pochu, malargala paathu vetkappadudhu.",
+      "meaning": "Oli veesina kangal, azhaga azhudhu vaadi poittu poovukku eedaga illaama poiduchu.",
+      "adhigaram": "Uruppunalan Azhithal (Azhagu Vaadudhal)"
+    },
+    {
+      "number": 1232,
+      "kural_transliteration": "Nayandhavar nalkaamai solluva polum\nPasandhu panivaarum kan.",
+      "translation": "Pasalai pidichu kanneer vadikkura en kangal, en kaadhalar anbu kaattaadhadha veliya sollura maadhiri irukku.",
+      "meaning": "Naan edhuvum pesalainalum, en kangaloda kanneer avar pirivai oorukku solludhu.",
+      "adhigaram": "Uruppunalan Azhithal (Azhagu Vaadudhal)"
+    },
+    {
+      "number": 1233,
+      "kural_transliteration": "Thanandhamai saala arivippa polum\nManandhanaal veenggiya thol.",
+      "translation": "Serndhu irundha naalila malarndhu irundha en tholgal, ippo ilachu avar pirivai velipadaiyaaga solludhu.",
+      "meaning": "Udambila yerpattirukkura maatrame, avar illaadha thanimaiyai nalla kaattikodukkudhu.",
+      "adhigaram": "Uruppunalan Azhithal (Azhagu Vaadudhal)"
+    },
+    {
+      "number": 1234,
+      "kural_transliteration": "Panaineenggip paindhodi sorum thunaineenggith\nTholkavin vaadiya thol.",
+      "translation": "Thunai illaama pazhaya azhagu vaadina tholgal, ilachu poi valaiyalgal kooda kazhandu vizha seiyyudhu.",
+      "meaning": "Manasoda yekkam udambai balaveena padutha, kaiyila potta valaiyalgal kooda nillala.",
+      "adhigaram": "Uruppunalan Azhithal (Azhagu Vaadudhal)"
+    },
+    {
+      "number": 1235,
+      "kural_transliteration": "Kodiyaar kodumai uraikkum thodiyodu\nTholkavin vaadiya thol.",
+      "translation": "Valaiyal kazhandhu azhagu poina tholgal, en sogathai unaraadha kodiyavaroda kodumaiyai veliya solludhu.",
+      "meaning": "Sogathoda adaiyaalamaga irukkura tholgal, kaadhalar pirivoda vedhanaiyai pesura maadhiri irukku.",
+      "adhigaram": "Uruppunalan Azhithal (Azhagu Vaadudhal)"
+    },
+    {
+      "number": 1236,
+      "kural_transliteration": "Thodiyodu tholnegizha noval avaraik\nKodiyar enakkooral nondhu.",
+      "translation": "Valaiyal kazhandhu thol ilachadhaala, paarkkuravanga avarai kodiyavar nu solluradha kettu manasu nogudhu.",
+      "meaning": "Than udal vaadinadha vida, kaadhalarai matravanga kurai solluradhu dhaan avalukku adhigama valikkudhu.",
+      "adhigaram": "Uruppunalan Azhithal (Azhagu Vaadudhal)"
+    },
+    {
+      "number": 1237,
+      "kural_transliteration": "Paadu perudhiyo nenjae kodiyaarkken\nVaadudhot poosal uraiththu.",
+      "translation": "En manase, en vaadina tholgaloda kavalaiyai andha kaadhalarkitta solli adhula perumai adaiviyaa?",
+      "meaning": "Manasukkulla solli pulambura vishayathaala avar manasu maaruma nu kelvi kekkiraa.",
+      "adhigaram": "Uruppunalan Azhithal (Azhagu Vaadudhal)"
+    },
+    {
+      "number": 1238,
+      "kural_transliteration": "Muyanggiya kaigalai ookkap pasandhadhu\nPaindhodip paedhai nudhal.",
+      "translation": "Anaicha kaigal konjam thalarndha udane, valaiyal potta avaloda netriyila pasalai niram vandhuduchu.",
+      "meaning": "Chinna pirivu kooda thaanga mudiyadha menmaiyana anbu aval mugathula velippadudhu.",
+      "adhigaram": "Uruppunalan Azhithal (Azhagu Vaadudhal)"
+    },
+    {
+      "number": 1239,
+      "kural_transliteration": "Muyakkidaith thanvali pozhap pasapputra\nPaedhai perumazhaik kan.",
+      "translation": "Anaippuku naduvula kulirndha kaathu vandhadhukke, mazhai maadhiri periya kangalila pasalai vandhuduchu.",
+      "meaning": "Nerukkathila oru chinna thadai vandhaalum manasu bayandhu vedhanai padugiradhu.",
+      "adhigaram": "Uruppunalan Azhithal (Azhagu Vaadudhal)"
+    },
+    {
+      "number": 1240,
+      "kural_transliteration": "Kannin pasappo paruvaral eythinrae\nOnnudhal seythadhu kandu.",
+      "translation": "Avaloda oli veesum netriyila pasalai vandhadha paathu, aval kangaloda pasalaiyum thuyarappattuduchu.",
+      "meaning": "Mugham muzhukka sogam paravina nilaimaiyai paathu kangalum kalangi pogudhu.",
+      "adhigaram": "Uruppunalan Azhithal (Azhagu Vaadudhal)"
+    },
+    {
+      "number": 1241,
+      "kural_transliteration": "Ninaiththonru sollaayo nenjae enaiththonrum\nEvvanoy theerkkum marundhu.",
+      "translation": "En manase, indha thuyara noiyai theerkkura marundhu yedhaavadhu oru vazhiyai nenachu sollu.",
+      "meaning": "Valikku mudivu theriyama, than manasukkittaye oru aarudhal thedugiraa.",
+      "adhigaram": "Nenjodu Kilatthal (Manathodu Pesudhal)"
+    },
+    {
+      "number": 1242,
+      "kural_transliteration": "Kaadhal avarilar aaganee novadhu\nPaedhaimai vaazhiyen nenju.",
+      "translation": "En manase, avarukku nammela kaadhal illaama irukka, nee mattum nenachu varundhuradhu un arivillaimai.",
+      "meaning": "Thaaney thannai samadhaanappadutha muyarchi panninaalum, manasu ketkaama yengudhu.",
+      "adhigaram": "Nenjodu Kilatthal (Manathodu Pesudhal)"
+    },
+    {
+      "number": 1243,
+      "kural_transliteration": "Irundhulli enbaridhal nenjae parindhullal\nPaidhalnoy seythaarkan il.",
+      "translation": "Ennoda irundhu avarai nenachu varundhuradhu yen manase? Indha valiyai koduthavarkitta anboda nenaikkura gunam illai.",
+      "meaning": "Kavanikkadhavarukkaaga thannai varuthikkolla vendam nu budhi solludhu.",
+      "adhigaram": "Nenjodu Kilatthal (Manathodu Pesudhal)"
+    },
+    {
+      "number": 1244,
+      "kural_transliteration": "Kannum kolachchaeri nenjae ivaiyennaith\nThinnum avarkkaanal utru.",
+      "translation": "Avarkitta pogumbodhu en kangalaiyum koottittu po manase; avarai paakkanum nu iva ennai thinna paarkkudhu.",
+      "meaning": "Manasu avarai thedi poguradhu pola, kangalum avarai paakka romba thudikkudhu.",
+      "adhigaram": "Nenjodu Kilatthal (Manathodu Pesudhal)"
+    },
+    {
+      "number": 1245,
+      "kural_transliteration": "Setraar enakkai vidalundo nenjaeyaam\nUtraal uraaa thavar.",
+      "translation": "Naam thedinaalum nammai thedaadhavar nammai veruthuttaar nu nenachu kai vida mudiyuma manase?",
+      "meaning": "Avar vilagi irundhaalum, unmai anbulla manasala avarai odhukka mudiyala.",
+      "adhigaram": "Nenjodu Kilatthal (Manathodu Pesudhal)"
+    },
+    {
+      "number": 1246,
+      "kural_transliteration": "Kalandhunarththum kaadhalark kandaar pulandhunaraay\nPoykkaayvu kaaythien nenju.",
+      "translation": "Oodal samadhaanam seira kaadhalarai paathadhum, nee sandai podaama poi koabam mattum kaatture en manase.",
+      "meaning": "Unmai koabam irukkala; avar vandhadhum anbe vellum nu solluraa.",
+      "adhigaram": "Nenjodu Kilatthal (Manathodu Pesudhal)"
+    },
+    {
+      "number": 1247,
+      "kural_transliteration": "Kaamam viduonro naanvidu nannenjae\nYaano poraeniv virandu.",
+      "translation": "Nalla manase, onnu kaadhalai vidu; illana naanathai vidu; indha rendaiyum ennala thaanga mudiyala.",
+      "meaning": "Aasaiyum adakkamum rendum onna pootti vekka mudiyama manasu thavikkudhu.",
+      "adhigaram": "Nenjodu Kilatthal (Manathodu Pesudhal)"
+    },
+    {
+      "number": 1248,
+      "kural_transliteration": "Parindhavar nalkaarenru aenggip pirindhavar\nPinjelvaay paedhaien nenju.",
+      "translation": "Avar vandhu anbu kaattala nu aengittu, pirinju ponavar pinnaadiye pogure en pedhai manase!",
+      "meaning": "Kashtam therinjum kooda, avaroda ninaiva vittu poga mudiyadha manasa sellama thittugiraa.",
+      "adhigaram": "Nenjodu Kilatthal (Manathodu Pesudhal)"
+    },
+    {
+      "number": 1249,
+      "kural_transliteration": "Ullaththaar kaadha lavaraal ullinee\nYaaruzhaich saeriyen nenju.",
+      "translation": "Kaadhalar un manasukkullaye irukkurappo, avarai nenachu nee yaarkitta thedi pogure en manase?",
+      "meaning": "Veliyila thedura sandhoshathuku moolam un ul manasukkullaye irukku nu solluraa.",
+      "adhigaram": "Nenjodu Kilatthal (Manathodu Pesudhal)"
+    },
+    {
+      "number": 1250,
+      "kural_transliteration": "Thunnaath thurandhaarai nenjaththu udaiyaemaa\nInnum izhaththum kavin.",
+      "translation": "Serndhu irukkaama kai vittu ponavarai manasula vachirukkuradhaala, innum ilachu azhagai izhakkiren.",
+      "meaning": "Avarai marakka mudiyadha pidivadham, udambaiyum azhagaiyum kuraikudhu.",
+      "adhigaram": "Nenjodu Kilatthal (Manathodu Pesudhal)"
+    },
+    {
+      "number": 1251,
+      "kural_transliteration": "Kaamak kanichchi udaikkum niraiyennum\nNaanuththaazh veezhththa kadhavu.",
+      "translation": "Naanam ennum thaazhppaal potta adakkam ennum kadhavai, kaadhal ennum kodali udaichu vittududhu.",
+      "meaning": "Evvalavu kattuppaadaga irukka muyarchi panninaalum, aazhamaana kaadhal ellaa thadaiyaiyum udachudum.",
+      "adhigaram": "Niraiyazhithal (Adakkam Thalarudhal)"
+    },
+    {
+      "number": 1252,
+      "kural_transliteration": "Kaamam enavonro kanninren nenjaththai\nYaamaththum aalum thozhil.",
+      "translation": "Kaadhal nu sollura onnuku irakkam illai; nalliravilum en manasai velaikku vachu aatchi seiyyudhu.",
+      "meaning": "Neram kaalam paakkama, manasoda muzhu kattuppaattai kaadhal than kaiyil eduthukkudhu.",
+      "adhigaram": "Niraiyazhithal (Adakkam Thalarudhal)"
+    },
+    {
+      "number": 1253,
+      "kural_transliteration": "Maraippaenman kaamaththai yaano kurippinrith\nThummalpol thonri vidum.",
+      "translation": "Naan kaadhalai ulla maraikka paakkiren; aana adhu ennai kekkaama thummal maadhiri veliya vandhududhu.",
+      "meaning": "Adakki vekka muyarchi pannaalum, unmaiyana kaadhal oru neram thaana velipadudhu.",
+      "adhigaram": "Niraiyazhithal (Adakkam Thalarudhal)"
+    },
+    {
+      "number": 1254,
+      "kural_transliteration": "Niraiyudaiyaen enbaenman yaanoen kaamam\nMaraiyirandhu manru padum.",
+      "translation": "Adakkam ullaval nu nenachirundhen; aana en kaadhal ragasiyathai kadandhu oor sabaiyila velippadudhu.",
+      "meaning": "Ulla irukkura thudippu migundha piragu, velipadai nadaiyila adhu maara mudiyama theriyudhu.",
+      "adhigaram": "Niraiyazhithal (Adakkam Thalarudhal)"
+    },
+    {
+      "number": 1255,
+      "kural_transliteration": "Setraarpin sellaap perundhagaimai kaamanoy\nUtraar arivadhonru anru.",
+      "translation": "Veruthu ponavar pinnaadi pogaama maanamoda nirkura perumai, kaadhal noi vandhavangalukku theriyaadhu.",
+      "meaning": "Suya maanam pesura budhi, unmai kaadhal thuyarathuku munnadi velai seiyyadhu.",
+      "adhigaram": "Niraiyazhithal (Adakkam Thalarudhal)"
+    },
+    {
+      "number": 1256,
+      "kural_transliteration": "Setravar pinjaeral vaendi aliththaro\nEtrennai utra thuyar.",
+      "translation": "Veruthu ponavar pinnaadiye poga aasaipadugira indha kaadhal noi enna madhiriyana kodumai!",
+      "meaning": "Maanathai kooda marakka vecha kaadhalin vegathai nenachu aacharyappadugiraa.",
+      "adhigaram": "Niraiyazhithal (Adakkam Thalarudhal)"
+    },
+    {
+      "number": 1257,
+      "kural_transliteration": "Naanena onro ariyalam kaamaththaal\nPaeniyaar pedpa seyin.",
+      "translation": "Naam virumbura kaadhalar namakku pidichadha senjaa, naanam nu oru gunam irukkuradhe theriyaama poidum.",
+      "meaning": "Iru pakkamum anbu purinjukitta, thayakkamum vetkamum thaana marainjudum.",
+      "adhigaram": "Niraiyazhithal (Adakkam Thalarudhal)"
+    },
+    {
+      "number": 1258,
+      "kural_transliteration": "Panmaayak kalvan panimozhi anronam\nPenmai udaikkum padai.",
+      "translation": "Pala maayangal therinja kaadhalaroda panivaana vaarthai dhaan, namma penmai kottaiyai udaikkura padai.",
+      "meaning": "Avaroda mellia anbu pechu, endha oru kattuppaattaiyum azhaga thakarththu pogum.",
+      "adhigaram": "Niraiyazhithal (Adakkam Thalarudhal)"
+    },
+    {
+      "number": 1259,
+      "kural_transliteration": "Pulappal enachchenraen pullinaen nenjam\nKalaththal uruvadhu kandu.",
+      "translation": "Oodalaam nu nenachu ponen; aana en manasu avarodan serudhadha paathu kattippidichitten.",
+      "meaning": "Sandai poda ponaalum, avaroda mugam paathadhum manasu karainju anbu jeichududhu.",
+      "adhigaram": "Niraiyazhithal (Adakkam Thalarudhal)"
+    },
+    {
+      "number": 1260,
+      "kural_transliteration": "Ninandheeyil ittanna nenjinaarkku undo\nPunarndhoodi nirpaem enal.",
+      "translation": "Neruppula potta kozhuppu maadhiri urugura manasukku, serndha piragu oodi nirkura sakthi irukkuma?",
+      "meaning": "Kaadhalar munnadi urugura manasala romba neram koabam vachukka mudiyadhu.",
+      "adhigaram": "Niraiyazhithal (Adakkam Thalarudhal)"
+    },
+    {
+      "number": 1261,
+      "kural_transliteration": "Vaalatrup purkenra kannum avarchenra\nNaalotrith thaeyndha viral.",
+      "translation": "Avar varra vazhiyai paathu paathu kangal oli pochu; avar pona naalai enni enni viralgal theinjuduchu.",
+      "meaning": "Neenda kaathiruppu kangalulayum viralgalulayum than adaiyaalathai vittu poirukku.",
+      "adhigaram": "Avarvayin Vidhumbal (Varugaikkaaga Aengudhal)"
+    },
+    {
+      "number": 1262,
+      "kural_transliteration": "Ilanggizhaay inru marappinen tholmael\nKalanggazhiyum kaarigai neeththu.",
+      "translation": "Thozhi, avar pirivaal kashtappadura innakkum avarai marandhaa, azhagu poyi valaiyalgal kazhandu vizhum.",
+      "meaning": "Vedhanai irundhaalum avar ninaive dhaan manasukku balamaga irukku.",
+      "adhigaram": "Avarvayin Vidhumbal (Varugaikkaaga Aengudhal)"
+    },
+    {
+      "number": 1263,
+      "kural_transliteration": "Urannasaii ullam thunaiyaagach senraar\nVaralnasaii innum ulaen.",
+      "translation": "Vetriyai virumbi urudhiya thunaiya vachu velinaadu ponavar, thirumbi varuvadhai paakkave naan uyiroda irukken.",
+      "meaning": "Avar meendum varuvaaru nu oru nambikkai dhaan vaazhkkaiyai innum oduthudhu.",
+      "adhigaram": "Avarvayin Vidhumbal (Varugaikkaaga Aengudhal)"
+    },
+    {
+      "number": 1264,
+      "kural_transliteration": "Koodiya kaamam pirindhaar varavullik\nKodugo taerumen nenju.",
+      "translation": "Munnadi serndha kaadhalai nenachu, pirinju ponavar varugaiyai paakka en manasu marakilaiyila kooda yerudhu.",
+      "meaning": "Varra vazhiyai mudhalil paakkanum nu manasu aavalaal thavikkudhu.",
+      "adhigaram": "Avarvayin Vidhumbal (Varugaikkaaga Aengudhal)"
+    },
+    {
+      "number": 1265,
+      "kural_transliteration": "Kaangaman konganaik kannaarak kandabin\nNeenggumen mendhol pasappu.",
+      "translation": "En kaadhalarai kannaara paakkattum; paatha udane en menmaiyana tholila irukkura pasalai thaana poidum.",
+      "meaning": "Avaroda oru paarvaiye pirivu kodutha ellaa vedhanaiyaiyum odane theerthudum.",
+      "adhigaram": "Avarvayin Vidhumbal (Varugaikkaaga Aengudhal)"
+    },
+    {
+      "number": 1266,
+      "kural_transliteration": "Varugaman kongan orunaal paruguvan\nPaidhalnoy ellaam keda.",
+      "translation": "En kaadhalar oru naal enkitta varuvaaraaga; vandha piragu en thuyara noi ellaam poga anubavippen.",
+      "meaning": "Orunaal nerukkam podhum, kaathirundha ellaa sogathaiyum marakka vaikka.",
+      "adhigaram": "Avarvayin Vidhumbal (Varugaikkaaga Aengudhal)"
+    },
+    {
+      "number": 1267,
+      "kural_transliteration": "Pulappaengol pulluvaen kollo kalappaengol\nKananna kaelir viran.",
+      "translation": "En kan pona kaadhalar vandhaa, naan ooduvenaa, kattippidippenaa, illai serndhu magizhvenaa?",
+      "meaning": "Avar varugaiyai nenachale sandai poduradha illai anbu kaatturadha nu manasu inbama kuzhambudhu.",
+      "adhigaram": "Avarvayin Vidhumbal (Varugaikkaaga Aengudhal)"
+    },
+    {
+      "number": 1268,
+      "kural_transliteration": "Vinaigalandhu venreega vaendhan manaigalandhu\nMaalai ayarkam virundhu.",
+      "translation": "Arasar indha porula vegama vetri perattum; adha mudichuttu manaiviyoda irundhu maalai virundhu kondaaduvom.",
+      "meaning": "Payanathula irukkura kaadhalanum veetuku thirumbi seruradhaiye aasaiya nenachu paarkiraan.",
+      "adhigaram": "Avarvayin Vidhumbal (Varugaikkaaga Aengudhal)"
+    },
+    {
+      "number": 1269,
+      "kural_transliteration": "Orunaal ezhunaalpol sellumjaen senraar\nVarunaalvaiththu aenggu pavarkku.",
+      "translation": "Thoorama pona kaadhalar thirumbi varra naalai nenachu yengura pengalukku, oru naal yezhu naal maadhiri kazhiyum.",
+      "meaning": "Kaathirukkumbodhu neram pogave maattengudhu; ovvoru naalum oru vaaram pola neeludhu.",
+      "adhigaram": "Avarvayin Vidhumbal (Varugaikkaaga Aengudhal)"
+    },
+    {
+      "number": 1270,
+      "kural_transliteration": "Perinennaam petrakkaal ennaam urinennaam\nUllam udaindhukkak kaal.",
+      "translation": "Thuyaram thaangama manasu odainju ponadhukku apram, meendum kidaichaa enna, serndhaa enna?",
+      "meaning": "Manasu muzhusa sornthu pogaama irukkurappove serkkai nadakkuradhu dhaan unmai magizhchi.",
+      "adhigaram": "Avarvayin Vidhumbal (Varugaikkaaga Aengudhal)"
+    },
+    {
+      "number": 1271,
+      "kural_transliteration": "Karappinung kaiyigan thollaanin ungan\nUraikkal uruvadhon rundu.",
+      "translation": "Nee sollaama marachaalum, unna meeri un mai potta kangal enakku oru seidhi solla ninaikkudhu.",
+      "meaning": "Vaai sollala naalum kangaloda bhavangalaala unmai unarvu odane therinjidudhu.",
+      "adhigaram": "Kuripparivurutthal (Ullak Kurippai Unarthudhal)"
+    },
+    {
+      "number": 1272,
+      "kural_transliteration": "Kanniraindha kaarigaik kaambaerthot paedhaikkup\nPenniraindha neermai peridhu.",
+      "translation": "Azhagiya kangalum moongil tholum konda en kaadhalikku, penmai niraivu adhigama irukku.",
+      "meaning": "Avaloda ovvoru asaiyilum anbum adakkamum niranju azhaga velippadudhu.",
+      "adhigaram": "Kuripparivurutthal (Ullak Kurippai Unarthudhal)"
+    },
+    {
+      "number": 1273,
+      "kural_transliteration": "Maniyil thigazhtharu noolpol madandhai\nAniyil thigazhvadhonru undu.",
+      "translation": "Maniyila korthirukkura noolu maadhiri, aval azhagukulla oru ragasiya kurippu theriyudhu.",
+      "meaning": "Velipadaiyaana azhaguku ulla irukkura menmaiyana kaadhal ennam mugathila jolikkudhu.",
+      "adhigaram": "Kuripparivurutthal (Ullak Kurippai Unarthudhal)"
+    },
+    {
+      "number": 1274,
+      "kural_transliteration": "Mugaimokkul ulladhu naatrambol paedhai\nNagaimokkul ulladhon rundu.",
+      "translation": "Mottu viriyumbodhu adangi irukkura manam maadhiri, aval punnagaiyila oru ragasiya seidhi irukku.",
+      "meaning": "Chinna sirippukulla maraivaaga irukkura anbu unarvugalai avan nalla unargiraan.",
+      "adhigaram": "Kuripparivurutthal (Ullak Kurippai Unarthudhal)"
+    },
+    {
+      "number": 1275,
+      "kural_transliteration": "Seridhodi seythirandha kallam urudhuyar\nTheerkkum marundhonru udaiththu.",
+      "translation": "Valaiyal anindha aval paathuttu pona ragasiya kurippu, en periya thuyarathai theerkkura marundha irukku.",
+      "meaning": "Oru chinna paarvai adaiyaalame manasula irukkura ellaa kavalaiyaiyum pokki vidudhu.",
+      "adhigaram": "Kuripparivurutthal (Ullak Kurippai Unarthudhal)"
+    },
+    {
+      "number": 1276,
+      "kural_transliteration": "Peridhaatrip pedpak kalaththal aridhaatri\nAnbinmai soozhva thudaiththu.",
+      "translation": "Romba anbu kaatti kooduradhu, apram pirinju kai vida pogura kurippaiyum ulla vachirukku.",
+      "meaning": "Aazhamaana nerukkathula kooda varapora pirivai unara vendiya bayam olinjirukku.",
+      "adhigaram": "Kuripparivurutthal (Ullak Kurippai Unarthudhal)"
+    },
+    {
+      "number": 1277,
+      "kural_transliteration": "Thannan thuraivan thanandhamai namminum\nMunnam unarndha valai.",
+      "translation": "En kaadhalar pirinju ponadha, enna vida munnadiye en valaiyalgal purinjikittu kazhandhuduchu!",
+      "meaning": "Manasu muzhusa unarura munnadiye, udalil irukkura sogam adhai kaattidudhu.",
+      "adhigaram": "Kuripparivurutthal (Ullak Kurippai Unarthudhal)"
+    },
+    {
+      "number": 1278,
+      "kural_transliteration": "Nerunatruch senraarem kaadhalar yaamum\nEzhunaalaem maeni pasandhu.",
+      "translation": "En kaadhalar nethu dhaan pirinju ponaar; aana en udambu pasalai adainju yezhu naal aanadhu maadhiri irukku.",
+      "meaning": "Oru naal pirive oru vaaram pola periya vedhanaiyai tharudhu.",
+      "adhigaram": "Kuripparivurutthal (Ullak Kurippai Unarthudhal)"
+    },
+    {
+      "number": 1279,
+      "kural_transliteration": "Thodinokki mendholum nokki adinokki\nAhdhaan tavalchey thadhu.",
+      "translation": "Valaiyalai paathu, tholai paathu, kaalgalai paathu aval senja kurippu, ennoda serndhu vara thayar nu dhaan!",
+      "meaning": "Vaai thurakkaama oru azhagiya seigaiyila than mudivai velippaduthinaa.",
+      "adhigaram": "Kuripparivurutthal (Ullak Kurippai Unarthudhal)"
+    },
+    {
+      "number": 1280,
+      "kural_transliteration": "Penninaal penmai udaiththenba kanninaal\nKaamanoy solli iravu.",
+      "translation": "Piriyama irukka vendi kannala kaadhal noiyai solluradhu, penmaikku melum azhagiya penmai.",
+      "meaning": "Vaarthaiyillaama oru anbu paarvaiyila than yekkathai solluradhu miga menmaiyana kaadhal.",
+      "adhigaram": "Kuripparivurutthal (Ullak Kurippai Unarthudhal)"
+    },
+    {
+      "number": 1281,
+      "kural_transliteration": "Ullak kaliththalum kaana magizhthalum\nKallukkil kaamaththir kundu.",
+      "translation": "Nenachale magizhchi, paathale sandhosham—indha rendu gunamum kallukku illa; kaadhalukku dhaan undu.",
+      "meaning": "Kaadhaloda bodhai, nerukkam illaadhappovum ninaivula magizhchiya kodukkum.",
+      "adhigaram": "Punarchchi Vidhumbal (Kooda Thuditthal)"
+    },
+    {
+      "number": 1282,
+      "kural_transliteration": "Thinaiththunaiyum oodaamai vaendum panaiththunaiyum\nKaamam niraiya varin.",
+      "translation": "Kaadhal panai alavu perusa varumbodhu, thinai alavu kooda oodal pannaama irukkanum.",
+      "meaning": "Periya anbu irukkura idathula chinna thavarukaga koabam kondu nerathai veenadikkakoodaadhu.",
+      "adhigaram": "Punarchchi Vidhumbal (Kooda Thuditthal)"
+    },
+    {
+      "number": 1283,
+      "kural_transliteration": "Paenaadhu pedpavae seyyinum konganaik\nKaanaa thamaiyala kan.",
+      "translation": "Ennai gavanikkaama than viruppapadi nadandhaalum, en kangal avarai paakkaama amaidhiyaagala.",
+      "meaning": "Avar meedhu china varutham irundhaalum, kaadhal kangal innum avaraiye thedudhu.",
+      "adhigaram": "Punarchchi Vidhumbal (Kooda Thuditthal)"
+    },
+    {
+      "number": 1284,
+      "kural_transliteration": "Oodarkan senraenman thozhi adhumarandhu\nKoodarkan senradhu en nenju.",
+      "translation": "Thozhi, avaroda ooda poren nu ponen; aana en manasu adhai marandhu kooda poiduchu.",
+      "meaning": "Koabathoda ponaalum, unmai anbu ulla irukkuradhaala samadhaanam dhaan vellum.",
+      "adhigaram": "Punarchchi Vidhumbal (Kooda Thuditthal)"
+    },
+    {
+      "number": 1285,
+      "kural_transliteration": "Ezhudhunggaal kolkaanaak kannaebol kongan\nPazhigaanaen kanda idaththu.",
+      "translation": "Mai podumbodhu kuchi kannuku theriyaadhadha pola, kaadhalarai paakkumbodhu avar thappu theriyuradhillai.",
+      "meaning": "Avar nerla vandhadhum, munnadi irundha ellaa kuraiyum manasu marandhududhu.",
+      "adhigaram": "Punarchchi Vidhumbal (Kooda Thuditthal)"
+    },
+    {
+      "number": 1286,
+      "kural_transliteration": "Kaanunggaal kaanaen thavaraaya kaanaakkaal\nKaanaen thavaral lavai.",
+      "translation": "Avarai paakkumbodhu thavarai paakkala; paakkaadhappo avar senja nalladhai paakkala.",
+      "meaning": "Nerla paatha anbu kannai marakkudhu; pirinju irundhaa thappu mattum perusa theriyudhu.",
+      "adhigaram": "Punarchchi Vidhumbal (Kooda Thuditthal)"
+    },
+    {
+      "number": 1287,
+      "kural_transliteration": "Uyththal arindhu punalpaay pavaraebol\nPoyththal arindhen pulandhu.",
+      "translation": "Vellam izhuthuttu pogum nu therinjum thannila paairavan maadhiri, nilladhu nu therinjum oodal seiradhu enna?",
+      "meaning": "Romba neram koabam nirkadhu nu therinjum sellama ooduradhu oru azhagiya vilaiyaattu.",
+      "adhigaram": "Punarchchi Vidhumbal (Kooda Thuditthal)"
+    },
+    {
+      "number": 1288,
+      "kural_transliteration": "Iliththakka innaa seyinum kaliththaarkkuk\nKallatrae kalvanin maarpu.",
+      "translation": "Thiruda, kashtam koduthaalum, kudichavangalukku innum pidikkura kallu maadhiri dhaan un maarbu.",
+      "meaning": "Enna varutham irundhaalum un anaippu tharum magizhchiyai manasala vida mudiyala.",
+      "adhigaram": "Punarchchi Vidhumbal (Kooda Thuditthal)"
+    },
+    {
+      "number": 1289,
+      "kural_transliteration": "Malarinum mellidhu kaamam silaradhan\nSevvi thalaippadu vaar.",
+      "translation": "Kaadhal poo vai vida menmaiyanadhu; adha purinjikittu nalla anubavikkura vanga sila per dhaan.",
+      "meaning": "Menmaiyaana anbu unarvugalai kavanamaga kaaiyaandaa dhaan adoda muzhu inimai kidaikkum.",
+      "adhigaram": "Punarchchi Vidhumbal (Kooda Thuditthal)"
+    },
+    {
+      "number": 1290,
+      "kural_transliteration": "Kannin thuniththae kalangginaal pulludhal\nEnninum thaanvidhup putru.",
+      "translation": "Kann paarvaiyila chinna oodal kondu, ennai vida vegama kattippidikka virumbi serndhuttaa.",
+      "meaning": "Avalidathula koabam romba neram irukkaadhu; anbu vegama vandhu azhaga serndhudum.",
+      "adhigaram": "Punarchchi Vidhumbal (Kooda Thuditthal)"
+    },
+    {
+      "number": 1291,
+      "kural_transliteration": "Avarnenju avarkkaadhal kandum evannenjae\nNeeemakku aagaa thadhu.",
+      "translation": "Manase, avaroda manasu avarukku thunaiya irukkuradha paathum, nee enakku thunaiya illaama irukkuradhu yen?",
+      "meaning": "Unmai nilaimaiyai paathum than pakkam nilladha manasa ketkiraa.",
+      "adhigaram": "Nenjodu Pulatthal (Manathodu Oodudhal)"
+    },
+    {
+      "number": 1292,
+      "kural_transliteration": "Uraaa thavarkkanda kannum avaraich\nSeraaarenach saeriyen nenju.",
+      "translation": "Nammela anbu illaadha kaadhalarai paathappovum, avar verukka maattaaru nu pogure en manase!",
+      "meaning": "Evvalavu thalai kuninjaalum, avar meedhu irukkura nambikkaiyai manasu vidala.",
+      "adhigaram": "Nenjodu Pulatthal (Manathodu Oodudhal)"
+    },
+    {
+      "number": 1293,
+      "kural_transliteration": "Kettaarkku nattaaril enbadho nenjaenee\nPettaanggu avarpin selal.",
+      "translation": "Thuyarathila azhinjavangalukku nanban illai nu nenachu, un viruppapadi avar pinnaadi poguriya manase?",
+      "meaning": "Thaniyana nilaimaiyil kooda avaraiye thedi pogura manasa kurumba thittugiraa.",
+      "adhigaram": "Nenjodu Pulatthal (Manathodu Oodudhal)"
+    },
+    {
+      "number": 1294,
+      "kural_transliteration": "Inianna ninnodu soozhvaaryaar nenjae\nThuniseythu thuvvaaykaan matru.",
+      "translation": "Oodal senju adoda inbathai anubavikka maatte; ini unnoda serndhu yaar yosippaanga manase?",
+      "meaning": "Vegama samadhaanamaagi pogura manasukkitta sellama salichikkiraa.",
+      "adhigaram": "Nenjodu Pulatthal (Manathodu Oodudhal)"
+    },
+    {
+      "number": 1295,
+      "kural_transliteration": "Peraaamai anjum perinbirivu anjum\nAraaa idumbaiththen nenju.",
+      "translation": "Kidaikkaadhappo kidaikkadho nu bayam; kidaicha pirinjudumo nu bayam—en manasukku theeraadha kashtam!",
+      "meaning": "Kaadhal irundha kavalaiyum koodave irukku; eppodhum oru chinna acham manasula odudhu.",
+      "adhigaram": "Nenjodu Pulatthal (Manathodu Oodudhal)"
+    },
+    {
+      "number": 1296,
+      "kural_transliteration": "Thaniyae irundhu ninaiththakkaal ennaith\nThiniya irundhadhen nenju.",
+      "translation": "Thaniya irundhu avar thavara nenachappo, en manase ennai thinna paakkura maadhiri thuyaram koduthuchu.",
+      "meaning": "Thanimaiyil pazhaya varutham ellaam perusa vandhu manasai romba nondu poga vekkudhu.",
+      "adhigaram": "Nenjodu Pulatthal (Manathodu Oodudhal)"
+    },
+    {
+      "number": 1297,
+      "kural_transliteration": "Naanum marandhaen avarmarak kallaaen\nMaanaa madanenjir pattu.",
+      "translation": "Avarai marakka mudiyadha en manasoda serndhu, marakka koodaadha naanathaiyum marandhitten.",
+      "meaning": "Aazhamaana ninaivu ellaa thayakkathaiyum thandi poiduchu.",
+      "adhigaram": "Nenjodu Pulatthal (Manathodu Oodudhal)"
+    },
+    {
+      "number": 1298,
+      "kural_transliteration": "Ellin ilivaamenru enni avarthiram\nUllum uyirkkaadhal nenju.",
+      "translation": "Pirinju ponavarai pazhichaa adhu izhivu nu nenachu, en manasu avaroda nalla gunangala dhaan ninaikkudhu.",
+      "meaning": "Varutham irundhaalum unmaiyana anbu avar peyarai kaappaathave paarkkum.",
+      "adhigaram": "Nenjodu Pulatthal (Manathodu Oodudhal)"
+    },
+    {
+      "number": 1299,
+      "kural_transliteration": "Thunbaththirku yaarae thunaiyaavaar thaamudaiya\nNenjan thunaiyal vazhi.",
+      "translation": "Thuyaram vandhappo thannoda manase thunaiya illana, vera yaar thunaiya varuvaanga?",
+      "meaning": "Ulla irukkura dhairiyam dhaan kashta nerathila unmaiyana thunai.",
+      "adhigaram": "Nenjodu Pulatthal (Manathodu Oodudhal)"
+    },
+    {
+      "number": 1300,
+      "kural_transliteration": "Thanjam thamarallar aedhilaar thaamudaiya\nNenjam thamaral vazhi.",
+      "translation": "Than manase sondhama illaadhappo, veliyil irukkuravanga anbillaama irukkuradhu aacharyam illai.",
+      "meaning": "Namma manase nammakku aadharava irundhaa dhaan ulagathai edhirkkalaam.",
+      "adhigaram": "Nenjodu Pulatthal (Manathodu Oodudhal)"
+    },
+    {
+      "number": 1301,
+      "kural_transliteration": "Pullaa thiraaap pulaththai avarurum\nAllalnoy kaangam siridhu.",
+      "translation": "Avar padura chinna kavalaiyai konjam paappom; adhukaaga kattippidikkaama konjam oodi iru.",
+      "meaning": "Chinna sellamaana oodal kaadhalaroda anbai innum alaga kaattum.",
+      "adhigaram": "Pulavi (Chinna Oodal)"
+    },
+    {
+      "number": 1302,
+      "kural_transliteration": "Uppamain thatraal pulavi adhusiridhu\nMikkatraal neela vidal.",
+      "translation": "Saappaattula alavoda irukkura uppu maadhiri oodal; adha neetti poguradhu uppu konjam adhigamaanadhu maadhiri.",
+      "meaning": "Alavoda oodinaa kaadhal ruchiya irukkum; adhigam neettichaa inimai kettudum.",
+      "adhigaram": "Pulavi (Chinna Oodal)"
+    },
+    {
+      "number": 1303,
+      "kural_transliteration": "Alandhaarai allalnoy seythatraal thammaip\nPulandhaaraip pullaa vidal.",
+      "translation": "Oodiyavanga kitta samadhaanam pesi anaikkaama viduradhu, valiyila irukkuravangala innum kashtappaduthura maadhiri.",
+      "meaning": "Sellama koabappadubavangala udane samadhaanappaduthuradhu dhaan unmai anbu.",
+      "adhigaram": "Pulavi (Chinna Oodal)"
+    },
+    {
+      "number": 1304,
+      "kural_transliteration": "Oodi yavarai unaraamai vaadiya\nValli mudhalarin thatru.",
+      "translation": "Oodiyavanga manasa thethaama irukkuradhu, yerkanave vaadina kodiyai adiyila aruthu vidura maadhiri.",
+      "meaning": "Chinna manakavalaiyai gavanikkaama vittaa, uravoda uyire vaadi poidum.",
+      "adhigaram": "Pulavi (Chinna Oodal)"
+    },
+    {
+      "number": 1305,
+      "kural_transliteration": "Nalaththagai nallavarkku aeer pulaththagai\nPooanna kannaar agaththu.",
+      "translation": "Nalla gunam konda aanukkum azhagu, poo kannazhagiyin sellamaana oodalai thaangi samadhaanam seiradhu.",
+      "meaning": "Kaadhaliyoda kurumbu oodalai rasikkura manasu dhaan anboda periya azhagu.",
+      "adhigaram": "Pulavi (Chinna Oodal)"
+    },
+    {
+      "number": 1306,
+      "kural_transliteration": "Thuniyum pulaviyum illaayin kaamam\nKaniyum karukkaayum atru.",
+      "translation": "Periya oodalum chinna oodalum illaatti, kaadhal romba pazhuthadhu illana kaai maadhiri ruchi illaama irukkum.",
+      "meaning": "Chinna sandaiyum samadhaanamum dhaan kaadhalai eppodhum pudhusa rusiyaa vachirukkum.",
+      "adhigaram": "Pulavi (Chinna Oodal)"
+    },
+    {
+      "number": 1307,
+      "kural_transliteration": "Oodalin undaanggor thunbam punarvadhu\nNeeduva thanru kol enru.",
+      "translation": "Serndhirukkura inbam ini neeladhono nu nenachalum, oodalula oru chinna thuyaram irukku.",
+      "meaning": "Vilaiyaattu oodal kulla kooda, anbu kurainjudumo nu chinna bayam odi pogudhu.",
+      "adhigaram": "Pulavi (Chinna Oodal)"
+    },
+    {
+      "number": 1308,
+      "kural_transliteration": "Nodhal evanmatru nondhaarenru ahdhariyum\nKaadhalar illaa vazhi.",
+      "translation": "Naam noguradha purinjikira kaadhalar illaadhappo, manasula varundhuradhala enna payan?",
+      "meaning": "Varutham kaatturadhu anbai purinjikkira oru manasukkitta dhaan arthamulla vishayam.",
+      "adhigaram": "Pulavi (Chinna Oodal)"
+    },
+    {
+      "number": 1309,
+      "kural_transliteration": "Neerum nizhaladhu inidhae pulaviyum\nVeezhunar kannae inidhu.",
+      "translation": "Thanni kooda nizhal pakkathila irundhaa dhaan inimai; oodalum anbu kaattura vanga kitta dhaan inbam.",
+      "meaning": "Unmai kaadhal irukkura idathula mattum dhaan oodal rasikkaramaari irukkum.",
+      "adhigaram": "Pulavi (Chinna Oodal)"
+    },
+    {
+      "number": 1310,
+      "kural_transliteration": "Oodal unangga viduvaarodu ennenjam\nKooduvaem enbadhu avaa.",
+      "translation": "Oodal kondu vaadumbodhu thethaama viduravar kitta kooda seranum nu manasu solradhu aasai dhaan.",
+      "meaning": "Chinna yemaatram irundhaalum, ulla irukkura kaadhal avaraiye meendum virumbudhu.",
+      "adhigaram": "Pulavi (Chinna Oodal)"
+    },
+    {
+      "number": 1311,
+      "kural_transliteration": "Penniyalaar ellaarum kannin podhuunbar\nNannaen paraththanin maarpu.",
+      "translation": "Pengal ellaarum un azhagai kannala podhuvaaga paathu rasikkuraanga; poda, naan un maarbai thoda maatten.",
+      "meaning": "Ellaarum unnai paakkuraanga nu sellama poraamai kaatti oodura azhagiya vaarthai.",
+      "adhigaram": "Pulavi Nunukkam (Oodalin Nunukkam)"
+    },
+    {
+      "number": 1312,
+      "kural_transliteration": "Oodi irundhaemaath thumminaar yaamdhammai\nNeeduvaazh kenbaak karindhu.",
+      "translation": "Oodi irundhappo, naan needu vaazhga nu solluven nu therinje avar thumminaaru!",
+      "meaning": "Sandai pottukittu irundhaalum, avar thummina udane aasirvaadham solra anbu maraiyala.",
+      "adhigaram": "Pulavi Nunukkam (Oodalin Nunukkam)"
+    },
+    {
+      "number": 1313,
+      "kural_transliteration": "Kottuppooch soodinum kaayum oruththiyaik\nKaattiya soodineer enru.",
+      "translation": "Marathila pootha poo vachaalum, yaarukko kaatta dhaan vachirukkinga nu koabappaduvaa.",
+      "meaning": "Chinna alangaaram pannaalum, adhai rasama kurumbu poraamaiyaaga maathuvaa.",
+      "adhigaram": "Pulavi Nunukkam (Oodalin Nunukkam)"
+    },
+    {
+      "number": 1314,
+      "kural_transliteration": "Yaarinum kaadhalam enraenaa oodinaal\nYaarinum yaarinum enru.",
+      "translation": "Yaarai vida naam kaadhal kondu irukkom nu sonnen; yaarai vida, yaarai vida nu kettu oodinaa!",
+      "meaning": "Pugazhndhu pesina vaarthaiyila kooda kurumba sandhegam pudichu oodura azhagiya tharunam.",
+      "adhigaram": "Pulavi Nunukkam (Oodalin Nunukkam)"
+    },
+    {
+      "number": 1315,
+      "kural_transliteration": "Immaip pirappil piriyalam enraenaak\nKannirai neerkon tanal.",
+      "translation": "Indha piraviyila piriyamaattom nu sonnen; adutha piraviyila piriyuvoma nu kannula thanni vachuttaa!",
+      "meaning": "Oru jenmam illa, ellaa jenmamum serndhu irukkanum nu aasaiyila azhura anbu.",
+      "adhigaram": "Pulavi Nunukkam (Oodalin Nunukkam)"
+    },
+    {
+      "number": 1316,
+      "kural_transliteration": "Ullinaen enraenmar renmarandheer enrennaip\nPullaal pulaththak kanal.",
+      "translation": "Unnai nenachen nu sonnen; apram yen munnadi marandheenga nu ennai anaikkaama oodinaa.",
+      "meaning": "Oru nodi kooda marakkaama manasula vachirukkanum nu sellama pidivadham pidikkiraa.",
+      "adhigaram": "Pulavi Nunukkam (Oodalin Nunukkam)"
+    },
+    {
+      "number": 1317,
+      "kural_transliteration": "Vazhuththinaal thumminaen aaga azhiththazhudhaal\nYaarullith thummineer enru.",
+      "translation": "Thummuna udane nooru varusham vaazhga nu sonna; odane yaar nenachu thummineenga nu azhudhaa!",
+      "meaning": "Thannai ariyaama vaazhthitu, adha nenachu kurumbu poraamaiyoda azhura kaadhal naadagam.",
+      "adhigaram": "Pulavi Nunukkam (Oodalin Nunukkam)"
+    },
+    {
+      "number": 1318,
+      "kural_transliteration": "Thummuch seruppa azhudhaal numarullal\nEmmai maraiththiro enru.",
+      "translation": "Oodaluku bayandhu thummalai adakkinen; unga sondhavanga nenaikkiradha maraikkiringala nu azhudhaa!",
+      "meaning": "Thummunaalum kuthram, adakkinaalum kuthram—ellathulayum sellama kaadhal vilaiyaattu.",
+      "adhigaram": "Pulavi Nunukkam (Oodalin Nunukkam)"
+    },
+    {
+      "number": 1319,
+      "kural_transliteration": "Thannai unarththinum kaayum pirarkkumneer\nInneerar aagudhir enru.",
+      "translation": "Oodal thetha samadhaanam pannaalum, vera pengal kittayum ipdi dhaan nadandhukkuveenga nu koabappaduvaa.",
+      "meaning": "Anbaaga pesura vithathaiye kooda kurumbu pechuku karanama eduthukkuvaa.",
+      "adhigaram": "Pulavi Nunukkam (Oodalin Nunukkam)"
+    },
+    {
+      "number": 1320,
+      "kural_transliteration": "Ninaiththirundhu nokkinum kaayum anaiththuneer\nYaarulli nokkineer enru.",
+      "translation": "Aval azhagai nenachu amaidhiya paathuttu irundhaalum, yaarai nenachu oppiduringa nu koabappaduvaa.",
+      "meaning": "Maunama rasikkuradhai kooda sellamaana kurumbu kelviya maathura kaadhal azhagu.",
+      "adhigaram": "Pulavi Nunukkam (Oodalin Nunukkam)"
+    },
+    {
+      "number": 1321,
+      "kural_transliteration": "Illai thavaravarkku aayinum oodudhal\nValladhu avaralikku maaru.",
+      "translation": "Avarkitta thappu edhuvum illa naalum, ooduradhu avar innum adhigama anbu kaatta vekkum.",
+      "meaning": "Chinna oodal kaadhalaroda gavanathaiyum paasathaiyum innum perusa valarkkum.",
+      "adhigaram": "Oodaluvagai (Oodalin Inbam)"
+    },
+    {
+      "number": 1322,
+      "kural_transliteration": "Oodalin thonrum sirudhuni nallali\nVaadinum paadu perum.",
+      "translation": "Oodalula varra chinna varutham, anbu konjam vaadinaalum kadaisiyila periya perumaiyai kodukkum.",
+      "meaning": "Sila neram odhungi iruppadhu, thirumbi serumbodhu anbai innum sirappa kaattum.",
+      "adhigaram": "Oodaluvagai (Oodalin Inbam)"
+    },
+    {
+      "number": 1323,
+      "kural_transliteration": "Pulaththalin puththaelnaadu undo nilaththodu\nNeeriyain thannaar agaththu.",
+      "translation": "Nilathoda thanni kalandhadhu maadhiri anbulla kaadhalar kitta ooduradha vida sorgam irukka?",
+      "meaning": "Romba nerungina iru manasuku naduvula nadakkura sellamaana oodal dhevaloga inbam maadhiri.",
+      "adhigaram": "Oodaluvagai (Oodalin Inbam)"
+    },
+    {
+      "number": 1324,
+      "kural_transliteration": "Pulli vidaaap pulaviyul thonrumen\nUllam udaikkum padai.",
+      "translation": "Kattippidichu vidaama irukkura kaaranamaana oodalukulla, en manasa udaikkura padai thondrudhu.",
+      "meaning": "Sandaiyila kooda piriyamudiyadha azhagiya nerukkam manasai urukki vittududhu.",
+      "adhigaram": "Oodaluvagai (Oodalin Inbam)"
+    },
+    {
+      "number": 1325,
+      "kural_transliteration": "Thavarilar aayinum thaamveezhvaar menrol\nAgaralin aanggon rudaiththu.",
+      "translation": "Thappu illaadhappovum oodalukaaga pidichavaloda menmaiyana tholai konjam vilagi irukkuradhula oru inbam irukku.",
+      "meaning": "Sila nodi idaivelikku piragu meendum anaikkuradhu innum adhigama inikkum.",
+      "adhigaram": "Oodaluvagai (Oodalin Inbam)"
+    },
+    {
+      "number": 1326,
+      "kural_transliteration": "Unalinum undadhu aralinidhu kaamam\nPunarthalin oodal inidhu.",
+      "translation": "Saappiduradha vida saappittadhu jeeranam aaguradhu inbam; kaadhalila seruradha vida ooduradhu inbam.",
+      "meaning": "Anubavichadhoda ruchiyai rasikkura maadhiri, oodal kaadhalin rasiya azhagai adhigamaakkudhu.",
+      "adhigaram": "Oodaluvagai (Oodalin Inbam)"
+    },
+    {
+      "number": 1327,
+      "kural_transliteration": "Oodalil thotravar venraar adhumannum\nKoodalir kaanap padum.",
+      "translation": "Oodalila thothavanga dhaan jeichavanga; andha unmai meendum koodi magizhumbodhu theriyum.",
+      "meaning": "Pidivadhathai vittu mudhalil irangi varravar dhaan anbula unmaiyaana vetriyai adaiyuraanga.",
+      "adhigaram": "Oodaluvagai (Oodalin Inbam)"
+    },
+    {
+      "number": 1328,
+      "kural_transliteration": "Oodip peruguvam kollo nudhalveyarppak\nKoodalil thonriya uppu.",
+      "translation": "Netri verkkura alavukku serkkaiyila varra inimaiyai, oodi irundhu meendum oru murai peruvomaa?",
+      "meaning": "Oodal mudinja piragu varra aazhamaana magizhchiyai innum innum anubavikka manasu yengudhu.",
+      "adhigaram": "Oodaluvagai (Oodalin Inbam)"
+    },
+    {
+      "number": 1329,
+      "kural_transliteration": "Ooduga manno oliyizhai yaamirappa\nNeeduga manno iraa.",
+      "translation": "En azhagiya kaadhali innum konjam oodattum; avalai samadhaanappadutha indha raathiri innum neendattum!",
+      "meaning": "Aval oodalai thethura andha anbaana nerame miga inbama irukkuradhaala iravu mudiya koodaadhu nu venduraan.",
+      "adhigaram": "Oodaluvagai (Oodalin Inbam)"
+    },
+    {
+      "number": 1330,
+      "kural_transliteration": "Oodudhal kaamaththirku inbam adharkinbam\nKoodi muyanggap perin.",
+      "translation": "Kaadhalukku inbam tharuvadhu oodal dhaan; oodal mudinju koodi kattippidichaa adhu oodalukke inbam!",
+      "meaning": "Sellamaana oodal kaadhalai rusiyaakkudhu; anbaana anaippu andha oodalukku muzhu artham tharudhu.",
+      "adhigaram": "Oodaluvagai (Oodalin Inbam)"
+    }
+  ]
+}

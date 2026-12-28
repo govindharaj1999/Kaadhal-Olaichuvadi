@@ -90,6 +90,7 @@ import com.example.data.TranslationStatus
 import com.example.share.KuralImageSharer
 import com.example.share.KuralShareTemplate
 import com.example.ui.AdminDashboardViewModel
+import com.example.ui.KaadhalAiViewModel
 import com.example.ui.KuralDetailUiState
 import com.example.ui.KuralTranslationActionState
 import com.example.ui.KuralViewModel
@@ -108,6 +109,7 @@ import com.example.ui.screens.AdminDashboardScreen
 import com.example.ui.screens.AdminTranslationManagerScreen
 import com.example.ui.screens.FavouritesScreen
 import com.example.ui.screens.HomeScreen
+import com.example.ui.screens.KaadhalAiScreen
 import com.example.ui.screens.KuralReaderScreen
 import com.example.ui.screens.OfficialWebsiteScreen
 import com.example.ui.screens.PrivacyPolicyScreen
@@ -128,6 +130,7 @@ private const val ROUTE_SETTINGS = "settings"
 private const val ROUTE_PRIVACY_POLICY = "privacy_policy"
 private const val ROUTE_ABOUT = "about"
 private const val ROUTE_OFFICIAL_WEBSITE = "official_website"
+private const val ROUTE_AI_CHAT = "ai_chat"
 private const val ROUTE_QR_CODE = "qr_code"
 private const val ROUTE_ADMIN_DASHBOARD = "admin_dashboard"
 private const val ROUTE_ADMIN_TRANSLATIONS = "admin_translations"
@@ -176,6 +179,9 @@ class MainActivity : ComponentActivity() {
                 )
             )
             val reflectionViewModel: ReflectionViewModel = viewModel()
+            val kaadhalAiViewModel: KaadhalAiViewModel = viewModel(
+                factory = KaadhalAiViewModel.Factory(application = application)
+            )
             val adminDashboardViewModel: AdminDashboardViewModel = viewModel(
                 factory = AdminDashboardViewModel.Factory(
                     repository = appContainer.adminAnalyticsRepository,
@@ -214,6 +220,7 @@ class MainActivity : ComponentActivity() {
                     KaadhalOlaichuvadiApp(
                         kuralViewModel = kuralViewModel,
                         reflectionViewModel = reflectionViewModel,
+                        kaadhalAiViewModel = kaadhalAiViewModel,
                         adminDashboardViewModel = adminDashboardViewModel,
                         qrCodeViewModel = qrCodeViewModel,
                         settingsViewModel = settingsViewModel,
@@ -242,6 +249,7 @@ private fun TopLevelTab.labelFor(strings: AppUiStrings): String = when (route) {
 private fun KaadhalOlaichuvadiApp(
     kuralViewModel: KuralViewModel,
     reflectionViewModel: ReflectionViewModel,
+    kaadhalAiViewModel: KaadhalAiViewModel,
     adminDashboardViewModel: AdminDashboardViewModel,
     qrCodeViewModel: QrCodeViewModel,
     settingsViewModel: SettingsViewModel,
@@ -601,6 +609,7 @@ private fun KaadhalOlaichuvadiApp(
                                 isLoadingDaily = isInitializing,
                                 onOpenSettings = { navController.navigate(ROUTE_SETTINGS) },
                                 onOpenWebsite = { navController.navigate(ROUTE_OFFICIAL_WEBSITE) },
+                                onOpenAiChat = { navController.navigate(ROUTE_AI_CHAT) },
                                 selectedLanguage = currentLanguage,
                                 dailyTranslationStatus = dailyKural?.let(translationStatusFor)
                                     ?: TranslationStatus.OriginalTamil
@@ -743,6 +752,31 @@ private fun KaadhalOlaichuvadiApp(
                         composable(ROUTE_OFFICIAL_WEBSITE) {
                             OfficialWebsiteScreen(
                                 onBack = { navController.popBackStack() }
+                            )
+                        }
+
+                        composable(ROUTE_AI_CHAT) {
+                            val aiChatState by kaadhalAiViewModel.uiState.collectAsStateWithLifecycle()
+                            KaadhalAiScreen(
+                                uiState = aiChatState,
+                                selectedLanguage = currentLanguage,
+                                onBack = { navController.popBackStack() },
+                                onInputChange = kaadhalAiViewModel::updateInput,
+                                onSend = { kaadhalAiViewModel.sendCurrentInput(currentLanguage) },
+                                onSendSuggestion = { prompt ->
+                                    kaadhalAiViewModel.sendSuggestedPrompt(prompt, currentLanguage)
+                                },
+                                onRetry = { kaadhalAiViewModel.retryLastMessage(currentLanguage) },
+                                onClearChat = kaadhalAiViewModel::clearChat,
+                                onAttachImage = kaadhalAiViewModel::attachImageFromUri,
+                                onRemoveAttachedImage = kaadhalAiViewModel::clearAttachedImage,
+                                onGenerateCard = { messageId ->
+                                    kaadhalAiViewModel.generateCardForMessage(messageId, currentLanguage)
+                                },
+                                onSaveCard = kaadhalAiViewModel::saveCardToGallery,
+                                onShareCard = { messageId ->
+                                    kaadhalAiViewModel.shareCard(messageId, currentLanguage)
+                                }
                             )
                         }
 

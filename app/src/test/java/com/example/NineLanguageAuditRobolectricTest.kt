@@ -189,12 +189,32 @@ class NineLanguageAuditRobolectricTest {
 
         nineLanguages.filter { it != AppLanguage.TAMIL }.forEach { lang ->
             val cov = repo.getTranslationCoverage(lang)
-            assertEquals("${lang.code} unexpected bundled Kaadhal count", 0, cov.originalKaadhalBundled)
-            assertEquals("${lang.code} unexpected bundled TV count", 0, cov.thiruvalluvarBundled)
-            assertTrue(
-                "${lang.code} must report NotAvailable without fabricated text",
-                repo.getTranslationStatus(lang, KuralCollection.ORIGINAL_KAADHAL.id, 1) is TranslationStatus.NotAvailable
-            )
+            val expectedBundledTv = when (lang) {
+                AppLanguage.ENGLISH,
+                AppLanguage.HINDI,
+                AppLanguage.TELUGU,
+                AppLanguage.MALAYALAM,
+                AppLanguage.KANNADA -> 250
+                else -> 0
+            }
+            val expectedBundledKaadhal = if (lang == AppLanguage.ENGLISH) 1 else 0
+            assertEquals("${lang.code} unexpected bundled Kaadhal count", expectedBundledKaadhal, cov.originalKaadhalBundled)
+            assertEquals("${lang.code} unexpected bundled TV count", expectedBundledTv, cov.thiruvalluvarBundled)
+            if (lang == AppLanguage.ENGLISH) {
+                assertTrue(
+                    "en Original Kaadhal Kural 1 should be Available from bundled asset",
+                    repo.getTranslationStatus(lang, KuralCollection.ORIGINAL_KAADHAL.id, 1) is TranslationStatus.Available
+                )
+                assertTrue(
+                    "en Original Kaadhal Kural 2 must report NotAvailable without fabricated text",
+                    repo.getTranslationStatus(lang, KuralCollection.ORIGINAL_KAADHAL.id, 2) is TranslationStatus.NotAvailable
+                )
+            } else {
+                assertTrue(
+                    "${lang.code} must report NotAvailable without fabricated text",
+                    repo.getTranslationStatus(lang, KuralCollection.ORIGINAL_KAADHAL.id, 1) is TranslationStatus.NotAvailable
+                )
+            }
             assertTrue(
                 "${lang.code} must report NotAvailable without fabricated text",
                 repo.getTranslationStatus(lang, KuralCollection.THIRUVALLUVAR.id, 1) is TranslationStatus.NotAvailable

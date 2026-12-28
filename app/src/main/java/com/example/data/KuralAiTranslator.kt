@@ -401,6 +401,7 @@ class KuralAiTranslator(private val context: Context) {
         AppLanguage.SANTALI -> "Ol Chiki Unicode script."
         AppLanguage.SINDHI -> "Devanagari or Perso-Arabic Sindhi Unicode script (keep one consistent script)."
         AppLanguage.TAMIL -> "Tamil Unicode script."
+        AppLanguage.TANGLISH -> "Tanglish (natural Tamil written in the Latin alphabet)."
         AppLanguage.TELUGU -> "Telugu Unicode script."
         AppLanguage.URDU -> "Perso-Arabic Urdu Nastaliq Unicode script (RTL)."
     }

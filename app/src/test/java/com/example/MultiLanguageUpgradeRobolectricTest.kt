@@ -128,14 +128,17 @@ class MultiLanguageUpgradeRobolectricTest {
         assertEquals(AppLanguage.TAMIL, AppLanguage.fromCode("xx-unknown"))
         assertEquals(AppLanguage.ENGLISH, AppLanguage.fromCode("EN"))
         assertEquals(AppLanguage.HINDI, AppLanguage.fromCode("hi"))
-        assertEquals(23, AppLanguage.entries.size)
-        assertEquals(23, AppLanguage.entries.map { it.code }.toSet().size)
+        assertEquals(AppLanguage.TANGLISH, AppLanguage.fromCode("tg"))
+        assertEquals(24, AppLanguage.entries.size)
+        assertEquals(24, AppLanguage.entries.map { it.code }.toSet().size)
         assertEquals("English", AppLanguage.ENGLISH.displayLabel)
+        assertEquals("Tanglish", AppLanguage.TANGLISH.displayLabel)
         assertTrue(AppLanguage.URDU.isRtl)
         assertTrue(AppLanguage.KASHMIRI.isRtl)
         assertFalse(AppLanguage.ENGLISH.isRtl)
         assertFalse(AppLanguage.HINDI.isRtl)
         assertFalse(AppLanguage.TAMIL.isRtl)
+        assertFalse(AppLanguage.TANGLISH.isRtl)
     }
 
     @Test
@@ -205,29 +208,29 @@ class MultiLanguageUpgradeRobolectricTest {
         val repo1 = KuralTranslationRepository(context)
         repo1.clearLocalCache()
 
-        val source = kaadhalSample(1)
-        assertTrue(repo1.saveTranslation(englishKaadhalEntry(1), sourceKural = source))
-        assertTrue(repo1.saveTranslation(hindiKaadhalEntry(1), sourceKural = source))
+        val source = kaadhalSample(2)
+        assertTrue(repo1.saveTranslation(englishKaadhalEntry(2), sourceKural = source))
+        assertTrue(repo1.saveTranslation(hindiKaadhalEntry(2), sourceKural = source))
 
         // Reject copied Tamil & blank entries without inventing translations
-        assertFalse(repo1.saveTranslation(englishKaadhalEntry(1).copy(line1 = source.line1), sourceKural = source))
-        assertFalse(repo1.saveTranslation(hindiKaadhalEntry(1).copy(line1 = "", line2 = "", meaning = ""), sourceKural = source))
+        assertFalse(repo1.saveTranslation(englishKaadhalEntry(2).copy(line1 = source.line1), sourceKural = source))
+        assertFalse(repo1.saveTranslation(hindiKaadhalEntry(2).copy(line1 = "", line2 = "", meaning = ""), sourceKural = source))
 
         // Simulate restart with fresh instance
         val repo2 = KuralTranslationRepository(context)
-        val enStatus = repo2.getTranslationStatus(AppLanguage.ENGLISH, KuralCollection.ORIGINAL_KAADHAL.id, 1)
+        val enStatus = repo2.getTranslationStatus(AppLanguage.ENGLISH, KuralCollection.ORIGINAL_KAADHAL.id, 2)
         assertTrue(enStatus is TranslationStatus.Available)
         val enSaved = (enStatus as TranslationStatus.Available).entry
         assertEquals("Custom Love Section", enSaved.sectionTitle)
         assertEquals("Custom section description in English", enSaved.sectionDescription)
 
-        val hiStatus = repo2.getTranslationStatus(AppLanguage.HINDI, KuralCollection.ORIGINAL_KAADHAL.id, 1)
+        val hiStatus = repo2.getTranslationStatus(AppLanguage.HINDI, KuralCollection.ORIGINAL_KAADHAL.id, 2)
         assertTrue(hiStatus is TranslationStatus.Available)
         assertEquals("विशेष प्रेम विभाग", (hiStatus as TranslationStatus.Available).entry.sectionTitle)
 
         // Must NOT leak into Thiruvalluvar collection or other languages
-        assertTrue(repo2.getTranslationStatus(AppLanguage.ENGLISH, KuralCollection.THIRUVALLUVAR.id, 1) is TranslationStatus.NotAvailable)
-        assertTrue(repo2.getTranslationStatus(AppLanguage.BENGALI, KuralCollection.ORIGINAL_KAADHAL.id, 1) is TranslationStatus.NotAvailable)
+        assertTrue(repo2.getTranslationStatus(AppLanguage.ENGLISH, KuralCollection.THIRUVALLUVAR.id, 2) is TranslationStatus.NotAvailable)
+        assertTrue(repo2.getTranslationStatus(AppLanguage.BENGALI, KuralCollection.ORIGINAL_KAADHAL.id, 2) is TranslationStatus.NotAvailable)
 
         repo2.clearLocalCache()
     }

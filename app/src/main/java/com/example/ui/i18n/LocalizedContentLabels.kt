@@ -152,6 +152,74 @@ private val HindiSectionLabels: Map<String, LocalizedSectionLabels> = mapOf(
     )
 )
 
+private val TanglishSectionLabels: Map<String, LocalizedSectionLabels> = mapOf(
+    KuralSection.ORIG_KAADHAL.id to LocalizedSectionLabels(
+        title = "Kaadhal",
+        subtitle = "Oru paarvaiyilum punnagaiyilum manadhil vidhaikkappatta menmaiyana anbu",
+        chapterSummary = "Mudhal paarvai, nambikkai matrum anbu parimaatram (133 kuralgal)"
+    ),
+    KuralSection.ORIG_KAADHAL_THOLVI.id to LocalizedSectionLabels(
+        title = "Kaadhal Tholvi",
+        subtitle = "Udaindha kanavugalukku naduvilum manam katrukollum thairiyam",
+        chapterSummary = "Niraiveradha kaadhal, manavali matrum meendum ezhum thunivu (133 kuralgal)"
+    ),
+    KuralSection.ORIG_PIRIVU.id to LocalizedSectionLabels(
+        title = "Pirivu",
+        subtitle = "Thooram koodinaalum idhayathil maaraadha nerukkam",
+        chapterSummary = "Pirivin thuyaram, mauna kaathiruppu matrum tholaivu kaadhal (133 kuralgal)"
+    ),
+    KuralSection.ORIG_YEKKAM.id to LocalizedSectionLabels(
+        title = "Yekkam",
+        subtitle = "Meendum sandhikka thudikkum kangalin aazhamaana kaathiruppu",
+        chapterSummary = "Kaathirukkum kangal, thookkamilla iravugal matrum kaana yekkam (133 kuralgal)"
+    ),
+    KuralSection.ORIG_NINAIVUGAL.id to LocalizedSectionLabels(
+        title = "Ninaivugal",
+        subtitle = "Kaalam azhikka mudiyadha inimaiyana adaiyaalangal",
+        chapterSummary = "Pazhaiya ninaivugal, inimaiyana tharunangal matrum maraiyaadha ennam (133 kuralgal)"
+    ),
+    KuralSection.ORIG_UNARVUGAL.id to LocalizedSectionLabels(
+        title = "Unarvugal",
+        subtitle = "Vaarthaigal solla thayangum idhayathin melliyathudippu",
+        chapterSummary = "Mauna mozhi, nunukkamana unarvugal matrum manathin menmai (133 kuralgal)"
+    ),
+    KuralSection.ORIG_MANAVUNARVU.id to LocalizedSectionLabels(
+        title = "Manavunarvu",
+        subtitle = "Magizhchi, kobam, kanneer matrum manamaidhin aazham",
+        chapterSummary = "Ullakuzhappam, unarvu samanilai matrum manathelivu (133 kuralgal)"
+    ),
+    KuralSection.ORIG_PAASAM.id to LocalizedSectionLabels(
+        title = "Paasam",
+        subtitle = "Edhirpaarpillamal anaikkum thooymaiyana anbu",
+        chapterSummary = "Akkarai, sontham matrum thannalamaatra paasam (133 kuralgal)"
+    ),
+    KuralSection.ORIG_URAVUGAL.id to LocalizedSectionLabels(
+        title = "Uravugal",
+        subtitle = "Mannippum puridhalum valarkkum nilaiyana bandham",
+        chapterSummary = "Puridhal, nambikkai, kudumbam matrum natpu (133 kuralgal)"
+    ),
+    KuralSection.ORIG_VAAZHKKAI.id to LocalizedSectionLabels(
+        title = "Vaazhkkai",
+        subtitle = "Valigalaiyum anubavangalaiyum oliyaaga maatrum payanam",
+        chapterSummary = "Nambikkai, vidhaamuyarchi, nandri matrum vaazhkkai gnanam (133 kuralgal)"
+    ),
+    KuralSection.TV_ARATHUPPAL.id to LocalizedSectionLabels(
+        title = "Arathuppal",
+        subtitle = "Aram, illaram, anbu matrum nallolukkathin vidhigal",
+        chapterSummary = "Kadavul vaazhthu mudhal oozh varai (Kural 1 – 380)"
+    ),
+    KuralSection.TV_PORUTPAL.id to LocalizedSectionLabels(
+        title = "Porutpal",
+        subtitle = "Arivu, natpu, muyarchi matrum samooga perumai",
+        chapterSummary = "Iraimaatchi mudhal kayamai varai (Kural 381 – 1080)"
+    ),
+    KuralSection.TV_KAMATHUPPAL.id to LocalizedSectionLabels(
+        title = "Kamathuppal",
+        subtitle = "Kalaviyalum karpiyalum — Thiruvalluvarin kaadhal paadhai",
+        chapterSummary = "Thagaiyanangurutthal mudhal oodaluvagai varai (Kural 1081 – 1330)"
+    )
+)
+
 /**
  * Registry of section metadata translations by language code.
  * New languages can be added here without changing any database or UI code.
@@ -159,6 +227,7 @@ private val HindiSectionLabels: Map<String, LocalizedSectionLabels> = mapOf(
 private val SectionLabelsRegistry: Map<String, Map<String, LocalizedSectionLabels>> = mapOf(
     AppLanguage.ENGLISH.code to EnglishSectionLabels,
     AppLanguage.HINDI.code to HindiSectionLabels,
+    AppLanguage.TANGLISH.code to TanglishSectionLabels,
     AppLanguage.TELUGU.code to TeluguSectionLabels,
     AppLanguage.KANNADA.code to KannadaSectionLabels,
     AppLanguage.MALAYALAM.code to MalayalamSectionLabels,
