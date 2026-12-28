@@ -23,12 +23,26 @@ jobs:
           distribution: 'temurin'
           cache: 'gradle'
 
-      - name: Check google-services.json
+      - name: Prepare google-services.json
+        env:
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
         run: |
-          if [ -f "app/google-services.json" ]; then
-            echo "app/google-services.json verified."
+          if [ -s "app/google-services.json" ]; then
+            echo "app/google-services.json found in repository."
+            echo "GSJ_FROM_SECRET=false" >> "$GITHUB_ENV"
+          elif [ -n "$GOOGLE_SERVICES_JSON_BASE64" ]; then
+            mkdir -p app
+            printf '%s' "$GOOGLE_SERVICES_JSON_BASE64" | tr -d '\r\n ' | base64 --decode > app/google-services.json
+            if [ ! -s "app/google-services.json" ] || ! python3 -c "import json; d = json.load(open('app/google-services.json', encoding='utf-8')); assert isinstance(d, dict) and 'project_info' in d and 'client' in d" >/dev/null 2>&1; then
+              rm -f app/google-services.json
+              echo "ERROR: GOOGLE_SERVICES_JSON_BASE64 secret decoded to an invalid or incomplete google-services.json."
+              exit 1
+            fi
+            echo "GSJ_FROM_SECRET=true" >> "$GITHUB_ENV"
+            echo "app/google-services.json restored and validated from GOOGLE_SERVICES_JSON_BASE64 secret."
           else
-            echo "::warning::app/google-services.json not found. Continuing because googleServices.missing.passthrough=true and MissingGoogleServicesStrategy.WARN are configured."
+            echo "GSJ_FROM_SECRET=false" >> "$GITHUB_ENV"
+            echo "::warning::app/google-services.json not found and GOOGLE_SERVICES_JSON_BASE64 secret is not set. Continuing with offline-safe fallback (all 2,660 Kurals readable offline; live AI and Google Sign-In disabled until configured)."
           fi
 
       - name: Prepare debug keystore
@@ -100,6 +114,12 @@ jobs:
           cp app/build/outputs/apk/debug/app-debug.apk Kaadhal-Olaichuvadi-Latest.apk
           unzip -t Kaadhal-Olaichuvadi-Latest.apk >/dev/null
           echo "APK archive integrity verified."
+
+      - name: Remove secret-restored google-services.json before ZIP packaging
+        if: always() && env.GSJ_FROM_SECRET == 'true'
+        run: |
+          rm -f app/google-services.json
+          echo "Removed temporary secret-restored app/google-services.json before packaging Source ZIP."
 
       - name: Package Clean Source ZIP
         run: |
