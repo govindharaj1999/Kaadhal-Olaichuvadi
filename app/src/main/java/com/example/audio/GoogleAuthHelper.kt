@@ -1,5 +1,6 @@
 package com.example.audio
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -9,7 +10,6 @@ import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
-import com.example.R
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
@@ -25,11 +25,30 @@ import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 
 private const val AUTH_TAG = "Auth"
+private const val DEFAULT_WEB_CLIENT_ID_RES = "default_web_client_id"
 
 private tailrec fun Context?.findActivity(): Activity? = when (this) {
     is Activity -> this
     is ContextWrapper -> baseContext.findActivity()
     else -> null
+}
+
+/**
+ * Resolves `default_web_client_id` dynamically so compilation still succeeds when
+ * `app/google-services.json` is omitted in CI (`MissingGoogleServicesStrategy.WARN`),
+ * while returning the exact generated OAuth web client ID whenever it is present.
+ */
+@SuppressLint("DiscouragedApi")
+private fun resolveDefaultWebClientId(context: Context): String? {
+    val resId = context.resources.getIdentifier(
+        DEFAULT_WEB_CLIENT_ID_RES,
+        "string",
+        context.packageName
+    )
+    if (resId == 0) return null
+    return runCatching { context.getString(resId) }
+        .getOrNull()
+        ?.takeIf { it.isNotBlank() }
 }
 
 fun attemptAutoSignIn(
@@ -47,9 +66,7 @@ fun attemptAutoSignIn(
         onUnauthenticated()
         return
     }
-    val clientId = try {
-        context.getString(R.string.default_web_client_id)
-    } catch (_: Exception) {
+    val clientId = resolveDefaultWebClientId(context) ?: run {
         onUnauthenticated()
         return
     }
@@ -94,9 +111,7 @@ fun onGoogleSignInClicked(
         onAuthError("கூகுள் உள்நுழைவைத் தொடங்க இயலவில்லை.")
         return
     }
-    val clientId = try {
-        context.getString(R.string.default_web_client_id)
-    } catch (_: Exception) {
+    val clientId = resolveDefaultWebClientId(context) ?: run {
         onAuthError("கூகுள் உள்நுழைவு கட்டமைப்பு (default_web_client_id) கிடைக்கவில்லை.")
         return
     }
