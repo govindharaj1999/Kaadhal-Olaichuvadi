@@ -108,7 +108,6 @@ import com.example.ui.screens.AboutScreen
 import com.example.ui.screens.AdminDashboardScreen
 import com.example.ui.screens.AdminTranslationManagerScreen
 import com.example.ui.screens.FavouritesScreen
-import com.example.ui.screens.GrandLaunchScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.KaadhalAiScreen
 import com.example.ui.screens.KuralReaderScreen
@@ -118,6 +117,7 @@ import com.example.ui.screens.ReflectionScreen
 import com.example.ui.screens.SearchScreen
 import com.example.ui.screens.SectionKuralsScreen
 import com.example.ui.screens.SettingsScreen
+import com.aistudio.kaadhalolai.tvmkqz.features.launch.GrandLaunchScreen
 import com.aistudio.kaadhalolai.tvmkqz.features.qrcode.QrCodeScreen
 import com.aistudio.kaadhalolai.tvmkqz.features.qrcode.QrCodeViewModel
 import com.example.ui.theme.KaadhalOlaichuvadiTheme
@@ -231,7 +231,8 @@ class MainActivity : ComponentActivity() {
                         adminAnalyticsRepository = appContainer.adminAnalyticsRepository,
                         userActivityRepository = appContainer.userActivityRepository,
                         translationBatchManager = appContainer.translationBatchManager,
-                        translationGenerationStore = appContainer.translationGenerationStore
+                        translationGenerationStore = appContainer.translationGenerationStore,
+                        isDarkTheme = isDark
                     )
                 }
             }
@@ -260,7 +261,8 @@ private fun KaadhalOlaichuvadiApp(
     adminAnalyticsRepository: AdminAnalyticsRepository,
     userActivityRepository: UserActivityRepository,
     translationBatchManager: TranslationBatchManager,
-    translationGenerationStore: TranslationGenerationStore
+    translationGenerationStore: TranslationGenerationStore,
+    isDarkTheme: Boolean = false
 ) {
     val firstOpenTimestampMs by firstOpenTimestampTracker.firstOpenTimestampMs.collectAsStateWithLifecycle(initialValue = null)
     val uiStrings = LocalAppUiStrings.current
@@ -355,28 +357,42 @@ private fun KaadhalOlaichuvadiApp(
         // Record write-once first-open timestamp BEFORE analyticsManager writes local install metadata
         firstOpenTimestampTracker.recordFirstOpenIfEligible()
         analyticsManager.recordAppLaunch()
-        // Non-blocking silent Google Sign-In attempt; offline reading of all 2,660 verses never waits for auth
-        attemptAutoSignIn(
-            context = context,
-            credentialManager = credentialManager,
-            onAuthSuccess = {
-                adminDashboardViewModel.onAuthStateChangedManually()
-                scope.launch {
-                    adminAnalyticsRepository.syncCurrentUserSession(incrementOpenCount = true)
-                    firstOpenTimestampTracker.syncFromAuthenticatedFirestoreIfAvailable()
-                    userActivityRepository.recordLogin(markPreviousInterrupted = true)
-                }
-            },
-            onUnauthenticated = {},
-            scope = scope
-        )
     }
 
-    // Track screen views cleanly in Firebase Analytics
+    // Track screen views cleanly in Firebase Analytics, keep white system icons on GrandLaunchScreen,
+    // and defer silent auto sign-in until entering Home so nothing interrupts the 5.5s opening animation.
     val currentRoute = currentDestination?.route
+    val isOnGrandLaunch = currentRoute == null || currentRoute == ROUTE_GRAND_LAUNCH
+    var hasAttemptedAutoSignIn by remember { mutableStateOf(false) }
+
+    LaunchedEffect(isOnGrandLaunch, isDarkTheme) {
+        val window = (context as? android.app.Activity)?.window ?: return@LaunchedEffect
+        val controller = WindowCompat.getInsetsController(window, window.decorView)
+        val useLightBars = !isOnGrandLaunch && !isDarkTheme
+        controller.isAppearanceLightStatusBars = useLightBars
+        controller.isAppearanceLightNavigationBars = useLightBars
+    }
+
     LaunchedEffect(currentRoute) {
         if (!currentRoute.isNullOrBlank()) {
             analyticsManager.logScreenView(currentRoute.substringBefore("/"))
+        }
+        if (currentRoute == ROUTE_HOME && !hasAttemptedAutoSignIn) {
+            hasAttemptedAutoSignIn = true
+            attemptAutoSignIn(
+                context = context,
+                credentialManager = credentialManager,
+                onAuthSuccess = {
+                    adminDashboardViewModel.onAuthStateChangedManually()
+                    scope.launch {
+                        adminAnalyticsRepository.syncCurrentUserSession(incrementOpenCount = true)
+                        firstOpenTimestampTracker.syncFromAuthenticatedFirestoreIfAvailable()
+                        userActivityRepository.recordLogin(markPreviousInterrupted = true)
+                    }
+                },
+                onUnauthenticated = {},
+                scope = scope
+            )
         }
     }
 

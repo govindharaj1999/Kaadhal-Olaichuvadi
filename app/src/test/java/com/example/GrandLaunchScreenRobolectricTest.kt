@@ -5,8 +5,8 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
-import com.example.ui.screens.GRAND_LAUNCH_DURATION_MS
-import com.example.ui.screens.GrandLaunchScreen
+import com.aistudio.kaadhalolai.tvmkqz.features.launch.GRAND_LAUNCH_DURATION_MS
+import com.aistudio.kaadhalolai.tvmkqz.features.launch.GrandLaunchScreen
 import com.example.ui.theme.KaadhalOlaichuvadiTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule

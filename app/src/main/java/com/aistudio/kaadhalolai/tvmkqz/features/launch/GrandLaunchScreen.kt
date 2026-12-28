@@ -1,4 +1,4 @@
-package com.example.ui.screens
+package com.aistudio.kaadhalolai.tvmkqz.features.launch
 
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.Animatable
@@ -52,6 +52,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
@@ -72,7 +73,7 @@ import kotlinx.coroutines.launch
 import kotlin.math.cos
 import kotlin.math.sin
 
-internal const val GRAND_LAUNCH_DURATION_MS = 5500
+const val GRAND_LAUNCH_DURATION_MS = 5500
 
 private val MaroonCenter = Color(0xFF4A0E1B)
 private val MaroonMid = Color(0xFF2E0810)
@@ -99,17 +100,17 @@ private val TURNAROUND_PANELS = listOf(
 )
 
 /**
- * Native Jetpack Compose Grand Launch Screen featuring a 5.5-second smooth
- * fade + scale entrance, auto-advance to Home after 5.5 seconds (or immediately
- * on button tap), maroon-and-gold filigree backdrop, interactive 5-panel
- * 360-degree turnaround portrait showcase, and Thirukkural love quote card.
+ * Native Jetpack Compose Grand Launch Screen under com.aistudio.kaadhalolai.tvmkqz
+ * featuring a 5.5-second smooth fade + scale entrance over the real drawable
+ * R.drawable.img_grand_turnaround, auto-advancing once to Home after 5.5 seconds
+ * (or immediately on Confirm/Start).
  */
 @Composable
 fun GrandLaunchScreen(
     onConfirm: (selectedPanelIndex: Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val alphaAnim = remember { Animatable(0f) }
+    val alphaAnim = remember { Animatable(0.25f) }
     val scaleAnim = remember { Animatable(0.94f) }
     var selectedIndex by remember { mutableIntStateOf(2) }
     var hasNavigated by remember { mutableStateOf(false) }
@@ -127,7 +128,7 @@ fun GrandLaunchScreen(
             alphaAnim.animateTo(
                 targetValue = 1f,
                 animationSpec = tween(
-                    durationMillis = GRAND_LAUNCH_DURATION_MS,
+                    durationMillis = 1800,
                     easing = FastOutSlowInEasing
                 )
             )
@@ -564,7 +565,7 @@ private fun GoldFiligreeBackdrop(modifier: Modifier = Modifier) {
     }
 }
 
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawMandalaCorner(
+private fun DrawScope.drawMandalaCorner(
     center: Offset,
     maxRadius: Float,
     color: Color
