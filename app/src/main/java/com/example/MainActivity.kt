@@ -160,7 +160,8 @@ private val TOP_LEVEL_TABS = listOf(
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        com.aistudio.kaadhalolai.tvmkqz.UpdateChecker.checkForUpdate(this, 1)
+   
         // STEP 1: Configure App Check with launch intent before any UI or Firebase operations
         configureAppCheck(this, intent)
 
