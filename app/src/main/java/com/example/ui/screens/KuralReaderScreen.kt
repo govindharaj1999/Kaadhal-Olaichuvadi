@@ -56,6 +56,11 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
+import androidx.compose.ui.platform.LocalContext
+import com.example.KuralSpeaker
+
+import com.example.KuralSpeaker
+
 import com.example.data.AppLanguage
 import com.example.data.KuralCollection
 import com.example.data.KuralEntity
@@ -816,6 +821,20 @@ fun KuralReaderScreen(
                             )
                         }
                     }
+val context = LocalContext.current
+val kuralSpeaker = remember { KuralSpeaker(context) }
+
+Button(
+    onClick = {
+        kuralSpeaker.speak("${kural.kuralLine1} ${kural.kuralLine2}")
+    },
+    shape = RoundedCornerShape(50),
+    modifier = Modifier
+        .fillMaxWidth()
+        .height(48.dp)
+) {
+    Text(text = "🔊 குறளைக் கேட்க")
+}
 
                     TextButton(
                         onClick = { onDeepReflection(kural) },
