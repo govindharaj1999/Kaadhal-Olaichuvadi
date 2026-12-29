@@ -59,7 +59,6 @@ import com.example.R
 import androidx.compose.ui.platform.LocalContext
 import com.example.KuralSpeaker
 
-import com.example.KuralSpeaker
 
 import com.example.data.AppLanguage
 import com.example.data.KuralCollection
