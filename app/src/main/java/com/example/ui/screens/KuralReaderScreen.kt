@@ -825,7 +825,8 @@ val kuralSpeaker = remember { KuralSpeaker(context) }
 
 Button(
     onClick = {
-        kuralSpeaker.speak("${kural.kuralLine1} ${kural.kuralLine2}")
+        kuralSpeaker.speak("${kural.line1} ${kural.line2}")
+        
     },
     shape = RoundedCornerShape(50),
     modifier = Modifier
