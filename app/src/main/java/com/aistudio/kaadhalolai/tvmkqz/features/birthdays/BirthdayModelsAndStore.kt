@@ -24,7 +24,13 @@ data class BirthdayEntry(
     val wishMessage: String,
     val photoPath: String? = null,
     val createdByEmail: String = "",
-    val createdAtMs: Long = System.currentTimeMillis()
+    val createdAtMs: Long = System.currentTimeMillis(),
+    val dobFull: String = "" // optional full "dd-MM-yyyy" when provided
+)
+
+data class ParsedBirthdayDate(
+    val dateDdMm: String,
+    val dobFull: String
 )
 
 /**
@@ -35,21 +41,51 @@ object BirthdayDateMatcher {
 
     private val DAYS_IN_MONTH = intArrayOf(31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
 
+    private fun isLeapYear(year: Int): Boolean =
+        (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)
+
     /**
-     * Parses and validates user input in "dd-MM" or "d-M" format (also accepting '/' separators)
-     * and returns canonical zero-padded "dd-MM", or null if invalid.
+     * Parses and validates user input in "DD-MM-YYYY" (preferred) or legacy "dd-MM"
+     * format (also accepting '/' separators), validating real calendar days including
+     * leap years. Returns null if invalid.
      */
-    fun normalizeDdMm(input: String): String? {
+    fun parseDobInput(input: String): ParsedBirthdayDate? {
         val cleaned = input.trim().replace('/', '-')
         val parts = cleaned.split("-")
-        if (parts.size != 2) return null
-        val day = parts[0].toIntOrNull() ?: return null
-        val month = parts[1].toIntOrNull() ?: return null
-        if (month !in 1..12) return null
-        val maxDay = DAYS_IN_MONTH[month - 1]
-        if (day !in 1..maxDay) return null
-        return "%02d-%02d".format(day, month)
+        return when (parts.size) {
+            2 -> {
+                val day = parts[0].toIntOrNull() ?: return null
+                val month = parts[1].toIntOrNull() ?: return null
+                if (month !in 1..12) return null
+                if (day !in 1..DAYS_IN_MONTH[month - 1]) return null
+                ParsedBirthdayDate(
+                    dateDdMm = "%02d-%02d".format(day, month),
+                    dobFull = ""
+                )
+            }
+            3 -> {
+                val day = parts[0].toIntOrNull() ?: return null
+                val month = parts[1].toIntOrNull() ?: return null
+                val year = parts[2].toIntOrNull() ?: return null
+                if (parts[2].length != 4 || year !in 1900..2100) return null
+                if (month !in 1..12) return null
+                val maxDay = if (month == 2 && !isLeapYear(year)) 28 else DAYS_IN_MONTH[month - 1]
+                if (day !in 1..maxDay) return null
+                ParsedBirthdayDate(
+                    dateDdMm = "%02d-%02d".format(day, month),
+                    dobFull = "%02d-%02d-%04d".format(day, month, year)
+                )
+            }
+            else -> null
+        }
     }
+
+    /**
+     * Parses and validates user input in "dd-MM", "d-M", or "dd-MM-yyyy" format
+     * (also accepting '/' separators) and returns canonical zero-padded "dd-MM",
+     * or null if invalid.
+     */
+    fun normalizeDdMm(input: String): String? = parseDobInput(input)?.dateDdMm
 
     fun formatTodayDdMm(
         nowMillis: Long = System.currentTimeMillis(),
@@ -148,8 +184,16 @@ object BirthdayStore {
         runCatching {
             val trimmedName = name.trim()
             require(trimmedName.isNotEmpty()) { "பெயரை உள்ளிடவும்." }
-            val normalizedDate = BirthdayDateMatcher.normalizeDdMm(dateDdMm)
-                ?: throw IllegalArgumentException("சரியான dd-MM தேதியை உள்ளிடவும் (எ.கா: 01-01).")
+            val parsedDate = BirthdayDateMatcher.parseDobInput(dateDdMm)
+                ?: throw IllegalArgumentException("சரியான DD-MM-YYYY தேதியை உள்ளிடவும் (எ.கா: 01-01-2000).")
+            ensureLoaded(context)
+            val isDuplicate = _entries.value.any { existing ->
+                existing.name.trim().equals(trimmedName, ignoreCase = true) &&
+                    existing.dateDdMm == parsedDate.dateDdMm
+            }
+            if (isDuplicate) {
+                throw IllegalArgumentException("இந்தப் பெயர் மற்றும் பிறந்த தேதி ஏற்கனவே சேர்க்கப்பட்டுள்ளது.")
+            }
             val trimmedWish = wishMessage.trim().ifBlank {
                 "இனிய பிறந்தநாள் நல்வாழ்த்துகள்! அன்பும் மகிழ்ச்சியும் என்றும் நிலைத்திருக்கட்டும்."
             }
@@ -162,13 +206,13 @@ object BirthdayStore {
             val entry = BirthdayEntry(
                 id = id,
                 name = trimmedName,
-                dateDdMm = normalizedDate,
+                dateDdMm = parsedDate.dateDdMm,
                 wishMessage = trimmedWish,
                 photoPath = savedPhotoPath,
                 createdByEmail = createdByEmail,
-                createdAtMs = System.currentTimeMillis()
+                createdAtMs = System.currentTimeMillis(),
+                dobFull = parsedDate.dobFull
             )
-            ensureLoaded(context)
             val updated = _entries.value + entry
             persist(context.applicationContext, updated)
             _entries.value = updated
@@ -272,6 +316,7 @@ object BirthdayStore {
                     put("photoPath", entry.photoPath ?: "")
                     put("createdByEmail", entry.createdByEmail)
                     put("createdAtMs", entry.createdAtMs)
+                    put("dobFull", entry.dobFull)
                 }
             )
         }
@@ -296,7 +341,8 @@ object BirthdayStore {
                     val photo = o.optString("photoPath").takeIf { it.isNotBlank() }
                     val email = o.optString("createdByEmail")
                     val created = o.optLong("createdAtMs", 0L)
-                    add(BirthdayEntry(id, name, date, wish, photo, email, created))
+                    val dobFull = o.optString("dobFull", "")
+                    add(BirthdayEntry(id, name, date, wish, photo, email, created, dobFull))
                 }
             }
         }.getOrDefault(emptyList())

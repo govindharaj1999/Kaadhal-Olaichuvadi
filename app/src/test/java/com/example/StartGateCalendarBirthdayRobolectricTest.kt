@@ -10,10 +10,13 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import com.aistudio.kaadhalolai.tvmkqz.features.birthdays.BirthdayDateMatcher
 import com.aistudio.kaadhalolai.tvmkqz.features.birthdays.BirthdayEntry
+import com.aistudio.kaadhalolai.tvmkqz.features.birthdays.BirthdayStore
 import com.aistudio.kaadhalolai.tvmkqz.features.calendar.TamilCalendarAndBirthdayScreen
 import com.aistudio.kaadhalolai.tvmkqz.features.calendar.TamilCalendarRepository
 import com.aistudio.kaadhalolai.tvmkqz.features.welcome.KaadhalAppWithStartGate
 import com.example.ui.theme.KaadhalOlaichuvadiTheme
+import kotlinx.coroutines.test.runTest
+import org.robolectric.RuntimeEnvironment
 import java.util.Calendar
 import java.util.TimeZone
 import org.junit.Assert.assertEquals
@@ -75,6 +78,47 @@ class StartGateCalendarBirthdayRobolectricTest {
         assertNull(BirthdayDateMatcher.normalizeDdMm("00-05"))
         assertNull(BirthdayDateMatcher.normalizeDdMm("15-13"))
         assertNull(BirthdayDateMatcher.normalizeDdMm("invalid"))
+
+        // DD-MM-YYYY with strict leap-year validation
+        val leap = BirthdayDateMatcher.parseDobInput("29-02-2000")
+        assertNotNull(leap)
+        assertEquals("29-02", leap!!.dateDdMm)
+        assertEquals("29-02-2000", leap.dobFull)
+        assertNull(BirthdayDateMatcher.parseDobInput("29-02-2001"))
+        assertNull(BirthdayDateMatcher.parseDobInput("31-04-1999"))
+        assertNull(BirthdayDateMatcher.parseDobInput("01-01-99"))
+        assertEquals("05-08", BirthdayDateMatcher.normalizeDdMm("5/8/1995"))
+    }
+
+    @Test
+    fun birthdayStore_preventsDuplicateNameAndDate() = runTest {
+        val context = RuntimeEnvironment.getApplication()
+        BirthdayStore.clearAll(context)
+
+        val first = BirthdayStore.addEntry(
+            context = context,
+            name = "அருண்",
+            dateDdMm = "15-08-1998",
+            wishMessage = "இனிய பிறந்தநாள்!",
+            photoUri = null,
+            createdByEmail = "govindharaj716@gmail.com"
+        )
+        assertTrue(first.isSuccess)
+        assertEquals("15-08", first.getOrNull()?.dateDdMm)
+        assertEquals("15-08-1998", first.getOrNull()?.dobFull)
+
+        val duplicate = BirthdayStore.addEntry(
+            context = context,
+            name = "  அருண்  ",
+            dateDdMm = "15-08-2005",
+            wishMessage = "மறுமுறை",
+            photoUri = null,
+            createdByEmail = "govindharaj716@gmail.com"
+        )
+        assertTrue(duplicate.isFailure)
+        assertEquals(1, BirthdayStore.entries.value.size)
+
+        BirthdayStore.clearAll(context)
     }
 
     @Test
@@ -138,6 +182,8 @@ class StartGateCalendarBirthdayRobolectricTest {
               "yamagandam": "01:30 - 03:00",
               "kuligai": "06:00 - 07:30",
               "chandrashtamam": "உத்திரட்டாதி",
+              "hijriDate": "ரஜப் 23",
+              "yoga": "சித்தயோகம்",
               "isSampleData": false,
               "rasiPalanList": [
                 {"rasiTamil": "மேஷம்", "rasiEnglish": "Aries", "prediction": "நல்ல நாள்"}
@@ -149,6 +195,8 @@ class StartGateCalendarBirthdayRobolectricTest {
         assertFalse(parsed!!.isSampleData)
         assertEquals("02-01-2027", parsed.dateKey)
         assertEquals("தசமி", parsed.tithi)
+        assertEquals("ரஜப் 23", parsed.hijriDate)
+        assertEquals("சித்தயோகம்", parsed.yoga)
         assertEquals(1, parsed.rasiPalanList.size)
     }
 

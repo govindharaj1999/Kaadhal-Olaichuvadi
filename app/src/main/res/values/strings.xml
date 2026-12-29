@@ -505,6 +505,8 @@
     <string name="calendar_kuligai">குளிகை (Kuligai)</string>
     <string name="calendar_chandrashtamam">சந்திராஷ்டமம் (Chandrashtamam)</string>
     <string name="calendar_soolam_parigaram">சூலம் / பரிகாரம்</string>
+    <string name="calendar_hijri_date">ஹிஜ்ரி தேதி (Hijri Date)</string>
+    <string name="calendar_yoga">யோகம் (Yoga)</string>
     <string name="calendar_rasi_palan_title">இன்றைய 12 ராசி பலன்கள்</string>
 
     <string name="birthday_today_title">இன்றைய பிறந்தநாள் வாழ்த்துகள்</string>
@@ -512,7 +514,7 @@
     <string name="birthday_none_today">இன்று பிறந்தநாள் வாழ்த்துகள் ஏதுமில்லை.</string>
     <string name="birthday_admin_title">பிறந்தநாள் சேர்க்க / நிர்வகிக்க (Admin)</string>
     <string name="birthday_name_label">பெயர் (Name)</string>
-    <string name="birthday_date_label">பிறந்த தேதி (dd-MM)</string>
+    <string name="birthday_date_label">பிறந்த தேதி (DD-MM-YYYY)</string>
     <string name="birthday_wish_label">வாழ்த்துச் செய்தி (Wish Message)</string>
     <string name="birthday_photo_upload">புகைப்படம் சேர்</string>
     <string name="birthday_photo_selected">படம் தேர்ந்தெடுக்கப்பட்டது</string>

@@ -30,7 +30,9 @@ data class TamilCalendarDay(
     val parigaram: String = "",
     val specialNote: String = "",
     val rasiPalanList: List<RasiPalanItem> = emptyList(),
-    val isSampleData: Boolean = true
+    val isSampleData: Boolean = true,
+    val hijriDate: String = "",
+    val yoga: String = ""
 )
 
 /**
@@ -82,7 +84,9 @@ object TamilCalendarRepository : TamilCalendarDataSource {
                 parigaram = obj.optString("parigaram", ""),
                 specialNote = obj.optString("specialNote", ""),
                 rasiPalanList = rasiItems,
-                isSampleData = obj.optBoolean("isSampleData", false)
+                isSampleData = obj.optBoolean("isSampleData", false),
+                hijriDate = obj.optString("hijriDate", ""),
+                yoga = obj.optString("yoga", "")
             )
         }.getOrNull()
     }

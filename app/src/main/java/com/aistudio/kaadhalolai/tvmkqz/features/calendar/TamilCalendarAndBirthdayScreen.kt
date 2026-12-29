@@ -421,7 +421,7 @@ private fun AdminBirthdayManagerCard(
                 value = dateDdMm,
                 onValueChange = { dateDdMm = it },
                 label = { Text(stringResource(R.string.birthday_date_label)) },
-                placeholder = { Text("29-12") },
+                placeholder = { Text("01-01-2000") },
                 singleLine = true,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -476,10 +476,14 @@ private fun AdminBirthdayManagerCard(
 
             Button(
                 onClick = {
+                    val canClear = name.isNotBlank() &&
+                        BirthdayDateMatcher.parseDobInput(dateDdMm) != null
                     onSaveBirthday(name, dateDdMm, wish)
-                    name = ""
-                    dateDdMm = ""
-                    wish = ""
+                    if (canClear) {
+                        name = ""
+                        dateDdMm = ""
+                        wish = ""
+                    }
                 },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = RoyalMaroon,
@@ -517,7 +521,7 @@ private fun AdminBirthdayManagerCard(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "${entry.name} (${entry.dateDdMm})",
+                                text = "${entry.name} (${entry.dobFull.ifBlank { entry.dateDdMm }})",
                                 style = MaterialTheme.typography.bodySmall,
                                 fontWeight = FontWeight.Medium,
                                 maxLines = 1,
@@ -650,6 +654,14 @@ private fun TamilCalendarTimingsCard(day: TamilCalendarDay) {
             TimingRow(label = stringResource(R.string.calendar_kuligai), value = day.kuligai)
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
             TimingRow(label = stringResource(R.string.calendar_chandrashtamam), value = day.chandrashtamam)
+            if (day.hijriDate.isNotBlank()) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                TimingRow(label = stringResource(R.string.calendar_hijri_date), value = day.hijriDate)
+            }
+            if (day.yoga.isNotBlank()) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                TimingRow(label = stringResource(R.string.calendar_yoga), value = day.yoga)
+            }
             if (day.soolam.isNotBlank()) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
                 TimingRow(

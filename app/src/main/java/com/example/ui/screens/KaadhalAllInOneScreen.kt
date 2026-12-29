@@ -22,8 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
+import java.util.Calendar
 
 // வண்ணங்கள் (@royal_maroon_gold தீம்)
 private val RoyalMaroon = Color(0xFF4A0E1B)
@@ -40,9 +39,13 @@ data class BirthdayWish(
     val showDate: String = ""  // Format: DD-MM (அன்றைய தேதி மட்டும்)
 )
 
-// 2. நள்ளிரவு 12:00 மணிக்குத் தேதி மாறியவுடன் தானாக மறைக்கும் லாஜிக்
+// 2. நள்ளிரவு 12:00 மணிக்குத் தேதி மாறியவுடன் தானாக மறைக்கும் லாஜிக் (API 24+ safe)
 fun getTodaysBirthdays(allWishes: List<BirthdayWish>): List<BirthdayWish> {
-    val todayDayMonth = LocalDate.now().format(DateTimeFormatter.ofPattern("dd-MM"))
+    val cal = Calendar.getInstance()
+    val todayDayMonth = "%02d-%02d".format(
+        cal.get(Calendar.DAY_OF_MONTH),
+        cal.get(Calendar.MONTH) + 1
+    )
     return allWishes.filter { it.showDate == todayDayMonth }
 }
 
