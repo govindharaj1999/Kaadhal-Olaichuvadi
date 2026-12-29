@@ -1,0 +1,131 @@
+package com.aistudio.kaadhalolai.tvmkqz.features.calendar
+
+import org.json.JSONArray
+import org.json.JSONObject
+
+/**
+ * Structured daily Tamil calendar model designed so a real JSON asset or live
+ * REST API can plug directly into [TamilCalendarRepository] without modifying UI code.
+ */
+data class RasiPalanItem(
+    val rasiTamil: String,
+    val rasiEnglish: String,
+    val prediction: String,
+    val luckyHint: String = ""
+)
+
+data class TamilCalendarDay(
+    val dateKey: String,          // e.g. "01-01-2027"
+    val tamilDateLabel: String,   // e.g. "பராபவ - மார்கழி 17"
+    val weekdayTamil: String,     // e.g. "வெள்ளிக்கிழமை"
+    val tithi: String,
+    val nakshatram: String,
+    val nallaNeram: String,
+    val gowriNeram: String,
+    val rahuKalam: String,
+    val yamagandam: String,
+    val kuligai: String,
+    val chandrashtamam: String,
+    val soolam: String = "",
+    val parigaram: String = "",
+    val specialNote: String = "",
+    val rasiPalanList: List<RasiPalanItem> = emptyList(),
+    val isSampleData: Boolean = true
+)
+
+/**
+ * Provider interface enabling seamless replacement of sample template data
+ * with a real daily Tamil calendar JSON bundle or live backend endpoint.
+ */
+interface TamilCalendarDataSource {
+    fun getDay(dateKey: String): TamilCalendarDay
+}
+
+object TamilCalendarRepository : TamilCalendarDataSource {
+
+    const val SAMPLE_LAYOUT_DATE_KEY = "01-01-2027"
+
+    /**
+     * Parses a real daily calendar JSON payload matching the [TamilCalendarDay] schema.
+     * Returns null safely if the JSON is malformed or missing required fields.
+     */
+    fun parseFromJson(jsonText: String): TamilCalendarDay? {
+        return runCatching {
+            val obj = JSONObject(jsonText)
+            val rasiArray = obj.optJSONArray("rasiPalanList") ?: JSONArray()
+            val rasiItems = buildList {
+                for (i in 0 until rasiArray.length()) {
+                    val item = rasiArray.optJSONObject(i) ?: continue
+                    add(
+                        RasiPalanItem(
+                            rasiTamil = item.optString("rasiTamil", ""),
+                            rasiEnglish = item.optString("rasiEnglish", ""),
+                            prediction = item.optString("prediction", ""),
+                            luckyHint = item.optString("luckyHint", "")
+                        )
+                    )
+                }
+            }
+            TamilCalendarDay(
+                dateKey = obj.getString("dateKey"),
+                tamilDateLabel = obj.optString("tamilDateLabel", ""),
+                weekdayTamil = obj.optString("weekdayTamil", ""),
+                tithi = obj.optString("tithi", ""),
+                nakshatram = obj.optString("nakshatram", ""),
+                nallaNeram = obj.optString("nallaNeram", ""),
+                gowriNeram = obj.optString("gowriNeram", ""),
+                rahuKalam = obj.optString("rahuKalam", ""),
+                yamagandam = obj.optString("yamagandam", ""),
+                kuligai = obj.optString("kuligai", ""),
+                chandrashtamam = obj.optString("chandrashtamam", ""),
+                soolam = obj.optString("soolam", ""),
+                parigaram = obj.optString("parigaram", ""),
+                specialNote = obj.optString("specialNote", ""),
+                rasiPalanList = rasiItems,
+                isSampleData = obj.optBoolean("isSampleData", false)
+            )
+        }.getOrNull()
+    }
+
+    /**
+     * Returns the 1-1-2027 Tamil daily calendar template layout (marked explicitly
+     * with `isSampleData = true` so the UI always labels it honestly until a live
+     * JSON/API source is connected).
+     */
+    override fun getDay(dateKey: String): TamilCalendarDay = sampleDay20270101(dateKey)
+
+    fun sampleDay20270101(displayDateKey: String = SAMPLE_LAYOUT_DATE_KEY): TamilCalendarDay =
+        TamilCalendarDay(
+            dateKey = displayDateKey,
+            tamilDateLabel = "பராபவ - மார்கழி 17",
+            weekdayTamil = "வெள்ளிக்கிழமை",
+            tithi = "கிருஷ்ண பக்ஷ நவமி (காலை 10:42 வரை), பிறகு தசமி",
+            nakshatram = "சித்திரை (பிற்பகல் 02:18 வரை), பிறகு சுவாதி",
+            nallaNeram = "காலை 09:15 – 10:15  |  மாலை 04:45 – 05:45",
+            gowriNeram = "காலை 12:15 – 01:15  |  மாலை 06:30 – 07:30",
+            rahuKalam = "காலை 10:30 – 12:00",
+            yamagandam = "மாலை 03:00 – 04:30",
+            kuligai = "காலை 07:30 – 09:00",
+            chandrashtamam = "பூரட்டாதி, உத்திரட்டாதி",
+            soolam = "மேற்கு",
+            parigaram = "வெல்லம்",
+            specialNote = "புத்தாண்டு மாதிரி அட்டவணை (1-1-2027 layout) — நேரடி JSON/API இணைப்பிற்குத் தயார்.",
+            rasiPalanList = defaultTwelveRasiPalan,
+            isSampleData = true
+        )
+
+    private val defaultTwelveRasiPalan = listOf(
+        RasiPalanItem("மேஷம்", "Aries", "நற்செய்திகள் தேடி வரும்; புதிய முயற்சிகளில் நிதானம் அவசியம்.", "அதிர்ஷ்ட நிறம்: சிவப்பு"),
+        RasiPalanItem("ரிஷபம்", "Taurus", "குடும்பத்தில் மகிழ்ச்சி நிலவும்; வரவு திருப்திகரமாக இருக்கும்.", "அதிர்ஷ்ட நிறம்: வெள்ளை"),
+        RasiPalanItem("மிதுனம்", "Gemini", "பணியிடத்தில் பாராட்டு கிடைக்கும்; பயணங்களால் ஆதாயம்.", "அதிர்ஷ்ட நிறம்: பச்சை"),
+        RasiPalanItem("கடகம்", "Cancer", "மனதில் அமைதி கூடும்; நண்பர்களின் ஒத்துழைப்பு நன்மை தரும்.", "அதிர்ஷ்ட நிறம்: வெண்மை"),
+        RasiPalanItem("சிம்மம்", "Leo", "தன்னம்பிக்கையுடன் செயல்பட்டால் எதிர்பார்த்த வெற்றி கிடைக்கும்.", "அதிர்ஷ்ட நிறம்: பொன்னிறம்"),
+        RasiPalanItem("கன்னி", "Virgo", "தொழில் வளர்ச்சிக்கு உகந்த நாள்; செலவுகளைக் கட்டுப்படுத்துங்கள்.", "அதிர்ஷ்ட நிறம்: இளம் பச்சை"),
+        RasiPalanItem("துலாம்", "Libra", "சுப காரியப் பேச்சுகள் கைகூடும்; அன்பானவர்களுடன் இனிய நேரம்.", "அதிர்ஷ்ட நிறம்: இளஞ்சிவப்பு"),
+        RasiPalanItem("விருச்சிகம்", "Scorpio", "விடாமுயற்சியால் தடைகள் விலகும்; உடல்நலத்தில் கவனம்.", "அதிர்ஷ்ட நிறம்: அரக்கு"),
+        RasiPalanItem("தனுசு", "Sagittarius", "உற்சாகமான நாள்; கல்வி மற்றும் கலை முயற்சிகளில் முன்னேற்றம்.", "அதிர்ஷ்ட நிறம்: மஞ்சள்"),
+        RasiPalanItem("மகரம்", "Capricorn", "பொறுமையோடு எடுக்கும் முடிவுகள் நீண்டகால நன்மை தரும்.", "அதிர்ஷ்ட நிறம்: நீலம்"),
+        RasiPalanItem("கும்பம்", "Aquarius", "புதிய தொடர்புகள் மூலம் வாய்ப்புகள் உருவாகும்; திட்டமிடல் அவசியம்.", "அதிர்ஷ்ட நிறம்: கருநீலம்"),
+        RasiPalanItem("மீனம்", "Pisces", "ஆன்மீக சிந்தனைகள் அதிகரிக்கும்; குடும்பத்தில் இணக்கம் நிலவும்.", "அதிர்ஷ்ட நிறம்: பொன்மஞ்சள்")
+    )
+}

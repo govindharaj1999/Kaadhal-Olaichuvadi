@@ -478,6 +478,50 @@
     <string name="admin_signature_image_removed_msg">கையொப்பப் படம் நீக்கப்பட்டது.</string>
     <string name="admin_signature_cleared_msg">கையொப்ப அமைப்புகள் அழிக்கப்பட்டன.</string>
     <string name="admin_signature_local_note">பாதுகாப்புக் குறிப்பு: இந்தக் கையொப்பம் உங்கள் சாதனத்தில் மட்டுமே பாதுகாப்பாகச் சேமிக்கப்படுகிறது (பாதுகாக்கப்பட்ட Firestore / Storage விதிகள் மாற்றப்படவில்லை).</string>
+
+    <!-- Royal Maroon & Antique Gold Start Gate -->
+    <string name="start_gate_eyebrow">KAADHAL OLAICHUVADI</string>
+    <string name="start_gate_tagline">அன்பும் காதலும் நிறைந்த தமிழ் இலக்கியப் பொக்கிஷம்</string>
+    <string name="start_gate_cta">தொடங்குக • START</string>
+    <string name="start_gate_audio_label">வரவேற்பு ஒலி</string>
+    <string name="start_gate_audio_cd">வரவேற்பு ஒலியை இயக்கவும்</string>
+    <string name="start_gate_calendar_label">நாட்காட்டி</string>
+    <string name="start_gate_calendar_cd">தமிழ் நாட்காட்டி மற்றும் பிறந்தநாள் வாழ்த்துகளைத் திறக்கவும்</string>
+    <string name="start_gate_birthday_today_format">இன்று %1$d பிறந்தநாள் வாழ்த்து!</string>
+    <string name="start_gate_footer_hint">உள்நுழைய START பொத்தானை அழுத்தவும்</string>
+
+    <!-- Tamil Daily Calendar & Birthday Wishes -->
+    <string name="home_calendar_card_title">தமிழ் நாட்காட்டி &amp; பிறந்தநாள் வாழ்த்துகள்</string>
+    <string name="home_calendar_card_subtitle">திதி, நட்சத்திரம், நல்ல நேரம், ராகு காலம் &amp; 12 ராசி பலன்</string>
+    <string name="calendar_screen_title">தமிழ் நாட்காட்டி &amp; பிறந்தநாள்</string>
+    <string name="calendar_daily_heading">இன்றைய தமிழ் நாட்காட்டி</string>
+    <string name="calendar_sample_data_note">மாதிரி அட்டவணை (1-1-2027 layout) — நேரடி JSON/API இணைப்பிற்குத் தயார்</string>
+    <string name="calendar_tithi">திதி (Tithi)</string>
+    <string name="calendar_nakshatram">நட்சத்திரம் (Nakshatram)</string>
+    <string name="calendar_nalla_neram">நல்ல நேரம் (Nalla Neram)</string>
+    <string name="calendar_gowri_neram">கௌரி நல்ல நேரம் (Gowri Neram)</string>
+    <string name="calendar_rahu_kalam">ராகு காலம் (Rahu Kalam)</string>
+    <string name="calendar_yamagandam">எமகண்டம் (Yamagandam)</string>
+    <string name="calendar_kuligai">குளிகை (Kuligai)</string>
+    <string name="calendar_chandrashtamam">சந்திராஷ்டமம் (Chandrashtamam)</string>
+    <string name="calendar_soolam_parigaram">சூலம் / பரிகாரம்</string>
+    <string name="calendar_rasi_palan_title">இன்றைய 12 ராசி பலன்கள்</string>
+
+    <string name="birthday_today_title">இன்றைய பிறந்தநாள் வாழ்த்துகள்</string>
+    <string name="birthday_today_date_format">தேதி: %1$s (நள்ளிரவு 12:00க்குப் பிறகு தானாக மறையும்)</string>
+    <string name="birthday_none_today">இன்று பிறந்தநாள் வாழ்த்துகள் ஏதுமில்லை.</string>
+    <string name="birthday_admin_title">பிறந்தநாள் சேர்க்க / நிர்வகிக்க (Admin)</string>
+    <string name="birthday_name_label">பெயர் (Name)</string>
+    <string name="birthday_date_label">பிறந்த தேதி (dd-MM)</string>
+    <string name="birthday_wish_label">வாழ்த்துச் செய்தி (Wish Message)</string>
+    <string name="birthday_photo_upload">புகைப்படம் சேர்</string>
+    <string name="birthday_photo_selected">படம் தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="birthday_clear_photo">நீக்கு</string>
+    <string name="birthday_save_button">பிறந்தநாளைச் சேமி</string>
+    <string name="birthday_saved_list_title">சேமிக்கப்பட்ட பிறந்தநாள்கள் (%1$d)</string>
+    <string name="birthday_delete_cd">பிறந்தநாளை நீக்கு</string>
+    <string name="birthday_saved_msg">பிறந்தநாள் வாழ்த்து சேமிக்கப்பட்டது.</string>
+    <string name="birthday_deleted_msg">பிறந்தநாள் வாழ்த்து நீக்கப்பட்டது.</string>
 </resources>
 
 

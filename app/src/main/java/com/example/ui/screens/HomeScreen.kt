@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Language
@@ -96,6 +97,7 @@ fun HomeScreen(
     onOpenSettings: () -> Unit = {},
     onOpenWebsite: () -> Unit = {},
     onOpenAiChat: () -> Unit = {},
+    onOpenCalendar: () -> Unit = {},
     selectedLanguage: AppLanguage = AppLanguage.TAMIL,
     dailyTranslationStatus: TranslationStatus = TranslationStatus.OriginalTamil
 ) {
@@ -205,6 +207,14 @@ fun HomeScreen(
                 AskAiBannerCard(
                     onOpenAiChat = onOpenAiChat,
                     selectedLanguage = selectedLanguage,
+                    modifier = Modifier.padding(horizontal = 18.dp)
+                )
+            }
+
+            // Tamil Daily Calendar & Birthday Wishes entry point
+            item(key = "tamil_calendar_entry", contentType = "tamil_calendar_entry") {
+                TamilCalendarBannerCard(
+                    onOpenCalendar = onOpenCalendar,
                     modifier = Modifier.padding(horizontal = 18.dp)
                 )
             }
@@ -1092,6 +1102,77 @@ private fun AskAiBannerCard(
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun TamilCalendarBannerCard(
+    onOpenCalendar: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        onClick = onOpenCalendar,
+        shape = RoundedCornerShape(20.dp),
+        color = Color.Transparent,
+        border = BorderStroke(1.dp, Color(0xFFD4AF37).copy(alpha = 0.75f)),
+        shadowElevation = 4.dp,
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .background(
+                Brush.horizontalGradient(
+                    colors = listOf(Color(0xFF4A0E1B), Color(0xFF6B1829))
+                )
+            )
+            .testTag("home_calendar_birthday_card")
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Surface(
+                shape = CircleShape,
+                color = Color(0xFFD4AF37).copy(alpha = 0.2f),
+                modifier = Modifier.size(38.dp)
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        imageVector = Icons.Filled.CalendarMonth,
+                        contentDescription = null,
+                        tint = Color(0xFFF3D982),
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.home_calendar_card_title),
+                    fontFamily = TamilSerifFontFamily,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp,
+                    color = Color(0xFFF3D982),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = stringResource(R.string.home_calendar_card_subtitle),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Color(0xFFFFF5DF).copy(alpha = 0.88f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                contentDescription = null,
+                tint = Color(0xFFF3D982),
+                modifier = Modifier.size(18.dp)
+            )
         }
     }
 }

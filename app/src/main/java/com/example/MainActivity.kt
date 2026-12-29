@@ -120,13 +120,20 @@ import com.example.ui.screens.ReflectionScreen
 import com.example.ui.screens.SearchScreen
 import com.example.ui.screens.SectionKuralsScreen
 import com.example.ui.screens.SettingsScreen
+import com.aistudio.kaadhalolai.tvmkqz.features.birthdays.BirthdayDateMatcher
+import com.aistudio.kaadhalolai.tvmkqz.features.birthdays.BirthdayStore
+import com.aistudio.kaadhalolai.tvmkqz.features.calendar.TamilCalendarAndBirthdayScreen
+import com.aistudio.kaadhalolai.tvmkqz.features.calendar.TamilCalendarRepository
 import com.aistudio.kaadhalolai.tvmkqz.features.launch.GrandLaunchScreen
 import com.aistudio.kaadhalolai.tvmkqz.features.qrcode.QrCodeScreen
 import com.aistudio.kaadhalolai.tvmkqz.features.qrcode.QrCodeViewModel
+import com.aistudio.kaadhalolai.tvmkqz.features.welcome.KaadhalAppWithStartGate
 import com.example.ui.theme.KaadhalOlaichuvadiTheme
 import kotlinx.coroutines.launch
 
+private const val ROUTE_START_GATE = "start_gate"
 private const val ROUTE_GRAND_LAUNCH = "grand_launch"
+private const val ROUTE_CALENDAR = "calendar"
 private const val ROUTE_HOME = "home"
 private const val ROUTE_SEARCH = "search"
 private const val ROUTE_FAVOURITES = "favourites"
@@ -371,7 +378,9 @@ private fun KaadhalOlaichuvadiApp(
     // Track screen views cleanly in Firebase Analytics, keep white system icons on GrandLaunchScreen,
     // and defer silent auto sign-in until entering Home so nothing interrupts the 5.5s opening animation.
     val currentRoute = currentDestination?.route
-    val isOnGrandLaunch = currentRoute == null || currentRoute == ROUTE_GRAND_LAUNCH
+    val isOnGrandLaunch = currentRoute == null ||
+        currentRoute == ROUTE_START_GATE ||
+        currentRoute == ROUTE_GRAND_LAUNCH
     var hasAttemptedAutoSignIn by remember { mutableStateOf(false) }
 
     LaunchedEffect(isOnGrandLaunch, isDarkTheme) {
@@ -632,7 +641,7 @@ private fun KaadhalOlaichuvadiApp(
                 ) {
                     NavHost(
                         navController = navController,
-                        startDestination = ROUTE_GRAND_LAUNCH,
+                        startDestination = ROUTE_START_GATE,
                         enterTransition = { fadeIn(animationSpec = tween(durationMillis = 180)) },
                         exitTransition = { fadeOut(animationSpec = tween(durationMillis = 140)) },
                         popEnterTransition = { fadeIn(animationSpec = tween(durationMillis = 180)) },
@@ -641,6 +650,33 @@ private fun KaadhalOlaichuvadiApp(
                             .fillMaxSize()
                             .background(MaterialTheme.colorScheme.background)
                     ) {
+                        composable(ROUTE_START_GATE) {
+                            LaunchedEffect(Unit) {
+                                BirthdayStore.ensureLoaded(context)
+                            }
+                            val allBirthdays by BirthdayStore.entries.collectAsStateWithLifecycle()
+                            val todayDdMm = remember { BirthdayDateMatcher.formatTodayDdMm() }
+                            val todayCount = remember(allBirthdays, todayDdMm) {
+                                BirthdayDateMatcher.filterMatchingToday(allBirthdays, todayDdMm).size
+                            }
+                            KaadhalAppWithStartGate(
+                                onStartClicked = {
+                                    navController.navigate(ROUTE_HOME) {
+                                        popUpTo(ROUTE_START_GATE) { inclusive = true }
+                                        launchSingleTop = true
+                                    }
+                                },
+                                onPlayWelcomeAudio = {
+                                    // Preserved welcome audio callback hook (no forced auto-navigation)
+                                    analyticsManager.logScreenView("welcome_audio_triggered")
+                                },
+                                onOpenCalendar = {
+                                    navController.navigate(ROUTE_CALENDAR)
+                                },
+                                todayBirthdaysCount = todayCount
+                            )
+                        }
+
                         composable(ROUTE_GRAND_LAUNCH) {
                             GrandLaunchScreen(
                                 onConfirm = {
@@ -649,6 +685,71 @@ private fun KaadhalOlaichuvadiApp(
                                         launchSingleTop = true
                                     }
                                 }
+                            )
+                        }
+
+                        composable(ROUTE_CALENDAR) {
+                            LaunchedEffect(Unit) {
+                                BirthdayStore.ensureLoaded(context)
+                            }
+                            val allBirthdays by BirthdayStore.entries.collectAsStateWithLifecycle()
+                            var selectedBirthdayPhotoUri by remember { mutableStateOf<android.net.Uri?>(null) }
+                            var birthdayStatusMessage by remember { mutableStateOf<String?>(null) }
+                            val birthdayPhotoPicker = rememberLauncherForActivityResult(
+                                contract = ActivityResultContracts.PickVisualMedia()
+                            ) { uri ->
+                                if (uri != null && isOwnerAuthorizedNow()) {
+                                    selectedBirthdayPhotoUri = uri
+                                }
+                            }
+                            val calendarDay = remember {
+                                TamilCalendarRepository.getDay(BirthdayDateMatcher.formatDisplayDateKey())
+                            }
+                            TamilCalendarAndBirthdayScreen(
+                                calendarDay = calendarDay,
+                                allBirthdays = allBirthdays,
+                                isAuthorizedAdmin = isUserSignedIn && isOwnerAuthorizedNow(),
+                                onBack = { navController.popBackStack() },
+                                onPickBirthdayPhoto = {
+                                    if (isOwnerAuthorizedNow()) {
+                                        birthdayPhotoPicker.launch(
+                                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                                        )
+                                    }
+                                },
+                                selectedPhotoUri = selectedBirthdayPhotoUri,
+                                onClearSelectedPhoto = { selectedBirthdayPhotoUri = null },
+                                onAddBirthday = { name, dateDdMm, wish ->
+                                    if (isOwnerAuthorizedNow()) {
+                                        val ownerEmail = runCatching {
+                                            safeFirebaseAuth(context)?.currentUser?.email
+                                        }.getOrNull().orEmpty()
+                                        scope.launch {
+                                            val result = BirthdayStore.addEntry(
+                                                context = context,
+                                                name = name,
+                                                dateDdMm = dateDdMm,
+                                                wishMessage = wish,
+                                                photoUri = selectedBirthdayPhotoUri,
+                                                createdByEmail = ownerEmail
+                                            )
+                                            result.onSuccess {
+                                                selectedBirthdayPhotoUri = null
+                                                birthdayStatusMessage = context.getString(R.string.birthday_saved_msg)
+                                            }.onFailure { err ->
+                                                birthdayStatusMessage = err.localizedMessage
+                                                    ?: context.getString(R.string.msg_share_error)
+                                            }
+                                        }
+                                    }
+                                },
+                                onDeleteBirthday = { entryId ->
+                                    if (isOwnerAuthorizedNow()) {
+                                        BirthdayStore.deleteEntry(context, entryId)
+                                        birthdayStatusMessage = context.getString(R.string.birthday_deleted_msg)
+                                    }
+                                },
+                                adminStatusMessage = birthdayStatusMessage
                             )
                         }
 
@@ -677,6 +778,7 @@ private fun KaadhalOlaichuvadiApp(
                                 onOpenSettings = { navController.navigate(ROUTE_SETTINGS) },
                                 onOpenWebsite = { navController.navigate(ROUTE_OFFICIAL_WEBSITE) },
                                 onOpenAiChat = { navController.navigate(ROUTE_AI_CHAT) },
+                                onOpenCalendar = { navController.navigate(ROUTE_CALENDAR) },
                                 selectedLanguage = currentLanguage,
                                 dailyTranslationStatus = dailyKural?.let(translationStatusFor)
                                     ?: TranslationStatus.OriginalTamil
