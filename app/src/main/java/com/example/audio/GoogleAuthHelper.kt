@@ -17,6 +17,8 @@ import androidx.credentials.exceptions.NoCredentialException
 import com.example.R
 import com.example.isFirebaseInitialized
 import com.example.safeFirebaseAuth
+import com.google.android.gms.common.api.ApiException
+import com.google.android.gms.common.api.CommonStatusCodes
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
@@ -59,16 +61,110 @@ internal fun resolveDefaultWebClientId(context: Context): String? {
         ?.takeIf { it.isNotBlank() && it != "null" }
 }
 
+private fun findApiException(throwable: Throwable?): ApiException? {
+    var current = throwable
+    var depth = 0
+    while (current != null && depth < 6) {
+        if (current is ApiException) return current
+        current = current.cause
+        depth++
+    }
+    return null
+}
+
 /**
- * Maps Credential Manager, Google ID, and Firebase Auth failures into clear
- * Tamil/English messages so sign-in issues never fail silently on screen.
+ * Distinguishes a real user dismiss from Google Play Services returning a
+ * cancellation exception that actually carries a configuration, SHA-1, reauth,
+ * or network failure message.
  */
-internal fun mapGoogleSignInError(throwable: Throwable): String {
-    val rawMessage = throwable.localizedMessage?.trim().orEmpty()
-    val lower = rawMessage.lowercase()
-    return when {
+internal fun isLikelyUserCancellation(exception: GetCredentialCancellationException): Boolean {
+    val msg = listOfNotNull(exception.message, exception.cause?.message)
+        .joinToString(" ")
+        .trim()
+        .lowercase()
+    if (msg.isBlank()) return true
+    val errorKeywords = listOf(
+        "developer",
+        "sha",
+        "mismatch",
+        "284",
+        "reauth",
+        "network",
+        "disabled",
+        "config",
+        "play services",
+        "not found",
+        "invalid",
+        "error",
+        "failed",
+        "10:",
+        "12500",
+        "[10]",
+        "[16]",
+        "[7]"
+    )
+    if (errorKeywords.any { msg.contains(it) }) return false
+    return msg.contains("cancel") || msg.contains("dismiss") || msg.contains("back")
+}
+
+/**
+ * Maps Credential Manager, Google ID, Play Services ApiException, and Firebase Auth
+ * failures into a clear Tamil/English diagnostic message containing the root-cause
+ * category (SHA-1 mismatch, disabled provider, network error, etc.) plus the exact
+ * failing stage, exception class, error code, and message.
+ */
+internal fun mapGoogleSignInError(
+    throwable: Throwable,
+    stage: String = "GoogleSignIn"
+): String {
+    val apiEx = findApiException(throwable)
+    val rawMessage = throwable.localizedMessage?.trim()
+        ?.takeIf { it.isNotBlank() }
+        ?: throwable.cause?.localizedMessage?.trim().orEmpty()
+    val lower = (rawMessage + " " + (throwable.cause?.message.orEmpty())).lowercase()
+    val exceptionName = throwable::class.java.simpleName.ifBlank { "Exception" }
+    val errorCode = when {
+        throwable is FirebaseAuthException -> throwable.errorCode
+        apiEx != null -> "${apiEx.statusCode} (${CommonStatusCodes.getStatusCodeString(apiEx.statusCode)})"
+        throwable is GetCredentialException -> throwable.type
+        else -> "N/A"
+    }
+
+    val isSha1Mismatch = apiEx?.statusCode == CommonStatusCodes.DEVELOPER_ERROR ||
+        apiEx?.statusCode == 10 ||
+        lower.contains("developer_error") ||
+        lower.contains("developer error") ||
+        lower.contains("developer console") ||
+        lower.contains("28444") ||
+        lower.contains("10:") ||
+        lower.contains("[10]") ||
+        lower.contains("reauth") ||
+        lower.contains("[16]") ||
+        lower.contains("sha-1") ||
+        lower.contains("sha1")
+
+    val isDisabledProvider = (throwable is FirebaseAuthException &&
+        throwable.errorCode == "ERROR_OPERATION_NOT_ALLOWED") ||
+        lower.contains("operation_not_allowed") ||
+        lower.contains("provider is disabled")
+
+    val isNetworkError = throwable is FirebaseNetworkException ||
+        (throwable is FirebaseAuthException && throwable.errorCode == "ERROR_NETWORK_REQUEST_FAILED") ||
+        apiEx?.statusCode == CommonStatusCodes.NETWORK_ERROR ||
+        lower.contains("network")
+
+    val summary = when {
+        isSha1Mismatch ->
+            "SHA-1 mismatch / DEVELOPER_ERROR (10): இந்த APK கையொப்பத்தின் SHA-1 / Web Client ID Firebase Console-இல் சரியாக இணைக்கப்பட்டுள்ளதா எனச் சரிபார்க்கவும்."
+
+        isDisabledProvider ->
+            "Google Sign-In Provider முடக்கப்பட்டுள்ளது (Disabled provider): Firebase Console → Authentication → Sign-in method → Google-ஐ இயக்கவும்."
+
+        isNetworkError ->
+            "இணைய இணைப்புப் பிழை (Network error): இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்."
+
         throwable is NoCredentialException ->
-            "Google கணக்கு கிடைக்கவில்லை (No Google account found). சாதனத்தில் Gmail கணக்கைச் சேர்த்து, Google Play சேவைகள் புதுப்பிக்கப்பட்டுள்ளதா எனச் சரிபார்க்கவும். APK-இன் SHA-1 Firebase-இல் இணைக்கப்படவில்லை என்றாலும் இது ஏற்படலாம்."
+            "Google கணக்கு கிடைக்கவில்லை (No Google account / NoCredentialException). சாதனத்தில் Gmail கணக்கைச் சேர்த்து, Google Play சேவைகளைப் புதுப்பித்து, APK-இன் SHA-1 Firebase-இல் உள்ளதா எனச் சரிபார்க்கவும்."
 
         throwable is GetCredentialProviderConfigurationException ->
             "Google உள்நுழைவுச் சேவை இந்தச் சாதனத்தில் தயாராக இல்லை (Provider not configured). Google Play சேவைகளைப் புதுப்பித்து மீண்டும் முயற்சிக்கவும்."
@@ -77,40 +173,39 @@ internal fun mapGoogleSignInError(throwable: Throwable): String {
             "இந்தச் சாதனத்தில் Credential Manager ஆதரிக்கப்படவில்லை (Unsupported on this device)."
 
         throwable is GoogleIdTokenParsingException ->
-            "Google சான்று டோக்கனைச் சரிபார்க்க முடியவில்லை (Invalid Google ID token). Web Client ID / google-services.json சரியாக உள்ளதா எனச் சரிபார்க்கவும்."
-
-        throwable is FirebaseNetworkException || lower.contains("network") ->
-            "இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும் (Network error during Google Sign-In)."
+            "Google சான்று டோக்கனைச் சரிபார்க்க முடியவில்லை (GoogleIdTokenCredential parsing failed). Web Client ID / google-services.json சரியாக உள்ளதா எனச் சரிபார்க்கவும்."
 
         throwable is FirebaseAuthException -> when (throwable.errorCode) {
             "ERROR_INVALID_CREDENTIAL" ->
-                "Google உள்நுழைவுச் சான்று செல்லுபடியாகவில்லை (Invalid credential). மீண்டும் முயற்சிக்கவும்."
+                "Google உள்நுழைவுச் சான்று செல்லுபடியாகவில்லை (ERROR_INVALID_CREDENTIAL). மீண்டும் முயற்சிக்கவும்."
             "ERROR_USER_DISABLED" ->
-                "இந்தக் கணக்கு முடக்கப்பட்டுள்ளது (Account disabled)."
-            "ERROR_OPERATION_NOT_ALLOWED" ->
-                "Firebase Console-இல் Google Sign-In இயக்கப்படவில்லை (Provider disabled)."
-            "ERROR_NETWORK_REQUEST_FAILED" ->
-                "இணைய இணைப்பு தோல்வியடைந்தது (Network error). மீண்டும் முயற்சிக்கவும்."
+                "இந்தக் கணக்கு முடக்கப்பட்டுள்ளது (ERROR_USER_DISABLED)."
+            "ERROR_ACCOUNT_EXISTS_WITH_DIFFERENT_CREDENTIAL" ->
+                "இந்த மின்னஞ்சல் வேறொரு உள்நுழைவு முறையுடன் பதிவு செய்யப்பட்டுள்ளது."
             else ->
-                "Firebase உள்நுழைவு தோல்வி (${throwable.errorCode}): ${rawMessage.ifBlank { "Please try again." }}"
+                "Firebase உள்நுழைவு தோல்வி (${throwable.errorCode})."
         }
 
-        lower.contains("developer error") || lower.contains("10:") || lower.contains("reauth") ->
-            "Google Sign-In அமைப்புப் பிழை (SHA-1 / Web Client ID mismatch). இந்த APK கையொப்பத்தின் SHA-1 Firebase Console-இல் உள்ளதா எனச் சரிபார்க்கவும்."
-
-        throwable is GetCredentialException ->
-            if (rawMessage.isNotBlank()) {
-                "கூகுள் உள்நுழைவு தோல்வியடைந்தது (Sign-In failed): $rawMessage"
-            } else {
-                "கூகுள் உள்நுழைவு தோல்வியடைந்தது (Sign-In failed). மீண்டும் முயற்சிக்கவும்."
-            }
-
-        rawMessage.isNotBlank() ->
-            "கூகுள் உள்நுழைவு தோல்வி: $rawMessage"
+        apiEx?.statusCode == 12500 ->
+            "Google Sign-In தோல்வி (SIGN_IN_FAILED / 12500): SHA-1, OAuth consent screen அல்லது Support email Firebase Console-இல் அமைக்கப்பட்டுள்ளதா எனச் சரிபார்க்கவும்."
 
         else ->
-            "கூகுள் உள்நுழைவு தோல்வியடைந்தது (Google Sign-In failed). மீண்டும் முயற்சிக்கவும்."
+            "கூகுள் உள்நுழைவு தோல்வியடைந்தது (Google Sign-In failed)."
     }
+
+    val details = buildString {
+        appendLine(summary)
+        appendLine()
+        appendLine("Stage: $stage")
+        appendLine("Exception: $exceptionName")
+        appendLine("Code: $errorCode")
+        if (rawMessage.isNotBlank()) {
+            append("Message: $rawMessage")
+        } else {
+            append("Message: (empty)")
+        }
+    }
+    return details
 }
 
 fun attemptAutoSignIn(
@@ -170,7 +265,7 @@ fun attemptAutoSignIn(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.d(AUTH_TAG, "Silent auto sign-in unavailable: ${e.message}")
+            Log.d(AUTH_TAG, "Silent auto sign-in unavailable: ${e::class.java.simpleName}: ${e.message}")
             onUnauthenticated()
         }
     }
@@ -185,47 +280,86 @@ fun onGoogleSignInClicked(
     onAuthCancelled: () -> Unit = {}
 ) {
     if (!isFirebaseInitialized(context) || safeFirebaseAuth(context) == null) {
-        onAuthError(context.getString(R.string.firebase_not_configured_signin))
+        val msg = context.getString(R.string.firebase_not_configured_signin)
+        Log.e(AUTH_TAG, "Google Sign-In aborted at Stage=FirebaseInit Code=FIREBASE_NOT_INITIALIZED: FirebaseApp/FirebaseAuth unavailable.")
+        onAuthError(msg)
         return
     }
     val activity = context.findActivity() ?: run {
-        onAuthError("கூகுள் உள்நுழைவைத் தொடங்க இயலவில்லை (Activity unavailable). மீண்டும் முயற்சிக்கவும்.")
+        Log.e(AUTH_TAG, "Google Sign-In aborted: Activity context not found.")
+        onAuthError("கூகுள் உள்நுழைவைத் தொடங்க இயலவில்லை (Activity unavailable).\n\nStage: ActivityLookup\nCode: NO_ACTIVITY")
         return
     }
     val clientId = resolveDefaultWebClientId(context) ?: run {
+        val msg = context.getString(R.string.auth_missing_web_client_id)
         Log.e(AUTH_TAG, "Google Sign-In aborted: default_web_client_id string resource is missing or blank.")
-        onAuthError(context.getString(R.string.auth_missing_web_client_id))
+        onAuthError("$msg\n\nStage: ConfigLookup\nCode: MISSING_DEFAULT_WEB_CLIENT_ID")
         return
     }
+    Log.i(AUTH_TAG, "Starting Google Sign-In with CredentialManager (package=${context.packageName})")
     val signInOption = GetSignInWithGoogleOption.Builder(serverClientId = clientId).build()
     val request = GetCredentialRequest.Builder()
         .addCredentialOption(signInOption)
         .build()
 
     scope.launch {
+        var stage = "CredentialManager"
         try {
-            val cred = credentialManager.getCredential(activity, request).credential
-            if (cred is CustomCredential && cred.type == TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
-                val activeAuth = safeFirebaseAuth(context) ?: run {
-                    onAuthError(context.getString(R.string.firebase_not_configured_signin))
-                    return@launch
-                }
-                val token = GoogleIdTokenCredential.createFrom(cred.data).idToken
-                activeAuth.signInWithCredential(
-                    GoogleAuthProvider.getCredential(token, null)
-                ).await()
-                onAuthSuccess()
-            } else {
-                onAuthError("எதிர்பாராத உள்நுழைவு சான்று வகை (Unexpected credential type).")
+            val response = credentialManager.getCredential(activity, request)
+            val cred = response.credential
+            Log.i(AUTH_TAG, "CredentialManager returned credential class=${cred::class.java.simpleName}, type=${cred.type}")
+
+            if (cred !is CustomCredential || cred.type != TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
+                val msg = "எதிர்பாராத உள்நுழைவு சான்று வகை (Unexpected credential type).\n\nStage: CredentialValidation\nCode: ${cred.type}\nMessage: Received ${cred::class.java.simpleName}"
+                Log.e(AUTH_TAG, msg)
+                onAuthError(msg)
+                return@launch
             }
+
+            stage = "GoogleIdTokenCredential"
+            val idTokenCredential = GoogleIdTokenCredential.createFrom(cred.data)
+            val token = idTokenCredential.idToken
+            if (token.isBlank()) {
+                val msg = "Google ID டோக்கன் காலியாக உள்ளது (Empty Google ID token).\n\nStage: GoogleIdTokenCredential\nCode: EMPTY_ID_TOKEN"
+                Log.e(AUTH_TAG, msg)
+                onAuthError(msg)
+                return@launch
+            }
+            Log.i(AUTH_TAG, "Parsed GoogleIdTokenCredential for id=${idTokenCredential.id}")
+
+            stage = "FirebaseAuth"
+            val activeAuth = safeFirebaseAuth(context) ?: run {
+                val msg = context.getString(R.string.firebase_not_configured_signin)
+                Log.e(AUTH_TAG, "FirebaseAuth became null before signInWithCredential.")
+                onAuthError("$msg\n\nStage: FirebaseAuth\nCode: FIREBASE_AUTH_NULL")
+                return@launch
+            }
+            val authResult = activeAuth.signInWithCredential(
+                GoogleAuthProvider.getCredential(token, null)
+            ).await()
+            if (authResult.user == null) {
+                val msg = "Firebase உள்நுழைவு பயனர் விவரத்தைத் தரவில்லை (authResult.user is null).\n\nStage: FirebaseAuth\nCode: NULL_USER"
+                Log.e(AUTH_TAG, msg)
+                onAuthError(msg)
+                return@launch
+            }
+            Log.i(AUTH_TAG, "FirebaseAuth sign-in succeeded for uid=${authResult.user?.uid}")
+            onAuthSuccess()
         } catch (e: GetCredentialCancellationException) {
-            Log.w(AUTH_TAG, "Google Sign-In flow cancelled or dismissed: ${e.message}", e)
-            onAuthCancelled()
+            if (isLikelyUserCancellation(e)) {
+                Log.w(AUTH_TAG, "Google Sign-In cancelled by user (type=${e.type}): ${e.message}", e)
+                onAuthCancelled()
+            } else {
+                val detailed = mapGoogleSignInError(e, stage = stage)
+                Log.e(AUTH_TAG, "Google Sign-In failed with cancellation wrapper at $stage:\n$detailed", e)
+                onAuthError(detailed)
+            }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.e(AUTH_TAG, "Google Sign-In failed", e)
-            onAuthError(mapGoogleSignInError(e))
+            val detailed = mapGoogleSignInError(e, stage = stage)
+            Log.e(AUTH_TAG, "Google Sign-In failed at $stage:\n$detailed", e)
+            onAuthError(detailed)
         }
     }
 }

@@ -8,7 +8,9 @@ import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.credentials.exceptions.GetCredentialCancellationException
 import androidx.credentials.exceptions.GetCredentialProviderConfigurationException
 import androidx.credentials.exceptions.NoCredentialException
 import androidx.test.core.app.ApplicationProvider
@@ -16,6 +18,7 @@ import com.example.analytics.ADMIN_EMAIL
 import com.example.analytics.AdminAccessState
 import com.example.ui.AdminDashboardDataState
 import com.example.ui.AdminDashboardUiState
+import com.example.audio.isLikelyUserCancellation
 import com.example.audio.mapGoogleSignInError
 import com.example.data.AppLanguage
 import com.example.data.KuralCollection
@@ -25,8 +28,13 @@ import com.example.share.KuralShareTemplate
 import com.example.share.ShareSignatureStore
 import com.example.share.SocialShareEngine
 import com.example.ui.screens.AdminDashboardScreen
+import com.example.ui.screens.SettingsScreen
 import com.example.ui.theme.KaadhalOlaichuvadiTheme
+import com.google.android.gms.common.api.ApiException
+import com.google.android.gms.common.api.CommonStatusCodes
+import com.google.android.gms.common.api.Status
 import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException
+import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.auth.FirebaseAuthException
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -154,28 +162,109 @@ class ShareSignatureAndAuthRobolectricTest {
     }
 
     @Test
-    fun mapGoogleSignInError_returnsClearBilingualMessages() {
-        val noCred = mapGoogleSignInError(NoCredentialException("No credential"))
+    fun mapGoogleSignInError_returnsDetailedStageCodeAndCategory() {
+        val noCred = mapGoogleSignInError(NoCredentialException("No credential"), stage = "CredentialManager")
         assertTrue(noCred.contains("SHA-1"))
-        assertTrue(noCred.contains("Gmail"))
+        assertTrue(noCred.contains("Stage: CredentialManager"))
+        assertTrue(noCred.contains("Message: No credential"))
 
         val providerMissing = mapGoogleSignInError(
-            GetCredentialProviderConfigurationException("Provider missing")
+            GetCredentialProviderConfigurationException("Provider missing"),
+            stage = "CredentialManager"
         )
         assertTrue(providerMissing.contains("Google Play"))
+        assertTrue(providerMissing.contains("Code:"))
 
         val tokenError = mapGoogleSignInError(
-            GoogleIdTokenParsingException(RuntimeException("Invalid token"))
+            GoogleIdTokenParsingException(RuntimeException("Invalid token")),
+            stage = "GoogleIdTokenCredential"
         )
         assertTrue(tokenError.contains("Web Client ID"))
+        assertTrue(tokenError.contains("Stage: GoogleIdTokenCredential"))
 
-        val authError = mapGoogleSignInError(
-            FirebaseAuthException("ERROR_OPERATION_NOT_ALLOWED", "Disabled")
+        val disabledProvider = mapGoogleSignInError(
+            FirebaseAuthException("ERROR_OPERATION_NOT_ALLOWED", "Disabled"),
+            stage = "FirebaseAuth"
         )
-        assertTrue(authError.contains("Google Sign-In"))
+        assertTrue(disabledProvider.contains("Disabled provider"))
+        assertTrue(disabledProvider.contains("Code: ERROR_OPERATION_NOT_ALLOWED"))
+        assertTrue(disabledProvider.contains("Stage: FirebaseAuth"))
 
-        val devError = mapGoogleSignInError(IllegalStateException("10: Developer error"))
-        assertTrue(devError.contains("SHA-1"))
+        val shaMismatchApiEx = mapGoogleSignInError(
+            RuntimeException("Wrapped", ApiException(Status(CommonStatusCodes.DEVELOPER_ERROR))),
+            stage = "CredentialManager"
+        )
+        assertTrue(shaMismatchApiEx.contains("SHA-1 mismatch"))
+        assertTrue(shaMismatchApiEx.contains("10"))
+
+        val networkApiEx = mapGoogleSignInError(
+            ApiException(Status(CommonStatusCodes.NETWORK_ERROR)),
+            stage = "FirebaseAuth"
+        )
+        assertTrue(networkApiEx.contains("Network error"))
+        assertTrue(networkApiEx.contains("7"))
+
+        val firebaseNet = mapGoogleSignInError(
+            FirebaseNetworkException("Offline"),
+            stage = "FirebaseAuth"
+        )
+        assertTrue(firebaseNet.contains("Network error"))
+        assertTrue(firebaseNet.contains("Offline"))
+    }
+
+    @Test
+    fun isLikelyUserCancellation_distinguishesRealCancelFromPlayServicesErrors() {
+        assertTrue(
+            isLikelyUserCancellation(
+                GetCredentialCancellationException("activity is cancelled by the user.")
+            )
+        )
+        assertFalse(
+            isLikelyUserCancellation(
+                GetCredentialCancellationException("[16] Account reauth failed.")
+            )
+        )
+        assertFalse(
+            isLikelyUserCancellation(
+                GetCredentialCancellationException("Developer console is not set up correctly (10)")
+            )
+        )
+        assertFalse(
+            isLikelyUserCancellation(
+                GetCredentialCancellationException("[28444] Developer error")
+            )
+        )
+    }
+
+    @Test
+    fun settingsScreen_displaysAuthErrorDialogAndRedBannerWithExactDetails() {
+        val sampleError = "SHA-1 mismatch / DEVELOPER_ERROR (10)\nStage: CredentialManager\nCode: 10"
+        var dismissed = false
+        composeRule.setContent {
+            KaadhalOlaichuvadiTheme {
+                SettingsScreen(
+                    adminAccessState = AdminAccessState.SignedOut,
+                    isUserSignedIn = false,
+                    authErrorMessage = sampleError,
+                    onDismissAuthError = { dismissed = true },
+                    onBack = {},
+                    onOpenAbout = {},
+                    onOpenAdminDashboard = {}
+                )
+            }
+        }
+        composeRule.waitForIdle()
+        // AlertDialog pops immediately so user can never miss the error
+        composeRule.onNodeWithTag("settings_auth_error_dialog").assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_auth_error_dialog_ok").performClick()
+        composeRule.waitForIdle()
+
+        // Red error banner stays visible in the Account card until explicitly dismissed
+        composeRule.onNode(hasScrollAction())
+            .performScrollToNode(hasTestTag("settings_auth_error_banner"))
+        composeRule.onNodeWithTag("settings_auth_error_banner").assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_auth_error_dismiss").performClick()
+        assertTrue(dismissed)
     }
 
     @Test

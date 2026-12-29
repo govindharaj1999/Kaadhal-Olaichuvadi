@@ -454,6 +454,13 @@
 
     <!-- Auth Error Helper -->
     <string name="auth_missing_web_client_id">Google உள்நுழைவுக்கான Web Client ID (default_web_client_id) கிடைக்கவில்லை. google-services.json இணைக்கப்பட்டுள்ளதா எனச் சரிபார்க்கவும்.</string>
+    <string name="settings_auth_error_title">Google உள்நுழைவு தோல்வி (Sign-In Error)</string>
+    <string name="settings_auth_error_ok">சரி (OK)</string>
+    <string name="settings_auth_error_retry">மீண்டும் முயற்சி</string>
+    <string name="settings_auth_error_dismiss">மூடு</string>
+    <string name="settings_auth_error_copy">நகலெடு</string>
+    <string name="settings_auth_error_copied">பிழை விவரம் நகலெடுக்கப்பட்டது</string>
+    <string name="settings_auth_signing_in">உள்நுழைகிறது…</string>
 
     <!-- Owner-only Copy & Share Signature Settings -->
     <string name="admin_signature_title">கையொப்ப அமைப்புகள் (Signature Settings)</string>

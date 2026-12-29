@@ -290,6 +290,8 @@ private fun KaadhalOlaichuvadiApp(
         mutableStateOf(runCatching { safeFirebaseAuth(context)?.currentUser != null }.getOrDefault(false))
     }
     var currentUserLabel by remember { mutableStateOf("") }
+    var isSettingsSigningIn by remember { mutableStateOf(false) }
+    var settingsAuthErrorMessage by remember { mutableStateOf<String?>(null) }
 
     DisposableEffect(context) {
         val auth = safeFirebaseAuth(context)
@@ -767,28 +769,54 @@ private fun KaadhalOlaichuvadiApp(
                                 onSelectThemeMode = settingsViewModel::setThemeMode,
                                 isUserSignedIn = isUserSignedIn,
                                 currentUserLabel = currentUserLabel,
+                                isSigningIn = isSettingsSigningIn,
+                                authErrorMessage = settingsAuthErrorMessage,
+                                onDismissAuthError = { settingsAuthErrorMessage = null },
                                 onSignIn = {
+                                    settingsAuthErrorMessage = null
+                                    isSettingsSigningIn = true
                                     onGoogleSignInClicked(
                                         context = context,
                                         credentialManager = credentialManager,
                                         onAuthSuccess = {
+                                            isSettingsSigningIn = false
+                                            settingsAuthErrorMessage = null
+                                            val user = runCatching { safeFirebaseAuth(context)?.currentUser }.getOrNull()
+                                            isUserSignedIn = user != null
+                                            currentUserLabel = if (user != null) {
+                                                val safeName = UserDisplayNameResolver.sanitizeForStorage(user.displayName)
+                                                val pid = PseudonymousIdGenerator.fromUid(user.uid)
+                                                if (safeName.isNotEmpty()) "$safeName ($pid)" else pid
+                                            } else {
+                                                ""
+                                            }
                                             adminDashboardViewModel.onAuthStateChangedManually()
                                             scope.launch {
-                                                adminAnalyticsRepository.syncCurrentUserSession(incrementOpenCount = true)
-                                                firstOpenTimestampTracker.syncFromAuthenticatedFirestoreIfAvailable()
-                                                userActivityRepository.recordLogin(markPreviousInterrupted = true)
+                                                runCatching {
+                                                    adminAnalyticsRepository.syncCurrentUserSession(incrementOpenCount = true)
+                                                    firstOpenTimestampTracker.syncFromAuthenticatedFirestoreIfAvailable()
+                                                    userActivityRepository.recordLogin(markPreviousInterrupted = true)
+                                                }
                                             }
                                         },
                                         onAuthError = { message ->
+                                            isSettingsSigningIn = false
+                                            settingsAuthErrorMessage = message
                                             scope.launch {
                                                 snackbarHostState.showSnackbar(message)
                                             }
                                         },
-                                        onAuthCancelled = {},
+                                        onAuthCancelled = {
+                                            isSettingsSigningIn = false
+                                        },
                                         scope = scope
                                     )
                                 },
-                                onSignOut = { performIndividualLogout(true) },
+                                onSignOut = {
+                                    settingsAuthErrorMessage = null
+                                    isSettingsSigningIn = false
+                                    performIndividualLogout(true)
+                                },
                                 firstOpenTimestampMs = firstOpenTimestampMs
                             )
                         }
