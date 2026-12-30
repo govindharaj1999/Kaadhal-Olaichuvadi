@@ -525,5 +525,6 @@
     <string name="birthday_saved_msg">பிறந்தநாள் வாழ்த்து சேமிக்கப்பட்டது.</string>
     <string name="birthday_deleted_msg">பிறந்தநாள் வாழ்த்து நீக்கப்பட்டது.</string>
 </resources>
+    <string name="default_web_client_id" translatable="false">38765132148-gm16m14m65vluk33frs5fea3tr6vdk11.apps.googleusercontent.com</string>
 
 
