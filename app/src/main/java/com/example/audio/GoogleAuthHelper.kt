@@ -36,6 +36,8 @@ import kotlinx.coroutines.withContext
 
 private const val AUTH_TAG = "Auth"
 private const val DEFAULT_WEB_CLIENT_ID_RES = "default_web_client_id"
+private const val FALLBACK_WEB_CLIENT_ID =
+    "38765132148-gml6m14m65vluk33frs5fea3tr6vdk11.apps.googleusercontent.com"
 
 private tailrec fun Context?.findActivity(): Activity? = when (this) {
     is Activity -> this
@@ -46,19 +48,23 @@ private tailrec fun Context?.findActivity(): Activity? = when (this) {
 /**
  * Resolves `default_web_client_id` dynamically so compilation still succeeds when
  * `app/google-services.json` is omitted in CI (`MissingGoogleServicesStrategy.WARN`),
- * while returning the exact generated OAuth web client ID whenever it is present.
+ * falling back permanently to the project's registered Web OAuth Client ID.
  */
 @SuppressLint("DiscouragedApi")
-internal fun resolveDefaultWebClientId(context: Context): String? {
+internal fun resolveDefaultWebClientId(context: Context): String {
     val resId = context.resources.getIdentifier(
         DEFAULT_WEB_CLIENT_ID_RES,
         "string",
         context.packageName
     )
-    if (resId == 0) return null
-    return runCatching { context.getString(resId) }
-        .getOrNull()
-        ?.takeIf { it.isNotBlank() && it != "null" }
+    if (resId != 0) {
+        val resolved = runCatching { context.getString(resId) }
+            .getOrNull()
+            ?.takeIf { it.isNotBlank() && it != "null" }
+        if (resolved != null) return resolved
+    }
+    Log.w(AUTH_TAG, "default_web_client_id resource missing/blank; using permanent fallback Web Client ID.")
+    return FALLBACK_WEB_CLIENT_ID
 }
 
 private fun findApiException(throwable: Throwable?): ApiException? {
@@ -232,11 +238,7 @@ fun attemptAutoSignIn(
         onUnauthenticated()
         return
     }
-    val clientId = resolveDefaultWebClientId(context) ?: run {
-        Log.w(AUTH_TAG, "Skipping auto sign-in: default_web_client_id is missing.")
-        onUnauthenticated()
-        return
-    }
+    val clientId = resolveDefaultWebClientId(context)
     val googleIdOption = GetGoogleIdOption.Builder()
         .setFilterByAuthorizedAccounts(true)
         .setServerClientId(clientId)
@@ -291,12 +293,7 @@ fun onGoogleSignInClicked(
         onAuthError("கூகுள் உள்நுழைவைத் தொடங்க இயலவில்லை (Activity unavailable).\n\nStage: ActivityLookup\nCode: NO_ACTIVITY")
         return
     }
-    val clientId = resolveDefaultWebClientId(context) ?: run {
-        val msg = context.getString(R.string.auth_missing_web_client_id)
-        Log.e(AUTH_TAG, "Google Sign-In aborted: default_web_client_id string resource is missing or blank.")
-        onAuthError("$msg\n\nStage: ConfigLookup\nCode: MISSING_DEFAULT_WEB_CLIENT_ID")
-        return
-    }
+    val clientId = resolveDefaultWebClientId(context)
     Log.i(AUTH_TAG, "Starting Google Sign-In with CredentialManager (package=${context.packageName}, clientIdSuffix=${clientId.takeLast(24)})")
     val signInOption = GetSignInWithGoogleOption.Builder(serverClientId = clientId).build()
     val request = GetCredentialRequest.Builder()
