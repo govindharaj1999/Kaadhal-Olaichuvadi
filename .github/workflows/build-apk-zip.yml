@@ -52,7 +52,11 @@ jobs:
           if [ -s "debug.keystore" ]; then
             echo "Using existing debug.keystore."
           elif [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
-            printf '%s' "$DEBUG_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 --decode > debug.keystore
+            if ! printf '%s' "$DEBUG_KEYSTORE_BASE64" | tr -d ' \t\r\n' | base64 -d > debug.keystore; then
+              rm -f debug.keystore
+              echo "ERROR: Failed to base64-decode DEBUG_KEYSTORE_BASE64 secret after stripping whitespace/newlines."
+              exit 1
+            fi
             if [ ! -s "debug.keystore" ] || ! keytool -list -keystore debug.keystore -storepass android >/dev/null 2>&1; then
               rm -f debug.keystore
               echo "ERROR: DEBUG_KEYSTORE_BASE64 secret decoded to an invalid or empty keystore."
@@ -72,6 +76,14 @@ jobs:
               -validity 10000 \
               -dname "CN=Android Debug,O=Android,C=US" >/dev/null 2>&1
             echo "Ephemeral debug keystore generated for CI debug build."
+          fi
+
+          echo "=== debug.keystore Fingerprints ==="
+          FINGERPRINTS="$(keytool -list -v -keystore debug.keystore -storepass android -alias androiddebugkey 2>/dev/null | grep -E '^\s*(SHA1|SHA256):' || true)"
+          if [ -n "$FINGERPRINTS" ]; then
+            echo "$FINGERPRINTS"
+          else
+            keytool -list -v -keystore debug.keystore -storepass android | grep -E '^\s*(SHA1|SHA256):' || true
           fi
 
       - name: Normalize and grant execute permission for gradlew
