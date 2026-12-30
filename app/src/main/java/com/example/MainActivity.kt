@@ -130,6 +130,7 @@ import com.aistudio.kaadhalolai.tvmkqz.features.qrcode.QrCodeScreen
 import com.aistudio.kaadhalolai.tvmkqz.features.qrcode.QrCodeViewModel
 import com.aistudio.kaadhalolai.tvmkqz.AppConfigRepository
 import com.aistudio.kaadhalolai.tvmkqz.AppLiveConfig
+import com.aistudio.kaadhalolai.tvmkqz.AutoWelcomeVoiceEffect
 import com.aistudio.kaadhalolai.tvmkqz.GoldDustParticles
 import com.aistudio.kaadhalolai.tvmkqz.LiveGrandBackground
 import com.aistudio.kaadhalolai.tvmkqz.TamilWelcomeSpeaker
@@ -641,11 +642,18 @@ private fun KaadhalOlaichuvadiApp(
                     Modifier
                 }
 
-                Box(
+                LiveGrandBackground(
+                    bgImageUrl = liveConfig.bgImageUrl,
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxSize()
-                        .background(MaterialTheme.colorScheme.background)
+                        .then(
+                            if (liveConfig.bgImageUrl.isBlank()) {
+                                Modifier.background(MaterialTheme.colorScheme.background)
+                            } else {
+                                Modifier
+                            }
+                        )
                         .then(contentInsetsModifier)
                 ) {
                     NavHost(
@@ -657,64 +665,53 @@ private fun KaadhalOlaichuvadiApp(
                         popExitTransition = { fadeOut(animationSpec = tween(durationMillis = 140)) },
                         modifier = Modifier
                             .fillMaxSize()
-                            .background(MaterialTheme.colorScheme.background)
+                            .then(
+                                if (liveConfig.bgImageUrl.isBlank()) {
+                                    Modifier.background(MaterialTheme.colorScheme.background)
+                                } else {
+                                    Modifier
+                                }
+                            )
                     ) {
                         composable(ROUTE_START_GATE) {
                             LaunchedEffect(Unit) {
                                 BirthdayStore.ensureLoaded(context)
                             }
+                            AutoWelcomeVoiceEffect()
                             val allBirthdays by BirthdayStore.entries.collectAsStateWithLifecycle()
                             val todayDdMm = remember { BirthdayDateMatcher.formatTodayDdMm() }
                             val todayCount = remember(allBirthdays, todayDdMm) {
                                 BirthdayDateMatcher.filterMatchingToday(allBirthdays, todayDdMm).size
                             }
+                            var skippedInitialAudioCallback by remember { mutableStateOf(false) }
                             val welcomeSpeaker = remember(context) { TamilWelcomeSpeaker(context) }
                             DisposableEffect(welcomeSpeaker) {
                                 onDispose { welcomeSpeaker.stopAndRelease() }
                             }
                             Box(modifier = Modifier.fillMaxSize()) {
-                                if (liveConfig.bgImageUrl.isNotBlank()) {
-                                    LiveGrandBackground(bgImageUrl = liveConfig.bgImageUrl) {
-                                        KaadhalAppWithStartGate(
-                                            onStartClicked = {
-                                                welcomeSpeaker.stop()
-                                                navController.navigate(ROUTE_HOME) {
-                                                    popUpTo(ROUTE_START_GATE) { inclusive = true }
-                                                    launchSingleTop = true
-                                                }
-                                            },
-                                            onPlayWelcomeAudio = {
-                                                welcomeSpeaker.speak("காதல் திருக்குறளுக்கு உங்களை அன்போடு வரவேற்பதில் மகிழ்ச்சி")
-                                                analyticsManager.logScreenView("welcome_audio_triggered")
-                                            },
-                                            onOpenCalendar = {
-                                                welcomeSpeaker.stop()
-                                                navController.navigate(ROUTE_CALENDAR)
-                                            },
-                                            todayBirthdaysCount = todayCount
-                                        )
-                                    }
-                                } else {
-                                    KaadhalAppWithStartGate(
-                                        onStartClicked = {
-                                            welcomeSpeaker.stop()
-                                            navController.navigate(ROUTE_HOME) {
-                                                popUpTo(ROUTE_START_GATE) { inclusive = true }
-                                                launchSingleTop = true
-                                            }
-                                        },
-                                        onPlayWelcomeAudio = {
+                                KaadhalAppWithStartGate(
+                                    onStartClicked = {
+                                        welcomeSpeaker.stop()
+                                        navController.navigate(ROUTE_HOME) {
+                                            popUpTo(ROUTE_START_GATE) { inclusive = true }
+                                            launchSingleTop = true
+                                        }
+                                    },
+                                    onPlayWelcomeAudio = {
+                                        if (!skippedInitialAudioCallback) {
+                                            skippedInitialAudioCallback = true
+                                        } else {
                                             welcomeSpeaker.speak("காதல் திருக்குறளுக்கு உங்களை அன்போடு வரவேற்பதில் மகிழ்ச்சி")
-                                            analyticsManager.logScreenView("welcome_audio_triggered")
-                                        },
-                                        onOpenCalendar = {
-                                            welcomeSpeaker.stop()
-                                            navController.navigate(ROUTE_CALENDAR)
-                                        },
-                                        todayBirthdaysCount = todayCount
-                                    )
-                                    GoldDustParticles()
-                                }
+                                        }
+                                        analyticsManager.logScreenView("welcome_audio_triggered")
+                                    },
+                                    onOpenCalendar = {
+                                        welcomeSpeaker.stop()
+                                        navController.navigate(ROUTE_CALENDAR)
+                                    },
+                                    todayBirthdaysCount = todayCount
+                                )
+                                GoldDustParticles()
                             }
                         }
 
