@@ -16,7 +16,7 @@ android {
     applicationId = "com.aistudio.kaadhalolai.tvmkqz"
     minSdk = 24
     targetSdk = 37
-    versionCode = 2
+    versionCode = 3
     versionName = "1.1"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

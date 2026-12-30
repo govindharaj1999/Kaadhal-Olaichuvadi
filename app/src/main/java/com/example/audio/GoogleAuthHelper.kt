@@ -1,6 +1,5 @@
 package com.example.audio
 
-import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -14,8 +13,6 @@ import androidx.credentials.exceptions.GetCredentialException
 import androidx.credentials.exceptions.GetCredentialProviderConfigurationException
 import androidx.credentials.exceptions.GetCredentialUnsupportedException
 import androidx.credentials.exceptions.NoCredentialException
-import com.example.R
-import com.example.isFirebaseInitialized
 import com.example.safeFirebaseAuth
 import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.common.api.CommonStatusCodes
@@ -25,6 +22,7 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential.Companion.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
 import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException
 import com.google.firebase.FirebaseNetworkException
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthException
 import com.google.firebase.auth.GoogleAuthProvider
 import kotlinx.coroutines.CancellationException
@@ -35,36 +33,13 @@ import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 
 private const val AUTH_TAG = "Auth"
-private const val DEFAULT_WEB_CLIENT_ID_RES = "default_web_client_id"
-private const val FALLBACK_WEB_CLIENT_ID =
+internal const val GOOGLE_WEB_CLIENT_ID =
     "38765132148-gml6m14m65vluk33frs5fea3tr6vdk11.apps.googleusercontent.com"
 
 private tailrec fun Context?.findActivity(): Activity? = when (this) {
     is Activity -> this
     is ContextWrapper -> baseContext.findActivity()
     else -> null
-}
-
-/**
- * Resolves `default_web_client_id` dynamically so compilation still succeeds when
- * `app/google-services.json` is omitted in CI (`MissingGoogleServicesStrategy.WARN`),
- * falling back permanently to the project's registered Web OAuth Client ID.
- */
-@SuppressLint("DiscouragedApi")
-internal fun resolveDefaultWebClientId(context: Context): String {
-    val resId = context.resources.getIdentifier(
-        DEFAULT_WEB_CLIENT_ID_RES,
-        "string",
-        context.packageName
-    )
-    if (resId != 0) {
-        val resolved = runCatching { context.getString(resId) }
-            .getOrNull()
-            ?.takeIf { it.isNotBlank() && it != "null" }
-        if (resolved != null) return resolved
-    }
-    Log.w(AUTH_TAG, "default_web_client_id resource missing/blank; using permanent fallback Web Client ID.")
-    return FALLBACK_WEB_CLIENT_ID
 }
 
 private fun findApiException(throwable: Throwable?): ApiException? {
@@ -179,7 +154,7 @@ internal fun mapGoogleSignInError(
             "இந்தச் சாதனத்தில் Credential Manager ஆதரிக்கப்படவில்லை (Unsupported on this device)."
 
         throwable is GoogleIdTokenParsingException ->
-            "Google சான்று டோக்கனைச் சரிபார்க்க முடியவில்லை (GoogleIdTokenCredential parsing failed). Web Client ID / google-services.json சரியாக உள்ளதா எனச் சரிபார்க்கவும்."
+            "Google சான்று டோக்கனைச் சரிபார்க்க முடியவில்லை (GoogleIdTokenCredential parsing failed). Web Client ID சரியாக உள்ளதா எனச் சரிபார்க்கவும்."
 
         throwable is FirebaseAuthException -> when (throwable.errorCode) {
             "ERROR_INVALID_CREDENTIAL" ->
@@ -196,20 +171,18 @@ internal fun mapGoogleSignInError(
             "Google Sign-In தோல்வி (SIGN_IN_FAILED / 12500): SHA-1, OAuth consent screen அல்லது Support email Firebase Console-இல் அமைக்கப்பட்டுள்ளதா எனச் சரிபார்க்கவும்."
 
         else ->
-            "கூகுள் உள்நுழைவு தோல்வியடைந்தது (Google Sign-In failed)."
+            "$exceptionName: ${rawMessage.ifBlank { "(empty)" }}"
     }
 
+    val messageText = rawMessage.ifBlank { "(empty)" }
     val details = buildString {
         appendLine(summary)
         appendLine()
+        appendLine("$exceptionName: $messageText")
         appendLine("Stage: $stage")
         appendLine("Exception: $exceptionName")
         appendLine("Code: $errorCode")
-        if (rawMessage.isNotBlank()) {
-            append("Message: $rawMessage")
-        } else {
-            append("Message: (empty)")
-        }
+        append("Message: $messageText")
     }
     return details
 }
@@ -221,16 +194,7 @@ fun attemptAutoSignIn(
     onUnauthenticated: () -> Unit,
     scope: CoroutineScope
 ) {
-    if (!isFirebaseInitialized(context)) {
-        Log.w(AUTH_TAG, "Skipping auto sign-in: FirebaseApp is not initialized.")
-        onUnauthenticated()
-        return
-    }
-    val auth = safeFirebaseAuth(context) ?: run {
-        onUnauthenticated()
-        return
-    }
-    if (runCatching { auth.currentUser != null }.getOrDefault(false)) {
+    if (runCatching { FirebaseAuth.getInstance().currentUser != null }.getOrDefault(false)) {
         onAuthSuccess()
         return
     }
@@ -238,10 +202,9 @@ fun attemptAutoSignIn(
         onUnauthenticated()
         return
     }
-    val clientId = resolveDefaultWebClientId(context)
     val googleIdOption = GetGoogleIdOption.Builder()
         .setFilterByAuthorizedAccounts(true)
-        .setServerClientId(clientId)
+        .setServerClientId(GOOGLE_WEB_CLIENT_ID)
         .setAutoSelectEnabled(true)
         .build()
     val request = GetCredentialRequest.Builder()
@@ -252,12 +215,8 @@ fun attemptAutoSignIn(
         try {
             val cred = credentialManager.getCredential(activity, request).credential
             if (cred is CustomCredential && cred.type == TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
-                val activeAuth = safeFirebaseAuth(context) ?: run {
-                    onUnauthenticated()
-                    return@launch
-                }
                 val token = GoogleIdTokenCredential.createFrom(cred.data).idToken
-                activeAuth.signInWithCredential(
+                FirebaseAuth.getInstance().signInWithCredential(
                     GoogleAuthProvider.getCredential(token, null)
                 ).await()
                 onAuthSuccess()
@@ -267,7 +226,7 @@ fun attemptAutoSignIn(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.d(AUTH_TAG, "Silent auto sign-in unavailable: ${e::class.java.simpleName}: ${e.message}")
+            Log.d(AUTH_TAG, "Silent auto sign-in unavailable: ${e.javaClass.simpleName}: ${e.message}")
             onUnauthenticated()
         }
     }
@@ -282,20 +241,14 @@ fun onGoogleSignInClicked(
     onAuthCancelled: () -> Unit = {},
     onAuthCancelledWithDetails: ((String) -> Unit)? = null
 ) {
-    if (!isFirebaseInitialized(context) || safeFirebaseAuth(context) == null) {
-        val msg = context.getString(R.string.firebase_not_configured_signin)
-        Log.e(AUTH_TAG, "Google Sign-In aborted at Stage=FirebaseInit Code=FIREBASE_NOT_INITIALIZED: FirebaseApp/FirebaseAuth unavailable.")
+    val activity = context.findActivity() ?: run {
+        val msg = "IllegalStateException: Activity context not found.\n\nStage: ActivityLookup\nCode: NO_ACTIVITY"
+        Log.e(AUTH_TAG, msg)
         onAuthError(msg)
         return
     }
-    val activity = context.findActivity() ?: run {
-        Log.e(AUTH_TAG, "Google Sign-In aborted: Activity context not found.")
-        onAuthError("கூகுள் உள்நுழைவைத் தொடங்க இயலவில்லை (Activity unavailable).\n\nStage: ActivityLookup\nCode: NO_ACTIVITY")
-        return
-    }
-    val clientId = resolveDefaultWebClientId(context)
-    Log.i(AUTH_TAG, "Starting Google Sign-In with CredentialManager (package=${context.packageName}, clientIdSuffix=${clientId.takeLast(24)})")
-    val signInOption = GetSignInWithGoogleOption.Builder(serverClientId = clientId).build()
+    Log.i(AUTH_TAG, "Starting Google Sign-In directly with CredentialManager (package=${context.packageName}, clientIdSuffix=${GOOGLE_WEB_CLIENT_ID.takeLast(24)})")
+    val signInOption = GetSignInWithGoogleOption.Builder(serverClientId = GOOGLE_WEB_CLIENT_ID).build()
     val request = GetCredentialRequest.Builder()
         .addCredentialOption(signInOption)
         .build()
@@ -305,10 +258,10 @@ fun onGoogleSignInClicked(
         try {
             val response = credentialManager.getCredential(activity, request)
             val cred = response.credential
-            Log.i(AUTH_TAG, "CredentialManager returned credential class=${cred::class.java.simpleName}, type=${cred.type}")
+            Log.i(AUTH_TAG, "CredentialManager returned credential class=${cred.javaClass.simpleName}, type=${cred.type}")
 
             if (cred !is CustomCredential || cred.type != TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
-                val msg = "எதிர்பாராத உள்நுழைவு சான்று வகை (Unexpected credential type).\n\nStage: CredentialValidation\nCode: ${cred.type}\nMessage: Received ${cred::class.java.simpleName}"
+                val msg = "UnexpectedCredentialException: Received ${cred.javaClass.simpleName} (type=${cred.type})\n\nStage: CredentialValidation\nCode: ${cred.type}"
                 Log.e(AUTH_TAG, msg)
                 onAuthError(msg)
                 return@launch
@@ -318,7 +271,7 @@ fun onGoogleSignInClicked(
             val idTokenCredential = GoogleIdTokenCredential.createFrom(cred.data)
             val token = idTokenCredential.idToken
             if (token.isBlank()) {
-                val msg = "Google ID டோக்கன் காலியாக உள்ளது (Empty Google ID token).\n\nStage: GoogleIdTokenCredential\nCode: EMPTY_ID_TOKEN"
+                val msg = "IllegalStateException: Empty Google ID token.\n\nStage: GoogleIdTokenCredential\nCode: EMPTY_ID_TOKEN"
                 Log.e(AUTH_TAG, msg)
                 onAuthError(msg)
                 return@launch
@@ -326,17 +279,11 @@ fun onGoogleSignInClicked(
             Log.i(AUTH_TAG, "Parsed GoogleIdTokenCredential for id=${idTokenCredential.id}")
 
             stage = "FirebaseAuth"
-            val activeAuth = safeFirebaseAuth(context) ?: run {
-                val msg = context.getString(R.string.firebase_not_configured_signin)
-                Log.e(AUTH_TAG, "FirebaseAuth became null before signInWithCredential.")
-                onAuthError("$msg\n\nStage: FirebaseAuth\nCode: FIREBASE_AUTH_NULL")
-                return@launch
-            }
-            val authResult = activeAuth.signInWithCredential(
+            val authResult = FirebaseAuth.getInstance().signInWithCredential(
                 GoogleAuthProvider.getCredential(token, null)
             ).await()
             if (authResult.user == null) {
-                val msg = "Firebase உள்நுழைவு பயனர் விவரத்தைத் தரவில்லை (authResult.user is null).\n\nStage: FirebaseAuth\nCode: NULL_USER"
+                val msg = "IllegalStateException: authResult.user is null.\n\nStage: FirebaseAuth\nCode: NULL_USER"
                 Log.e(AUTH_TAG, msg)
                 onAuthError(msg)
                 return@launch
@@ -346,7 +293,7 @@ fun onGoogleSignInClicked(
         } catch (e: GetCredentialCancellationException) {
             if (isLikelyUserCancellation(e)) {
                 val rawMsg = e.message?.trim().takeUnless { it.isNullOrBlank() } ?: "(empty message)"
-                val cancelDetails = "Google Sign-In cancelled/aborted (Stage: $stage, Code: ${e.type}, Message: $rawMsg). If you picked an account without tapping Cancel, verify this APK's SHA-1 is registered in Firebase Console."
+                val cancelDetails = "${e.javaClass.simpleName}: $rawMsg (Stage: $stage, Code: ${e.type})"
                 Log.w(AUTH_TAG, cancelDetails, e)
                 onAuthCancelled()
                 onAuthCancelledWithDetails?.invoke(cancelDetails)

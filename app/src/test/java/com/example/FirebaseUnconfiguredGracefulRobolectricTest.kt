@@ -68,7 +68,7 @@ class FirebaseUnconfiguredGracefulRobolectricTest {
     }
 
     @Test
-    fun onGoogleSignInClicked_whenFirebaseUninitialized_returnsClearTamilNotice() = runTest {
+    fun onGoogleSignInClicked_doesNotReturnNotConfiguredNotice() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val scope = TestScope(dispatcher)
         val credentialManager = CredentialManager.create(context)
@@ -85,7 +85,8 @@ class FirebaseUnconfiguredGracefulRobolectricTest {
         scope.advanceUntilIdle()
 
         assertFalse(successCalled)
-        assertEquals(context.getString(R.string.firebase_not_configured_signin), errorMessage)
+        assertTrue(!errorMessage.isNullOrBlank())
+        assertFalse(errorMessage!!.contains("இணைக்கப்படவில்லை"))
     }
 
     @Test
