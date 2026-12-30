@@ -67,8 +67,7 @@
     <string name="reflection_error_blocked">இந்தக் கேள்விக்குப் பாதுகாப்பான பதில் உருவாக்க முடியவில்லை. உங்கள் கேள்வியைச் சற்று மாற்றி மீண்டும் முயற்சிக்கவும்.</string>
     <string name="reflection_error_region">உங்கள் பகுதியில் AI சேவை தற்போது கிடைக்கவில்லை. மற்ற குறள் வாசிப்பு முழுமையாக இணையமின்றி இயங்கும்.</string>
     <string name="reflection_error_invalid_request">இந்தக் கேள்வியைச் செயலாக்க முடியவில்லை. கேள்வியைச் சற்று மாற்றி மீண்டும் முயற்சிக்கவும்.</string>
-    <string name="reflection_error_not_configured">இந்த நிறுவலில் AI சேவைக்கான Firebase கட்டமைப்பு (google-services.json) இணைக்கப்படவில்லை. அனைத்து 2,660 திருக்குறள்களையும் இணையமின்றி தொடர்ந்து வாசிக்கலாம்.</string>
-    <string name="firebase_not_configured_signin">இந்த நிறுவலில் Google உள்நுழைவுக்கான Firebase கட்டமைப்பு (google-services.json) இணைக்கப்படவில்லை. உள்நுழைவு இன்றி அனைத்து 2,660 திருக்குறள்களையும் தொடர்ந்து வாசிக்கலாம்.</string>
+    <string name="reflection_error_not_configured">இந்த நிறுவலில் AI சேவைக்கான Firebase கட்டமைப்பு தற்போது தயாராக இல்லை. அனைத்து 2,660 திருக்குறள்களையும் இணையமின்றி தொடர்ந்து வாசிக்கலாம்.</string>
     <string name="reflection_retry">மீண்டும் முயற்சி</string>
     <string name="action_clear_reflection">புதிய கேள்வி</string>
     <string name="cd_hero_banner">பழமையான தமிழ் ஓலைச்சுவடி மற்றும் எழுத்தாணி</string>
@@ -453,7 +452,6 @@
     <string name="grand_launch_selected_status">தேர்ந்தெடுத்த நிலை: %1$s • %2$s</string>
 
     <!-- Auth Error Helper -->
-    <string name="auth_missing_web_client_id">Google உள்நுழைவுக்கான Web Client ID (default_web_client_id) கிடைக்கவில்லை. google-services.json இணைக்கப்பட்டுள்ளதா எனச் சரிபார்க்கவும்.</string>
     <string name="settings_auth_error_title">Google உள்நுழைவு தோல்வி (Sign-In Error)</string>
     <string name="settings_auth_error_ok">சரி (OK)</string>
     <string name="settings_auth_error_retry">மீண்டும் முயற்சி</string>

@@ -242,7 +242,7 @@ fun onGoogleSignInClicked(
     onAuthCancelledWithDetails: ((String) -> Unit)? = null
 ) {
     val activity = context.findActivity() ?: run {
-        val msg = "IllegalStateException: Activity context not found.\n\nStage: ActivityLookup\nCode: NO_ACTIVITY"
+        val msg = "IllegalStateException: Activity context not found."
         Log.e(AUTH_TAG, msg)
         onAuthError(msg)
         return
@@ -261,7 +261,7 @@ fun onGoogleSignInClicked(
             Log.i(AUTH_TAG, "CredentialManager returned credential class=${cred.javaClass.simpleName}, type=${cred.type}")
 
             if (cred !is CustomCredential || cred.type != TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
-                val msg = "UnexpectedCredentialException: Received ${cred.javaClass.simpleName} (type=${cred.type})\n\nStage: CredentialValidation\nCode: ${cred.type}"
+                val msg = "UnexpectedCredentialException: Received ${cred.javaClass.simpleName} (type=${cred.type})"
                 Log.e(AUTH_TAG, msg)
                 onAuthError(msg)
                 return@launch
@@ -271,7 +271,7 @@ fun onGoogleSignInClicked(
             val idTokenCredential = GoogleIdTokenCredential.createFrom(cred.data)
             val token = idTokenCredential.idToken
             if (token.isBlank()) {
-                val msg = "IllegalStateException: Empty Google ID token.\n\nStage: GoogleIdTokenCredential\nCode: EMPTY_ID_TOKEN"
+                val msg = "IllegalStateException: Empty Google ID token."
                 Log.e(AUTH_TAG, msg)
                 onAuthError(msg)
                 return@launch
@@ -283,7 +283,7 @@ fun onGoogleSignInClicked(
                 GoogleAuthProvider.getCredential(token, null)
             ).await()
             if (authResult.user == null) {
-                val msg = "IllegalStateException: authResult.user is null.\n\nStage: FirebaseAuth\nCode: NULL_USER"
+                val msg = "IllegalStateException: authResult.user is null."
                 Log.e(AUTH_TAG, msg)
                 onAuthError(msg)
                 return@launch
@@ -291,23 +291,21 @@ fun onGoogleSignInClicked(
             Log.i(AUTH_TAG, "FirebaseAuth sign-in succeeded for uid=${authResult.user?.uid}")
             onAuthSuccess()
         } catch (e: GetCredentialCancellationException) {
+            val errorText = "${e.javaClass.simpleName}: ${e.message ?: "(empty)"}"
             if (isLikelyUserCancellation(e)) {
-                val rawMsg = e.message?.trim().takeUnless { it.isNullOrBlank() } ?: "(empty message)"
-                val cancelDetails = "${e.javaClass.simpleName}: $rawMsg (Stage: $stage, Code: ${e.type})"
-                Log.w(AUTH_TAG, cancelDetails, e)
+                Log.w(AUTH_TAG, "Google Sign-In cancelled at $stage: $errorText", e)
                 onAuthCancelled()
-                onAuthCancelledWithDetails?.invoke(cancelDetails)
+                onAuthCancelledWithDetails?.invoke(errorText)
             } else {
-                val detailed = mapGoogleSignInError(e, stage = stage)
-                Log.e(AUTH_TAG, "Google Sign-In failed with cancellation wrapper at $stage:\n$detailed", e)
-                onAuthError(detailed)
+                Log.e(AUTH_TAG, "Google Sign-In failed at $stage: $errorText", e)
+                onAuthError(errorText)
             }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            val detailed = mapGoogleSignInError(e, stage = stage)
-            Log.e(AUTH_TAG, "Google Sign-In failed at $stage:\n$detailed", e)
-            onAuthError(detailed)
+            val errorText = "${e.javaClass.simpleName}: ${e.message ?: "(empty)"}"
+            Log.e(AUTH_TAG, "Google Sign-In failed at $stage: $errorText", e)
+            onAuthError(errorText)
         }
     }
 }
