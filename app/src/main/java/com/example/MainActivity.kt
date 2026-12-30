@@ -41,6 +41,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -167,7 +168,7 @@ private val TOP_LEVEL_TABS = listOf(
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        com.aistudio.kaadhalolai.tvmkqz.UpdateChecker.checkForUpdate(this, 1)
+        com.aistudio.kaadhalolai.tvmkqz.UpdateChecker.checkForUpdate(this, BuildConfig.VERSION_CODE)
    
         // STEP 1: Configure App Check with launch intent before any UI or Firebase operations
         configureAppCheck(this, intent)
@@ -906,11 +907,25 @@ private fun KaadhalOlaichuvadiApp(
                                             isSettingsSigningIn = false
                                             settingsAuthErrorMessage = message
                                             scope.launch {
-                                                snackbarHostState.showSnackbar(message)
+                                                snackbarHostState.showSnackbar(
+                                                    message = message,
+                                                    duration = SnackbarDuration.Long,
+                                                    withDismissAction = true
+                                                )
                                             }
                                         },
                                         onAuthCancelled = {
                                             isSettingsSigningIn = false
+                                        },
+                                        onAuthCancelledWithDetails = { details ->
+                                            isSettingsSigningIn = false
+                                            scope.launch {
+                                                snackbarHostState.showSnackbar(
+                                                    message = details,
+                                                    duration = SnackbarDuration.Long,
+                                                    withDismissAction = true
+                                                )
+                                            }
                                         },
                                         scope = scope
                                     )
@@ -1044,9 +1059,26 @@ private fun KaadhalOlaichuvadiApp(
                                         },
                                         onAuthError = { message ->
                                             adminDashboardViewModel.setAuthError(message)
+                                            scope.launch {
+                                                snackbarHostState.showSnackbar(
+                                                    message = message,
+                                                    duration = SnackbarDuration.Long,
+                                                    withDismissAction = true
+                                                )
+                                            }
                                         },
                                         onAuthCancelled = {
                                             adminDashboardViewModel.setSigningIn(false)
+                                        },
+                                        onAuthCancelledWithDetails = { details ->
+                                            adminDashboardViewModel.setSigningIn(false)
+                                            scope.launch {
+                                                snackbarHostState.showSnackbar(
+                                                    message = details,
+                                                    duration = SnackbarDuration.Long,
+                                                    withDismissAction = true
+                                                )
+                                            }
                                         },
                                         scope = scope
                                     )

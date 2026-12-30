@@ -186,7 +186,7 @@ internal fun mapGoogleSignInError(
                 "Firebase உள்நுழைவு தோல்வி (${throwable.errorCode})."
         }
 
-        apiEx?.statusCode == 12500 ->
+        apiEx?.statusCode == 12500 || lower.contains("12500") || lower.contains("sign_in_failed") ->
             "Google Sign-In தோல்வி (SIGN_IN_FAILED / 12500): SHA-1, OAuth consent screen அல்லது Support email Firebase Console-இல் அமைக்கப்பட்டுள்ளதா எனச் சரிபார்க்கவும்."
 
         else ->
@@ -277,7 +277,8 @@ fun onGoogleSignInClicked(
     onAuthSuccess: () -> Unit,
     onAuthError: (String) -> Unit,
     scope: CoroutineScope,
-    onAuthCancelled: () -> Unit = {}
+    onAuthCancelled: () -> Unit = {},
+    onAuthCancelledWithDetails: ((String) -> Unit)? = null
 ) {
     if (!isFirebaseInitialized(context) || safeFirebaseAuth(context) == null) {
         val msg = context.getString(R.string.firebase_not_configured_signin)
@@ -296,7 +297,7 @@ fun onGoogleSignInClicked(
         onAuthError("$msg\n\nStage: ConfigLookup\nCode: MISSING_DEFAULT_WEB_CLIENT_ID")
         return
     }
-    Log.i(AUTH_TAG, "Starting Google Sign-In with CredentialManager (package=${context.packageName})")
+    Log.i(AUTH_TAG, "Starting Google Sign-In with CredentialManager (package=${context.packageName}, clientIdSuffix=${clientId.takeLast(24)})")
     val signInOption = GetSignInWithGoogleOption.Builder(serverClientId = clientId).build()
     val request = GetCredentialRequest.Builder()
         .addCredentialOption(signInOption)
@@ -347,8 +348,11 @@ fun onGoogleSignInClicked(
             onAuthSuccess()
         } catch (e: GetCredentialCancellationException) {
             if (isLikelyUserCancellation(e)) {
-                Log.w(AUTH_TAG, "Google Sign-In cancelled by user (type=${e.type}): ${e.message}", e)
+                val rawMsg = e.message?.trim().takeUnless { it.isNullOrBlank() } ?: "(empty message)"
+                val cancelDetails = "Google Sign-In cancelled/aborted (Stage: $stage, Code: ${e.type}, Message: $rawMsg). If you picked an account without tapping Cancel, verify this APK's SHA-1 is registered in Firebase Console."
+                Log.w(AUTH_TAG, cancelDetails, e)
                 onAuthCancelled()
+                onAuthCancelledWithDetails?.invoke(cancelDetails)
             } else {
                 val detailed = mapGoogleSignInError(e, stage = stage)
                 Log.e(AUTH_TAG, "Google Sign-In failed with cancellation wrapper at $stage:\n$detailed", e)
