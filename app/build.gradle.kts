@@ -16,8 +16,8 @@ android {
     applicationId = "com.aistudio.kaadhalolai.tvmkqz"
     minSdk = 24
     targetSdk = 37
-    versionCode = 5
-    versionName = "1.1"
+    versionCode = 6
+    versionName = "1.1 (6)"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -109,7 +109,7 @@ dependencies {
   // implementation(libs.converter.moshi)
   implementation(libs.firebase.ai)
   implementation(libs.firebase.firestore)
-  implementation(libs.firebase.storage)
+  // implementation(libs.firebase.storage)
 
   implementation(libs.firebase.auth)
   implementation(libs.firebase.analytics)

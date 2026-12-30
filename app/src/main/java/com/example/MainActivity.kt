@@ -644,11 +644,12 @@ private fun KaadhalOlaichuvadiApp(
 
                 LiveGrandBackground(
                     bgImageUrl = liveConfig.bgImageUrl,
+                    backgroundPhotoBase64 = liveConfig.backgroundPhotoBase64,
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxSize()
                         .then(
-                            if (liveConfig.bgImageUrl.isBlank()) {
+                            if (!liveConfig.hasBackgroundPhoto) {
                                 Modifier.background(MaterialTheme.colorScheme.background)
                             } else {
                                 Modifier
@@ -666,7 +667,7 @@ private fun KaadhalOlaichuvadiApp(
                         modifier = Modifier
                             .fillMaxSize()
                             .then(
-                                if (liveConfig.bgImageUrl.isBlank()) {
+                                if (!liveConfig.hasBackgroundPhoto) {
                                     Modifier.background(MaterialTheme.colorScheme.background)
                                 } else {
                                     Modifier

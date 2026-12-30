@@ -1,8 +1,13 @@
 package com.aistudio.kaadhalolai.tvmkqz
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Matrix
+import android.media.ExifInterface
 import android.net.Uri
 import android.speech.tts.TextToSpeech
+import android.util.Base64
 import android.util.Log
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -23,6 +28,7 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -34,6 +40,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Favorite
@@ -59,6 +66,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -70,41 +78,48 @@ import com.example.isAnyFirebaseAppInitialized
 import com.example.isFirebaseInitialized
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
-import com.google.firebase.storage.FirebaseStorage
+import java.io.ByteArrayOutputStream
 import java.util.Locale
 import kotlin.random.Random
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 
 private const val LIVE_CONFIG_TAG = "KaadhalLiveConfig"
 
 // 1. Live config data model
 data class AppLiveConfig(
     val bgImageUrl: String = "",
+    val backgroundPhotoBase64: String = "",
     val dailyAnnouncement: String = "",
     val showUpdateBanner: Boolean = false,
     val updateMessage: String = "புதிய வெர்ஷன் வந்துள்ளது! அப்டேட் செய்யவும்."
-)
+) {
+    val hasBackgroundPhoto: Boolean
+        get() = backgroundPhotoBase64.isNotBlank() || bgImageUrl.isNotBlank()
+}
 
-// 2. Firebase live config repository (safe when Firebase is uninitialized or rules deny access)
+// 2. Firebase Firestore live config repository (100% Spark-plan free — no Firebase Storage needed)
 object AppConfigRepository {
     private const val COLLECTION_APP_SETTINGS = "app_settings"
     private const val DOCUMENT_LIVE_CONFIG = "live_config"
-    private const val STORAGE_BG_PATH = "app_assets/background_latest.jpg"
+    private const val FIELD_BG_BASE64 = "backgroundPhotoBase64"
+    private const val FIELD_BG_URL = "bgImageUrl"
+    private const val MAX_BG_WIDTH_PX = 1080
+    private const val INITIAL_JPEG_QUALITY = 70
+    private const val MAX_BASE64_LENGTH = 900_000
 
     private fun safeFirestore(context: Context?): FirebaseFirestore? {
         val ready = if (context != null) isFirebaseInitialized(context) else isAnyFirebaseAppInitialized()
         if (!ready) return null
         return runCatching { FirebaseFirestore.getInstance() }.getOrNull()
-    }
-
-    private fun safeStorage(context: Context?): FirebaseStorage? {
-        val ready = if (context != null) isFirebaseInitialized(context) else isAnyFirebaseAppInitialized()
-        if (!ready) return null
-        return runCatching { FirebaseStorage.getInstance() }.getOrNull()
     }
 
     fun observeConfig(context: Context? = null): Flow<AppLiveConfig> = callbackFlow {
@@ -125,7 +140,8 @@ object AppConfigRepository {
                 if (snapshot != null && snapshot.exists()) {
                     trySend(
                         AppLiveConfig(
-                            bgImageUrl = snapshot.getString("bgImageUrl") ?: "",
+                            bgImageUrl = snapshot.getString(FIELD_BG_URL) ?: "",
+                            backgroundPhotoBase64 = snapshot.getString(FIELD_BG_BASE64) ?: "",
                             dailyAnnouncement = snapshot.getString("dailyAnnouncement") ?: "",
                             showUpdateBanner = snapshot.getBoolean("showUpdateBanner") ?: false,
                             updateMessage = snapshot.getString("updateMessage")
@@ -146,22 +162,133 @@ object AppConfigRepository {
         awaitClose { listener.remove() }
     }
 
+    private fun calculateInSampleSize(rawWidth: Int, rawHeight: Int, reqWidth: Int): Int {
+        var inSampleSize = 1
+        if (rawWidth > reqWidth) {
+            val halfWidth = rawWidth / 2
+            while ((halfWidth / inSampleSize) >= reqWidth) {
+                inSampleSize *= 2
+            }
+        }
+        return inSampleSize.coerceAtLeast(1)
+    }
+
+    private fun readExifRotationDegrees(context: Context, imageUri: Uri): Float {
+        return runCatching {
+            context.contentResolver.openInputStream(imageUri)?.use { stream ->
+                when (ExifInterface(stream).getAttributeInt(
+                    ExifInterface.TAG_ORIENTATION,
+                    ExifInterface.ORIENTATION_NORMAL
+                )) {
+                    ExifInterface.ORIENTATION_ROTATE_90 -> 90f
+                    ExifInterface.ORIENTATION_ROTATE_180 -> 180f
+                    ExifInterface.ORIENTATION_ROTATE_270 -> 270f
+                    else -> 0f
+                }
+            } ?: 0f
+        }.getOrDefault(0f)
+    }
+
+    private fun compressPhotoToBase64(context: Context, imageUri: Uri): String {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        context.contentResolver.openInputStream(imageUri)?.use { input ->
+            BitmapFactory.decodeStream(input, null, bounds)
+        } ?: error("தேர்ந்தெடுக்கப்பட்ட போட்டோவைப் படிக்க முடியவில்லை (openInputStream returned null).")
+
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) {
+            error("தேர்ந்தெடுக்கப்பட்ட போட்டோ செல்லுபடியாகவில்லை.")
+        }
+
+        val decodeOptions = BitmapFactory.Options().apply {
+            inSampleSize = calculateInSampleSize(bounds.outWidth, bounds.outHeight, MAX_BG_WIDTH_PX)
+            inPreferredConfig = Bitmap.Config.ARGB_8888
+        }
+        var workingBitmap: Bitmap? = context.contentResolver.openInputStream(imageUri)?.use { input ->
+            BitmapFactory.decodeStream(input, null, decodeOptions)
+        } ?: error("போட்டோவை decode செய்ய முடியவில்லை.")
+
+        var rotatedBitmap: Bitmap? = null
+        var scaledBitmap: Bitmap? = null
+        try {
+            val rotation = readExifRotationDegrees(context, imageUri)
+            if (rotation != 0f) {
+                val matrix = Matrix().apply { postRotate(rotation) }
+                val src = workingBitmap!!
+                rotatedBitmap = Bitmap.createBitmap(src, 0, 0, src.width, src.height, matrix, true)
+                if (rotatedBitmap != src) {
+                    src.recycle()
+                }
+                workingBitmap = rotatedBitmap
+            }
+
+            val current = workingBitmap!!
+            if (current.width > MAX_BG_WIDTH_PX) {
+                val targetHeight = (current.height.toFloat() * MAX_BG_WIDTH_PX / current.width)
+                    .toInt()
+                    .coerceAtLeast(1)
+                scaledBitmap = Bitmap.createScaledBitmap(current, MAX_BG_WIDTH_PX, targetHeight, true)
+                if (scaledBitmap != current) {
+                    current.recycle()
+                }
+                workingBitmap = scaledBitmap
+            }
+
+            val finalBitmap = workingBitmap!!
+            val out = ByteArrayOutputStream()
+            val qualitySteps = listOf(INITIAL_JPEG_QUALITY, 55, 40)
+            var encoded = ""
+            for (quality in qualitySteps) {
+                out.reset()
+                finalBitmap.compress(Bitmap.CompressFormat.JPEG, quality, out)
+                val bytes = out.toByteArray()
+                encoded = Base64.encodeToString(bytes, Base64.NO_WRAP)
+                Log.i(LIVE_CONFIG_TAG, "Compressed background photo: ${finalBitmap.width}x${finalBitmap.height}, q=$quality, jpeg=${bytes.size / 1024}KB, base64=${encoded.length} chars")
+                if (encoded.length <= MAX_BASE64_LENGTH) {
+                    break
+                }
+            }
+            if (encoded.isBlank()) {
+                error("போட்டோவை Base64-ஆக compress செய்ய முடியவில்லை.")
+            }
+            if (encoded.length > MAX_BASE64_LENGTH) {
+                error("போட்டோ அளவு Firestore 1MB வரம்பை விட அதிகம் (${encoded.length / 1024} KB). சிறிய போட்டோவைத் தேர்ந்தெடுக்கவும்.")
+            }
+            return encoded
+        } finally {
+            runCatching { workingBitmap?.takeIf { !it.isRecycled }?.recycle() }
+            runCatching { rotatedBitmap?.takeIf { !it.isRecycled }?.recycle() }
+            runCatching { scaledBitmap?.takeIf { !it.isRecycled }?.recycle() }
+        }
+    }
+
     suspend fun uploadBackgroundPhoto(
         imageUri: Uri,
         context: Context? = null
-    ): Result<String> = runCatching {
-        val storage = safeStorage(context)
-            ?: error("Firebase Storage is not initialized for this build.")
-        val firestore = safeFirestore(context)
-            ?: error("Firebase Firestore is not initialized for this build.")
-        val ref = storage.reference.child(STORAGE_BG_PATH)
-        ref.putFile(imageUri).await()
-        val downloadUrl = ref.downloadUrl.await().toString()
-        firestore.collection(COLLECTION_APP_SETTINGS)
-            .document(DOCUMENT_LIVE_CONFIG)
-            .set(mapOf("bgImageUrl" to downloadUrl), SetOptions.merge())
-            .await()
-        downloadUrl
+    ): Result<String> {
+        val ctx = context
+            ?: return Result.failure(IllegalStateException("Context is required to read photo bytes."))
+        val firestore = safeFirestore(ctx)
+            ?: return Result.failure(IllegalStateException("Firebase Firestore is not initialized for this build."))
+
+        return try {
+            val base64String = withContext(Dispatchers.IO) {
+                compressPhotoToBase64(ctx, imageUri)
+            }
+            firestore.collection(COLLECTION_APP_SETTINGS)
+                .document(DOCUMENT_LIVE_CONFIG)
+                .set(
+                    mapOf(FIELD_BG_BASE64 to base64String),
+                    SetOptions.merge()
+                )
+                .await()
+            Result.success(base64String)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            val formatted = "${e.javaClass.simpleName}: ${e.localizedMessage ?: e.message ?: "Upload failed"}"
+            Log.e(LIVE_CONFIG_TAG, "Firestore background Base64 save failed: $formatted", e)
+            Result.failure(IllegalStateException(formatted, e))
+        }
     }
 
     suspend fun updateAdminControls(
@@ -169,18 +296,27 @@ object AppConfigRepository {
         showUpdate: Boolean,
         updateMsg: String = "புதிய வெர்ஷன் வந்துள்ளது! டவுன்லோட் செய்யவும்.",
         context: Context? = null
-    ): Result<Unit> = runCatching {
+    ): Result<Unit> {
         val firestore = safeFirestore(context)
-            ?: error("Firebase Firestore is not initialized for this build.")
+            ?: return Result.failure(IllegalStateException("Firebase Firestore is not initialized for this build."))
         val data = mapOf(
             "dailyAnnouncement" to announcement.trim(),
             "showUpdateBanner" to showUpdate,
             "updateMessage" to updateMsg.trim()
         )
-        firestore.collection(COLLECTION_APP_SETTINGS)
-            .document(DOCUMENT_LIVE_CONFIG)
-            .set(data, SetOptions.merge())
-            .await()
+        return try {
+            firestore.collection(COLLECTION_APP_SETTINGS)
+                .document(DOCUMENT_LIVE_CONFIG)
+                .set(data, SetOptions.merge())
+                .await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            val formatted = "${e.javaClass.simpleName}: ${e.localizedMessage ?: e.message ?: "Permission denied"}"
+            Log.e(LIVE_CONFIG_TAG, "updateAdminControls failed: $formatted", e)
+            Result.failure(IllegalStateException(formatted, e))
+        }
     }
 }
 
@@ -293,20 +429,35 @@ fun AdminLiveControlsSection(
     val imagePicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia()
     ) { uri: Uri? ->
-        if (uri != null) {
+        if (uri != null && !isUploading) {
             isUploading = true
             statusMessage = null
             scope.launch {
-                val result = AppConfigRepository.uploadBackgroundPhoto(uri, context)
-                isUploading = false
-                if (result.isSuccess) {
-                    val ok = "பின்னணி போட்டோ எல்லோருக்கும் அப்டேட் ஆனது!"
-                    statusMessage = ok
-                    Toast.makeText(context, ok, Toast.LENGTH_LONG).show()
-                } else {
-                    val err = "பிழை: ${result.exceptionOrNull()?.localizedMessage ?: "Firebase rules blocked upload"}"
+                try {
+                    val result = withTimeout(45_000L) {
+                        AppConfigRepository.uploadBackgroundPhoto(uri, context)
+                    }
+                    if (result.isSuccess) {
+                        val ok = "பின்னணி போட்டோ எல்லோருக்கும் அப்டேட் ஆனது!"
+                        statusMessage = ok
+                        Toast.makeText(context, ok, Toast.LENGTH_LONG).show()
+                    } else {
+                        val err = "பிழை: ${result.exceptionOrNull()?.message ?: "Upload failed"}"
+                        statusMessage = err
+                        Toast.makeText(context, err, Toast.LENGTH_LONG).show()
+                    }
+                } catch (e: TimeoutCancellationException) {
+                    val err = "பிழை: அப்லோட் நேரம் முடிந்தது (Timeout after 45s). Storage Rules / இணைய இணைப்பைச் சரிபார்க்கவும்."
                     statusMessage = err
                     Toast.makeText(context, err, Toast.LENGTH_LONG).show()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    val err = "பிழை: ${e.javaClass.simpleName}: ${e.message ?: "Upload failed"}"
+                    statusMessage = err
+                    Toast.makeText(context, err, Toast.LENGTH_LONG).show()
+                } finally {
+                    isUploading = false
                 }
             }
         }
@@ -387,24 +538,40 @@ fun AdminLiveControlsSection(
 
             Button(
                 onClick = {
+                    if (isSaving) return@Button
                     isSaving = true
                     statusMessage = null
                     scope.launch {
-                        val res = AppConfigRepository.updateAdminControls(
-                            announcement = announcementText,
-                            showUpdate = showUpdate,
-                            updateMsg = updateMsgText.ifBlank { "புதிய வெர்ஷன் வந்துள்ளது! டவுன்லோட் செய்யவும்." },
-                            context = context
-                        )
-                        isSaving = false
-                        if (res.isSuccess) {
-                            val ok = "அனைத்துப் பயனர்களுக்கும் சேமிக்கப்பட்டது!"
-                            statusMessage = ok
-                            Toast.makeText(context, ok, Toast.LENGTH_SHORT).show()
-                        } else {
-                            val err = "சேமிப்புப் பிழை: ${res.exceptionOrNull()?.localizedMessage ?: "Permission denied"}"
+                        try {
+                            val res = withTimeout(25_000L) {
+                                AppConfigRepository.updateAdminControls(
+                                    announcement = announcementText,
+                                    showUpdate = showUpdate,
+                                    updateMsg = updateMsgText.ifBlank { "புதிய வெர்ஷன் வந்துள்ளது! டவுன்லோட் செய்யவும்." },
+                                    context = context
+                                )
+                            }
+                            if (res.isSuccess) {
+                                val ok = "அனைத்துப் பயனர்களுக்கும் சேமிக்கப்பட்டது!"
+                                statusMessage = ok
+                                Toast.makeText(context, ok, Toast.LENGTH_SHORT).show()
+                            } else {
+                                val err = "சேமிப்புப் பிழை: ${res.exceptionOrNull()?.message ?: "Permission denied"}"
+                                statusMessage = err
+                                Toast.makeText(context, err, Toast.LENGTH_LONG).show()
+                            }
+                        } catch (e: TimeoutCancellationException) {
+                            val err = "சேமிப்பு நேரம் முடிந்தது (Timeout after 25s). Firestore Rules / இணைய இணைப்பைச் சரிபார்க்கவும்."
                             statusMessage = err
                             Toast.makeText(context, err, Toast.LENGTH_LONG).show()
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            val err = "சேமிப்புப் பிழை: ${e.javaClass.simpleName}: ${e.message ?: "Save failed"}"
+                            statusMessage = err
+                            Toast.makeText(context, err, Toast.LENGTH_LONG).show()
+                        } finally {
+                            isSaving = false
                         }
                     }
                 },
@@ -421,14 +588,18 @@ fun AdminLiveControlsSection(
                 Surface(
                     shape = RoundedCornerShape(10.dp),
                     color = MaterialTheme.colorScheme.secondaryContainer,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("admin_live_status_message")
                 ) {
-                    Text(
-                        text = statusMessage.orEmpty(),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
-                        modifier = Modifier.padding(10.dp)
-                    )
+                    SelectionContainer {
+                        Text(
+                            text = statusMessage.orEmpty(),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            modifier = Modifier.padding(10.dp)
+                        )
+                    }
                 }
             }
         }
@@ -439,22 +610,48 @@ fun AdminLiveControlsSection(
 @Composable
 fun LiveGrandBackground(
     bgImageUrl: String,
+    backgroundPhotoBase64: String = "",
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit
 ) {
+    val decodedBitmap = remember(backgroundPhotoBase64) {
+        if (backgroundPhotoBase64.isBlank()) {
+            null
+        } else {
+            runCatching {
+                val bytes = Base64.decode(backgroundPhotoBase64, Base64.DEFAULT)
+                BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()
+            }.getOrNull()
+        }
+    }
     Box(modifier = modifier.fillMaxSize()) {
-        if (bgImageUrl.isNotBlank()) {
-            AsyncImage(
-                model = bgImageUrl,
-                contentDescription = "App Background",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.55f))
-            )
+        when {
+            decodedBitmap != null -> {
+                Image(
+                    bitmap = decodedBitmap,
+                    contentDescription = "App Background",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(Color.Black.copy(alpha = 0.55f))
+                )
+            }
+            bgImageUrl.isNotBlank() -> {
+                AsyncImage(
+                    model = bgImageUrl,
+                    contentDescription = "App Background",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(Color.Black.copy(alpha = 0.55f))
+                )
+            }
         }
         GoldDustParticles()
         content()
