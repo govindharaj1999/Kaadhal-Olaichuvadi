@@ -63,6 +63,8 @@ import com.example.R
 import com.example.analytics.ActivityFilterState
 import com.example.analytics.AdminAccessState
 import com.example.analytics.AdminAnalyticsStats
+import com.aistudio.kaadhalolai.tvmkqz.AdminLiveControlsSection
+import com.aistudio.kaadhalolai.tvmkqz.AppLiveConfig
 import com.example.ui.components.AdminSignatureSettingsCard
 import com.example.analytics.DailyUsagePoint
 import com.example.analytics.InstallChannel
@@ -101,7 +103,8 @@ fun AdminDashboardScreen(
     onPickSignatureImage: () -> Unit = {},
     onRemoveSignatureImage: () -> Unit = {},
     onClearAllSignature: () -> Unit = {},
-    signatureStatusMessage: String? = null
+    signatureStatusMessage: String? = null,
+    liveConfig: AppLiveConfig = AppLiveConfig()
 ) {
     when (val access = uiState.accessState) {
         is AdminAccessState.Unauthorized -> {
@@ -223,6 +226,7 @@ fun AdminDashboardScreen(
                     onRemoveSignatureImage = onRemoveSignatureImage,
                     onClearAllSignature = onClearAllSignature,
                     signatureStatusMessage = signatureStatusMessage,
+                    liveConfig = liveConfig,
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(innerPadding)
@@ -520,6 +524,7 @@ private fun AdminAuthorizedContent(
     onRemoveSignatureImage: () -> Unit = {},
     onClearAllSignature: () -> Unit = {},
     signatureStatusMessage: String? = null,
+    liveConfig: AppLiveConfig = AppLiveConfig(),
     modifier: Modifier = Modifier
 ) {
     val uiStrings = LocalAppUiStrings.current
@@ -587,6 +592,11 @@ private fun AdminAuthorizedContent(
                 onClearAllSignature = onClearAllSignature,
                 statusMessage = signatureStatusMessage
             )
+        }
+
+        // Owner-only live app background, announcement & update banner controls
+        item(key = "admin_live_controls_card") {
+            AdminLiveControlsSection(currentConfig = liveConfig)
         }
 
         // Owner-only Multilingual AI Translation Manager (rendered solely for verified Owner)

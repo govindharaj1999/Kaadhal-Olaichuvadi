@@ -128,6 +128,11 @@ import com.aistudio.kaadhalolai.tvmkqz.features.calendar.TamilCalendarRepository
 import com.aistudio.kaadhalolai.tvmkqz.features.launch.GrandLaunchScreen
 import com.aistudio.kaadhalolai.tvmkqz.features.qrcode.QrCodeScreen
 import com.aistudio.kaadhalolai.tvmkqz.features.qrcode.QrCodeViewModel
+import com.aistudio.kaadhalolai.tvmkqz.AppConfigRepository
+import com.aistudio.kaadhalolai.tvmkqz.AppLiveConfig
+import com.aistudio.kaadhalolai.tvmkqz.GoldDustParticles
+import com.aistudio.kaadhalolai.tvmkqz.LiveGrandBackground
+import com.aistudio.kaadhalolai.tvmkqz.TamilWelcomeSpeaker
 import com.aistudio.kaadhalolai.tvmkqz.features.welcome.KaadhalAppWithStartGate
 import com.example.ui.theme.KaadhalOlaichuvadiTheme
 import kotlinx.coroutines.launch
@@ -294,6 +299,9 @@ private fun KaadhalOlaichuvadiApp(
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
     val credentialManager = remember(context) { CredentialManager.create(context) }
+    val liveConfig by remember(context) {
+        AppConfigRepository.observeConfig(context)
+    }.collectAsStateWithLifecycle(initialValue = AppLiveConfig())
 
     var isUserSignedIn by remember {
         mutableStateOf(runCatching { safeFirebaseAuth(context)?.currentUser != null }.getOrDefault(false))
@@ -660,22 +668,54 @@ private fun KaadhalOlaichuvadiApp(
                             val todayCount = remember(allBirthdays, todayDdMm) {
                                 BirthdayDateMatcher.filterMatchingToday(allBirthdays, todayDdMm).size
                             }
-                            KaadhalAppWithStartGate(
-                                onStartClicked = {
-                                    navController.navigate(ROUTE_HOME) {
-                                        popUpTo(ROUTE_START_GATE) { inclusive = true }
-                                        launchSingleTop = true
+                            val welcomeSpeaker = remember(context) { TamilWelcomeSpeaker(context) }
+                            DisposableEffect(welcomeSpeaker) {
+                                onDispose { welcomeSpeaker.stopAndRelease() }
+                            }
+                            Box(modifier = Modifier.fillMaxSize()) {
+                                if (liveConfig.bgImageUrl.isNotBlank()) {
+                                    LiveGrandBackground(bgImageUrl = liveConfig.bgImageUrl) {
+                                        KaadhalAppWithStartGate(
+                                            onStartClicked = {
+                                                welcomeSpeaker.stop()
+                                                navController.navigate(ROUTE_HOME) {
+                                                    popUpTo(ROUTE_START_GATE) { inclusive = true }
+                                                    launchSingleTop = true
+                                                }
+                                            },
+                                            onPlayWelcomeAudio = {
+                                                welcomeSpeaker.speak("காதல் திருக்குறளுக்கு உங்களை அன்போடு வரவேற்பதில் மகிழ்ச்சி")
+                                                analyticsManager.logScreenView("welcome_audio_triggered")
+                                            },
+                                            onOpenCalendar = {
+                                                welcomeSpeaker.stop()
+                                                navController.navigate(ROUTE_CALENDAR)
+                                            },
+                                            todayBirthdaysCount = todayCount
+                                        )
                                     }
-                                },
-                                onPlayWelcomeAudio = {
-                                    // Preserved welcome audio callback hook (no forced auto-navigation)
-                                    analyticsManager.logScreenView("welcome_audio_triggered")
-                                },
-                                onOpenCalendar = {
-                                    navController.navigate(ROUTE_CALENDAR)
-                                },
-                                todayBirthdaysCount = todayCount
-                            )
+                                } else {
+                                    KaadhalAppWithStartGate(
+                                        onStartClicked = {
+                                            welcomeSpeaker.stop()
+                                            navController.navigate(ROUTE_HOME) {
+                                                popUpTo(ROUTE_START_GATE) { inclusive = true }
+                                                launchSingleTop = true
+                                            }
+                                        },
+                                        onPlayWelcomeAudio = {
+                                            welcomeSpeaker.speak("காதல் திருக்குறளுக்கு உங்களை அன்போடு வரவேற்பதில் மகிழ்ச்சி")
+                                            analyticsManager.logScreenView("welcome_audio_triggered")
+                                        },
+                                        onOpenCalendar = {
+                                            welcomeSpeaker.stop()
+                                            navController.navigate(ROUTE_CALENDAR)
+                                        },
+                                        todayBirthdaysCount = todayCount
+                                    )
+                                    GoldDustParticles()
+                                }
+                            }
                         }
 
                         composable(ROUTE_GRAND_LAUNCH) {
@@ -1139,7 +1179,8 @@ private fun KaadhalOlaichuvadiApp(
                                         signatureStatusMessage = context.getString(R.string.admin_signature_cleared_msg)
                                     }
                                 },
-                                signatureStatusMessage = signatureStatusMessage
+                                signatureStatusMessage = signatureStatusMessage,
+                                liveConfig = liveConfig
                             )
                         }
 

@@ -1,6 +1,7 @@
 package com.aistudio.kaadhalolai.tvmkqz.features.launch
 
 import androidx.annotation.StringRes
+import com.aistudio.kaadhalolai.tvmkqz.AutoWelcomeVoiceEffect
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -110,6 +111,7 @@ fun GrandLaunchScreen(
     onConfirm: (selectedPanelIndex: Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    AutoWelcomeVoiceEffect()
     val alphaAnim = remember { Animatable(0.25f) }
     val scaleAnim = remember { Animatable(0.94f) }
     var selectedIndex by remember { mutableIntStateOf(2) }
