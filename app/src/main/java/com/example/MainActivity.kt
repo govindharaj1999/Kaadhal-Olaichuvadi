@@ -192,6 +192,13 @@ class MainActivity : ComponentActivity() {
         val appContainer = AppContainer(applicationContext)
 
         setContent {
+                        var showNewYear by remember { mutableStateOf(true) }
+            NewYearFireworksOverlay(
+                show = showNewYear,
+                ownerName = "கோவிந்தராஜ்",
+                onFinished = { showNewYear = false }
+            )
+
             val kuralViewModel: KuralViewModel = viewModel(
                 factory = KuralViewModel.Factory(
                     repository = appContainer.kuralRepository,
