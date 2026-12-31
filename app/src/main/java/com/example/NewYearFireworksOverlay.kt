@@ -32,30 +32,17 @@ import kotlin.random.Random
 @Composable
 fun NewYearFireworksOverlay(
     show: Boolean,
+    ownerName: String = "கோவிந்தராஜ்",
     onFinished: () -> Unit = {}
 ) {
     if (!show) return
 
     val context = LocalContext.current
-    val rocketY = remember { Animatable(1f) } // 1f = கீழ், 0.35f = மேலே வெடிக்கும் இடம்
+    val rocketY = remember { Animatable(1f) }
     val explosionProgress = remember { Animatable(0f) }
     var exploded by remember { mutableStateOf(false) }
     var showEnglishText by remember { mutableStateOf(false) }
     var showTamilText by remember { mutableStateOf(false) }
-
-    // Text-to-Speech (முதலில் ஆங்கிலம், பிறகு தமிழ்)
-    DisposableEffect(Unit) {
-        var tts: TextToSpeech? = null
-        tts = TextToSpeech(context) { status ->
-            if (status == TextToSpeech.SUCCESS) {
-                tts?.language = Locale.US
-            }
-        }
-        onDispose {
-            tts?.stop()
-            tts?.shutdown()
-        }
-    }
 
     val ttsRef = remember { mutableStateOf<TextToSpeech?>(null) }
     DisposableEffect(context) {
@@ -76,28 +63,25 @@ fun NewYearFireworksOverlay(
             val angle = Random.nextFloat() * 2f * Math.PI.toFloat()
             val speed = Random.nextFloat() * 380f + 120f
             val color = listOf(
-                Color(0xFFFFD700), // Gold
-                Color(0xFFFF4081), // Pink
-                Color(0xFF00E5FF), // Cyan
-                Color(0xFFFF6E40), // Orange
-                Color(0xFF76FF03)  // Lime
+                Color(0xFFFFD700),
+                Color(0xFFFF4081),
+                Color(0xFF00E5FF),
+                Color(0xFFFF6E40),
+                Color(0xFF76FF03)
             ).random()
             Triple(angle, speed, color)
         }
     }
 
     LaunchedEffect(show) {
-        // 1. ராக்கெட் கீழிருந்து மேலே போகிறது (புஸ்ஸுனு பறக்கும்)
         rocketY.animateTo(
             targetValue = 0.32f,
             animationSpec = tween(durationMillis = 1200, easing = FastOutSlowInEasing)
         )
 
-        // 2. மேலே போய் வெடிக்கிறது!
         exploded = true
         showEnglishText = true
 
-        // முதலில் ஆங்கிலத்தில் ஒலிக்கிறது
         ttsRef.value?.let { tts ->
             tts.language = Locale.US
             tts.speak("Happy New Year 2027", TextToSpeech.QUEUE_FLUSH, null, "en_wish")
@@ -110,7 +94,6 @@ fun NewYearFireworksOverlay(
             )
         }
 
-        // 3. 2.5 விநாடி கழித்து தமிழில் ஒலிக்கிறது
         delay(2500)
         showTamilText = true
         ttsRef.value?.let { tts ->
@@ -133,7 +116,6 @@ fun NewYearFireworksOverlay(
             val currentY = size.height * rocketY.value
 
             if (!exploded) {
-                // கீழிருந்து மேலே போகும் ராக்கெட் + வால் நெருப்பு
                 drawCircle(
                     color = Color(0xFFFFD700),
                     radius = 12f,
@@ -146,12 +128,11 @@ fun NewYearFireworksOverlay(
                     strokeWidth = 8f
                 )
             } else {
-                // வெடித்துச் சிதறும் வண்ணப் பொறிகள்
                 val p = explosionProgress.value
                 val alpha = (1f - p).coerceIn(0f, 1f)
                 particles.forEach { (angle, speed, color) ->
                     val dx = cos(angle) * speed * p
-                    val dy = sin(angle) * speed * p + (p * p * 180f) // Gravity
+                    val dy = sin(angle) * speed * p + (p * p * 180f)
                     drawCircle(
                         color = color.copy(alpha = alpha),
                         radius = 10f * (1f - p * 0.5f),
@@ -188,6 +169,18 @@ fun NewYearFireworksOverlay(
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
                     lineHeight = 34.sp
+                )
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            AnimatedVisibility(visible = showTamilText, enter = fadeIn(), exit = fadeOut()) {
+                Text(
+                    text = "- $ownerName -",
+                    color = Color(0xFFFFD700),
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    textAlign = TextAlign.Center
                 )
             }
         }
