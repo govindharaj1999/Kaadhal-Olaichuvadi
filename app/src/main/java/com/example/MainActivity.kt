@@ -192,12 +192,8 @@ class MainActivity : ComponentActivity() {
         val appContainer = AppContainer(applicationContext)
 
         setContent {
-                        var showNewYear by remember { mutableStateOf(true) }
-            NewYearFireworksOverlay(
-                show = showNewYear,
-                ownerName = "கோவிந்தராஜ்",
-                onFinished = { showNewYear = false }
-            )
+                    
+            
 
             val kuralViewModel: KuralViewModel = viewModel(
                 factory = KuralViewModel.Factory(
@@ -257,9 +253,16 @@ class MainActivity : ComponentActivity() {
                         adminAnalyticsRepository = appContainer.adminAnalyticsRepository,
                         userActivityRepository = appContainer.userActivityRepository,
                         translationBatchManager = appContainer.translationBatchManager,
-                        translationGenerationStore = appContainer.translationGenerationStore,
+                        translationGenerationStore = appContainer.translationGenerationStore,      
                         isDarkTheme = isDark
-                    )
+)
+                                            var showNewYear by remember { mutableStateOf(true) }
+                        NewYearFireworksOverlay(
+                            show = showNewYear,
+                            ownerName = "கோவிந்தராஜ்",
+                            onFinished = { showNewYear = false
+                        )
+                        
                 }
             }
         }
@@ -290,6 +293,7 @@ private fun KaadhalOlaichuvadiApp(
     translationGenerationStore: TranslationGenerationStore,
     isDarkTheme: Boolean = false
 ) {
+
     val firstOpenTimestampMs by firstOpenTimestampTracker.firstOpenTimestampMs.collectAsStateWithLifecycle(initialValue = null)
     val uiStrings = LocalAppUiStrings.current
     val settingsUiState by settingsViewModel.uiState.collectAsStateWithLifecycle()
