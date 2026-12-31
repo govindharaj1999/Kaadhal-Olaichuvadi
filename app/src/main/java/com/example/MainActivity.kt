@@ -258,14 +258,30 @@ class MainActivity : ComponentActivity() {
                         translationGenerationStore = appContainer.translationGenerationStore,      
                         isDarkTheme = isDark
 )
-                            var showNewYear by remember { mutableStateOf(true) }
-        
-            
-                        NewYearFireworksOverlay(
+                                        val isNewYearPeriod = remember {
+                val cal = java.util.Calendar.getInstance()
+                val year = cal.get(java.util.Calendar.YEAR)
+                val month = cal.get(java.util.Calendar.MONTH)
+                val day = cal.get(java.util.Calendar.DAY_OF_MONTH)
+                year == 2027 && month == java.util.Calendar.JANUARY && day in 1..10
+            }
+            var showNewYear by remember { mutableStateOf(isNewYearPeriod) }
+            var showNameFirstTime by remember { mutableStateOf(isNewYearPeriod) }
+            NewYearFireworksOverlay(
                 show = showNewYear,
-                ownerName = "கோவிந்தராஜ்",
-                onFinished = { showNewYear = false }
+                ownerName = if (showNameFirstTime) "Govindharaj" else "",
+                onFinished = {
+                    showNameFirstTime = false // முதல் முறைக்குப் பிறகு பெயர் வராது, பட்டாசு மட்டும் வெடிக்கும்
+                    showNewYear = false
+                }
             )
+            androidx.compose.runtime.LaunchedEffect(showNewYear, isNewYearPeriod) {
+                if (isNewYearPeriod && !showNewYear) {
+                    kotlinx.coroutines.delay(1500) // 1.5 வினாடி இடைவெளி
+                    showNewYear = true
+                }
+            }
+
         }
 
                         
