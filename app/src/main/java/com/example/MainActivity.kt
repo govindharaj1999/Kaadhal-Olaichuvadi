@@ -256,12 +256,13 @@ class MainActivity : ComponentActivity() {
                         translationGenerationStore = appContainer.translationGenerationStore,      
                         isDarkTheme = isDark
 )
-                                            var showNewYear by remember { mutableStateOf(true) }
-                        NewYearFireworksOverlay(
-                            show = showNewYear,
-                            ownerName = "கோவிந்தராஜ்",
-                            onFinished = { showNewYear = false
-                        )
+                            var showNewYear by remember { mutableStateOf(true) }
+            NewYearFireworksOverlay(
+                show = showNewYear,
+                ownerName = "கோவிந்தராஜ்",
+                onFinished = { showNewYear = false }
+            )
+            
                         
                 }
             }
