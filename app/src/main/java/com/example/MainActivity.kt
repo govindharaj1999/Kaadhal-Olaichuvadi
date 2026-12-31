@@ -241,6 +241,8 @@ class MainActivity : ComponentActivity() {
                     themeMode = settingsUiState.themeMode,
                     fontScale = settingsUiState.fontScale
                 ) {
+                    androidx.compose.foundation.layout.Box(modifier = androidx.compose.ui.Modifier.fillMaxSize()) {
+                        
                     KaadhalOlaichuvadiApp(
                         kuralViewModel = kuralViewModel,
                         reflectionViewModel = reflectionViewModel,
@@ -257,12 +259,15 @@ class MainActivity : ComponentActivity() {
                         isDarkTheme = isDark
 )
                             var showNewYear by remember { mutableStateOf(true) }
-            NewYearFireworksOverlay(
+        
+            
+                        NewYearFireworksOverlay(
                 show = showNewYear,
                 ownerName = "கோவிந்தராஜ்",
                 onFinished = { showNewYear = false }
             )
-            
+        }
+
                         
                 }
             }
