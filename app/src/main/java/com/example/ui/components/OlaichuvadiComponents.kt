@@ -145,11 +145,8 @@ fun CollectionPortraitBackdrop(
 ) {
     val portraitRes = when (collection) {
         KuralCollection.ORIGINAL_KAADHAL -> {
-            if (isAdmin) {
-                R.drawable.kural_bg_color
-            } else {
-                R.drawable.kural_bg_sketch
-            }
+            R.drawable.kural_bg_color
+            
         }
         KuralCollection.THIRUVALLUVAR -> R.drawable.img_thiruvalluvar_portrait
     }
