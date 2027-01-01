@@ -591,12 +591,12 @@ private fun TamilCalendarHeroBanner(day: TamilCalendarDay) {
                 textAlign = TextAlign.Center
             )
 
-            Text(
-                text = "${day.dateKey} • ${day.weekdayTamil}",
+                    Text(
+                text = "${day.dateKey} • ${when (java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_WEEK)) { 1 -> "ஞாயிற்றுக்கிழமை"; 2 -> "திங்கட்கிழமை"; 3 -> "செவ்வாய்க்கிழமை"; 4 -> "புதன்கிழமை"; 5 -> "வியாழக்கிழமை"; 6 -> "வெள்ளிக்கிழமை"; 7 -> "சனிக்கிழமை"; else -> day.weekdayTamil }}",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-
+            
             if (day.isSampleData) {
                 Surface(
                     shape = RoundedCornerShape(50),
