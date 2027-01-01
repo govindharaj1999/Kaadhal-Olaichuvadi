@@ -186,7 +186,7 @@ object KuralImageSharer {
 
         // Collection-specific portrait blended seamlessly onto upper parchment
         val portraitRes = when (kural.collection) {
-            KuralCollection.ORIGINAL_KAADHAL -> R.drawable.permanent_love_portrait
+                    KuralCollection.ORIGINAL_KAADHAL -> R.drawable.kural_bg_color
             KuralCollection.THIRUVALLUVAR -> R.drawable.img_thiruvalluvar_portrait
         }
         val portraitBitmap = BitmapFactory.decodeResource(context.resources, portraitRes)
