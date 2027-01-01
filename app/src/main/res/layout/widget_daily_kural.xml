@@ -8,16 +8,47 @@
     android:background="#FFF8E7"
     android:gravity="center_vertical">
 
-    <TextView
-        android:id="@+id/widget_title"
+    <!-- மேல் வரி: தலைப்பு + டிஜிட்டல் கடிகாரம் -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="4dp">
+
+        <TextView
+            android:id="@+id/widget_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="காதல் ஓலைச்சுவடி"
+            android:textColor="#8B0000"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextClock
+            android:id="@+id/widget_clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format12Hour="hh:mm a"
+            android:format24Hour="HH:mm"
+            android:textColor="#8B0000"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- இன்றைய தேதி (தானாகவே மாறும்) -->
+    <TextClock
+        android:id="@+id/widget_date"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="காதல் ஓலைச்சுவடி"
-        android:textColor="#8B0000"
-        android:textSize="13sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="6dp" />
+        android:format12Hour="EEEE, dd MMM yyyy"
+        android:format24Hour="EEEE, dd MMM yyyy"
+        android:textColor="#5C4033"
+        android:textSize="11sp"
+        android:layout_marginBottom="8dp" />
 
+    <!-- இன்றைய குறள் -->
     <TextView
         android:id="@+id/widget_kural_text"
         android:layout_width="match_parent"
