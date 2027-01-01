@@ -140,12 +140,20 @@ internal fun portraitBackdropBlendMode(backgroundColor: Color): BlendMode =
 @Composable
 fun CollectionPortraitBackdrop(
     collection: KuralCollection,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isAdmin: Boolean = false
 ) {
     val portraitRes = when (collection) {
-        KuralCollection.ORIGINAL_KAADHAL -> R.drawable.permanent_love_portrait
+        KuralCollection.ORIGINAL_KAADHAL -> {
+            if (isAdmin) {
+                R.drawable.kural_bg_color
+            } else {
+                R.drawable.kural_bg_sketch
+            }
+        }
         KuralCollection.THIRUVALLUVAR -> R.drawable.img_thiruvalluvar_portrait
     }
+    
     val portraitBitmap = ImageBitmap.imageResource(id = portraitRes)
     val bgColor = MaterialTheme.colorScheme.background
     val olaColors = LocalOlaichuvadiColors.current
