@@ -275,13 +275,8 @@ class MainActivity : ComponentActivity() {
                     showNewYear = false
                 }
             )
-            androidx.compose.runtime.LaunchedEffect(showNewYear, isNewYearPeriod) {
-                if (isNewYearPeriod && !showNewYear) {
-                    kotlinx.coroutines.delay(1500) // 1.5 வினாடி இடைவெளி
-                    showNewYear = true
-                }
-            }
-
+            
+    
         }
 
                         
