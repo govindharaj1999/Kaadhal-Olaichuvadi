@@ -137,6 +137,18 @@ import com.aistudio.kaadhalolai.tvmkqz.TamilWelcomeSpeaker
 import com.aistudio.kaadhalolai.tvmkqz.features.welcome.KaadhalAppWithStartGate
 import com.example.ui.theme.KaadhalOlaichuvadiTheme
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.statusBarsPadding
 
 private const val ROUTE_START_GATE = "start_gate"
 private const val ROUTE_GRAND_LAUNCH = "grand_launch"
@@ -242,7 +254,19 @@ class MainActivity : ComponentActivity() {
                     fontScale = settingsUiState.fontScale
                 ) {
                     androidx.compose.foundation.layout.Box(modifier = androidx.compose.ui.Modifier.fillMaxSize()) {
-                        
+                                        var liveTime by remember { mutableStateOf("") }
+                var liveDate by remember { mutableStateOf("") }
+                LaunchedEffect(Unit) {
+                    val timeFmt = SimpleDateFormat("hh:mm:ss a", Locale.getDefault())
+                    val dateFmt = SimpleDateFormat("dd-MM-yyyy • EEEE", Locale.getDefault())
+                    while (true) {
+                        val now = Date()
+                        liveTime = timeFmt.format(now)
+                        liveDate = dateFmt.format(now)
+                        delay(1000L)
+                    }
+                }
+
                     KaadhalOlaichuvadiApp(
                         kuralViewModel = kuralViewModel,
                         reflectionViewModel = reflectionViewModel,
@@ -274,6 +298,29 @@ class MainActivity : ComponentActivity() {
                     showNameFirstTime = false // முதல் முறைக்குப் பிறகு பெயர் வராது, பட்டாசு மட்டும் வெடிக்கும்
                     showNewYear = false
                 }
+                )
+                            Column(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .statusBarsPadding()
+                        .padding(top = 8.dp, end = 12.dp)
+                        .background(Color(0x99000000), shape = RoundedCornerShape(10.dp))
+                        .padding(horizontal = 10.dp, vertical = 4.dp),
+                    horizontalAlignment = Alignment.End
+                ) {
+                    Text(
+                        text = liveTime,
+                        color = Color.White,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = liveDate,
+                        color = Color(0xFFFFE4B5),
+                        fontSize = 10.sp
+                    )
+                }
+
             )
             
     
