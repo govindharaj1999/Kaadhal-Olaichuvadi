@@ -53,6 +53,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -137,6 +142,16 @@ fun AdminDashboardScreen(
 
         is AdminAccessState.Authorized -> {
             val uiStrings = LocalAppUiStrings.current
+                        var showGvAlbum by remember { mutableStateOf(false) }
+            if (showGvAlbum) {
+                BackHandler { showGvAlbum = false }
+                GvAlbumScreen(
+                    onBack = { showGvAlbum = false },
+                    modifier = modifier
+                )
+                return
+            }
+            
             val appLanguage = LocalAppLanguage.current
             Scaffold(
                 modifier = modifier
@@ -166,6 +181,14 @@ fun AdminDashboardScreen(
                             }
                         },
                         navigationIcon = {
+                                                        OutlinedButton(
+                                onClick = { showGvAlbum = true },
+                                modifier = Modifier.padding(end = 4.dp),
+                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                            ) {
+                                Text(text = "GV", fontWeight = FontWeight.Bold)
+                                                        }
+                                                        
                             IconButton(
                                 onClick = onBack,
                                 modifier = Modifier.testTag("admin_back_button")
