@@ -105,7 +105,6 @@ private fun sharePoemAsImage(
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
 
-        // 1. பின்னணிப் படம் (பயனர் அப்லோட் செய்த போட்டோ அல்லது kural_bg_color.webp)
         val destRect = Rect(0, 0, width, height)
         if (customBgBitmap != null && !customBgBitmap.isRecycled) {
             canvas.drawBitmap(customBgBitmap, null, destRect, null)
@@ -119,25 +118,23 @@ private fun sharePoemAsImage(
             }
         }
 
-        // 2. எழுத்துக்கள் தெளிவாகத் தெரிய மெல்லிய இருண்ட அடுக்கு
         val overlayPaint = Paint().apply {
             color = AndroidColor.argb(125, 0, 0, 0)
         }
         canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), overlayPaint)
 
-        // 3. தலைப்பு (Title)
+        val contentWidth = width - 160
+
         val titlePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = AndroidColor.rgb(255, 195, 113)
             textSize = 46f
             isFakeBoldText = true
         }
-        val contentWidth = width - 160
         val titleLayout = StaticLayout.Builder
             .obtain(entry.title, 0, entry.title.length, titlePaint, contentWidth)
             .setAlignment(Layout.Alignment.ALIGN_CENTER)
             .build()
 
-        // 4. கவிதை வரிகள் (Body)
         val bodyPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = AndroidColor.WHITE
             textSize = 42f
@@ -148,7 +145,6 @@ private fun sharePoemAsImage(
             .setLineSpacing(12f, 1.15f)
             .build()
 
-        // 5. கையொப்ப உரை (Signature Text + Verified badge text)
         val sigText = "$OWNER_SIGNATURE  ✓ Verified"
         val sigPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = AndroidColor.rgb(255, 195, 113)
@@ -177,7 +173,6 @@ private fun sharePoemAsImage(
         canvas.restore()
         currentY += bodyLayout.height + 48f
 
-        // 6. ஒயிட் பேப்பர் கையெழுத்துப் படம் (இருந்தால்)
         if (hasSigImg && signatureBitmap != null) {
             val maxW = 340
             val maxH = 120
@@ -195,7 +190,6 @@ private fun sharePoemAsImage(
         sigLayout.draw(canvas)
         canvas.restore()
 
-        // 7. படத்தை cache ஃபோல்டரில் சேமித்து ஷேர் செய்தல்
         val shareDir = File(context.cacheDir, "shared_images").apply { mkdirs() }
         val file = File(shareDir, "gv_poem_${entry.id}.png")
         FileOutputStream(file).use { out ->
@@ -286,6 +280,7 @@ fun GvAlbumScreen(
                 modifier = Modifier.fillMaxSize()
             )
         }
+
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -357,105 +352,105 @@ fun GvAlbumScreen(
                             containerColor = Color.Transparent
                         )
                     )
-                }
-            ) { innerPadding ->
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding)
-                        .padding(horizontal = 20.dp, vertical = 14.dp),
-                    verticalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Box(
+                },
+                content = { innerPadding ->
+                    Column(
                         modifier = Modifier
-                            .weight(1f)
-                            .fillMaxWidth()
-                            .verticalScroll(rememberScrollState()),
-                        contentAlignment = Alignment.Center
+                            .fillMaxSize()
+                            .padding(innerPadding)
+                            .padding(horizontal = 20.dp, vertical = 14.dp),
+                        verticalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Card(
-                            shape = RoundedCornerShape(20.dp),
-                            colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.84f)
-                            ),
-                            modifier = Modifier.fillMaxWidth()
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxWidth()
+                                .verticalScroll(rememberScrollState()),
+                            contentAlignment = Alignment.Center
                         ) {
-                            Column(
-                                modifier = Modifier.padding(22.dp),
-                                verticalArrangement = Arrangement.spacedBy(12.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally
+                            Card(
+                                shape = RoundedCornerShape(20.dp),
+                                colors = CardDefaults.cardColors(
+                                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.84f)
+                                ),
+                                modifier = Modifier.fillMaxWidth()
                             ) {
-                                Text(
-                                    text = entry.title,
-                                    fontFamily = TamilSerifFontFamily,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.primary,
-                                    textAlign = TextAlign.Center
-                                )
-                                HorizontalDivider(
-                                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
-                                )
-                                Text(
-                                    text = entry.body,
-                                    fontFamily = TamilSerifFontFamily,
-                                    style = MaterialTheme.typography.bodyLarge,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    textAlign = TextAlign.Center
-                                )
-                                Spacer(modifier = Modifier.height(6.dp))
-                                val sigImg = signatureBitmap
-                                if (sigImg != null) {
-                                    Image(
-                                        bitmap = sigImg.asImageBitmap(),
-                                        contentDescription = "Signature",
-                                        contentScale = ContentScale.Fit,
-                                        modifier = Modifier
-                                            .height(52.dp)
-                                            .fillMaxWidth(0.55f)
-                                    )
-                                }
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                Column(
+                                    modifier = Modifier.padding(22.dp),
+                                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally
                                 ) {
-                                    Icon(
-                                        imageVector = Icons.Filled.Verified,
-                                        contentDescription = "Verified",
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(16.dp)
-                                    )
                                     Text(
-                                        text = OWNER_SIGNATURE,
-                                        style = MaterialTheme.typography.labelMedium,
+                                        text = entry.title,
+                                        fontFamily = TamilSerifFontFamily,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.primary,
-                                        fontWeight = FontWeight.SemiBold,
                                         textAlign = TextAlign.Center
                                     )
+                                    HorizontalDivider(
+                                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
+                                    )
+                                    Text(
+                                        text = entry.body,
+                                        fontFamily = TamilSerifFontFamily,
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        textAlign = TextAlign.Center
+                                    )
+                                    Spacer(modifier = Modifier.height(6.dp))
+                                    val sigImg = signatureBitmap
+                                    if (sigImg != null) {
+                                        Image(
+                                            bitmap = sigImg.asImageBitmap(),
+                                            contentDescription = "Signature",
+                                            contentScale = ContentScale.Fit,
+                                            modifier = Modifier
+                                                .height(52.dp)
+                                                .fillMaxWidth(0.55f)
+                                        )
+                                    }
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Filled.Verified,
+                                            contentDescription = "Verified",
+                                            tint = MaterialTheme.colorScheme.primary,
+                                            modifier = Modifier.size(16.dp)
+                                        )
+                                        Text(
+                                            text = OWNER_SIGNATURE,
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = MaterialTheme.colorScheme.primary,
+                                            fontWeight = FontWeight.SemiBold,
+                                            textAlign = TextAlign.Center
+                                        )
+                                    }
                                 }
                             }
                         }
-                    }
 
-                    Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(12.dp))
 
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        OutlinedButton(
-                            onClick = { if (activeIndex > 0) selectedIndex = activeIndex - 1 },
-                            enabled = activeIndex > 0,
-                            modifier = Modifier.weight(1f)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Previous"
-                            )
-                            Text(text = " முந்தையது")
-                        }
-                        Button(
-                            onClick = {
-                                if (activeIndex < entries.lastIndex) selectedIndex = activeIndex + 1
-                            },
-                            ena
+                            OutlinedButton(
+                                onClick = { if (activeIndex > 0) selectedIndex = activeIndex - 1 },
+                                enabled = activeIndex > 0,
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = "Previous"
+                                )
+                                Text(text = " முந்தையது")
+                            }
+                            Button(
+                                onClick = {
+                                    if (activeIndex < entries.lastIndex) selectedIndex = activeIndex + 1
+                                },
+                          
