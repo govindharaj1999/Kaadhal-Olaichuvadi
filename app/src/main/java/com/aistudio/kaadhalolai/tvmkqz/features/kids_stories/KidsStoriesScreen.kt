@@ -136,9 +136,9 @@ private fun StoryListCard(
     onClick: () -> Unit
 ) {
     Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick),
+    onClick = onClick,
+    modifier = Modifier.fillMaxWidth(),
+        
         shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = StoryCardBg),
         border = BorderStroke(1.dp, StoryGold.copy(alpha = 0.45f))
@@ -240,7 +240,8 @@ private fun StoryDetailView(
                 fontFamily = TamilSerifFontFamily,
                 fontSize = 18.sp,
                 lineHeight = 30.sp,
-                color = MaterialTheme.colorScheme.onSurface
+                color = Color.White
+                
             )
         }
 
