@@ -402,7 +402,54 @@ fun GvAlbumScreen(
                                     val sigImg = signatureBitmap
                                     if (sigImg != null) {
                                         Image(
-                                                                        Button(
+                                            bitmap = sigImg.asImageBitmap(),
+                                            contentDescription = "Signature",
+                                            contentScale = ContentScale.Fit,
+                                            modifier = Modifier
+                                                .height(52.dp)
+                                                .fillMaxWidth(0.55f)
+                                        )
+                                    }
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Filled.Verified,
+                                            contentDescription = "Verified",
+                                            tint = MaterialTheme.colorScheme.primary,
+                                            modifier = Modifier.size(16.dp)
+                                        )
+                                        Text(
+                                            text = OWNER_SIGNATURE,
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = MaterialTheme.colorScheme.primary,
+                                            fontWeight = FontWeight.SemiBold,
+                                            textAlign = TextAlign.Center
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(12.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            OutlinedButton(
+                                onClick = { if (activeIndex > 0) selectedIndex = activeIndex - 1 },
+                                enabled = activeIndex > 0,
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = "Previous"
+                                )
+                                Text(text = " முந்தையது")
+                            }
+                            Button(
                                 onClick = {
                                     if (activeIndex < entries.lastIndex) selectedIndex = activeIndex + 1
                                 },
@@ -538,45 +585,3 @@ fun GvAlbumScreen(
         }
     }
 }
-
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Filled.Verified,
-                                            contentDescription = "Verified",
-                                            tint = MaterialTheme.colorScheme.primary,
-                                            modifier = Modifier.size(16.dp)
-                                        )
-                                        Text(
-                                            text = OWNER_SIGNATURE,
-                                            style = MaterialTheme.typography.labelMedium,
-                                            color = MaterialTheme.colorScheme.primary,
-                                            fontWeight = FontWeight.SemiBold,
-                                            textAlign = TextAlign.Center
-                                        )
-                                    }
-                                }
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(12.dp))
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            OutlinedButton(
-                                onClick = { if (activeIndex > 0) selectedIndex = activeIndex - 1 },
-                                enabled = activeIndex > 0,
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                    contentDescription = "Previous"
-                                )
-                                Text(text = " முந்தையது")
-                            }
-                            Button(
-                                onClick = {
-                                    if (activeIndex < entries.lastIndex) selectedIndex = activeIndex + 1
-                                },
-                          
