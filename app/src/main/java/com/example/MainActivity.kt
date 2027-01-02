@@ -899,6 +899,8 @@ composable(ROUTE_KIDS_STORIES) {
                                 onOpenSettings = { navController.navigate(ROUTE_SETTINGS) },
                                 onOpenWebsite = { navController.navigate(ROUTE_OFFICIAL_WEBSITE) },
                                 onOpenAiChat = { navController.navigate(ROUTE_AI_CHAT) },
+                                onOpenKidsStories = { navController.navigate(ROUTE_KIDS_STORIES) },
+                                
                                 onOpenCalendar = { navController.navigate(ROUTE_CALENDAR) },
                                 selectedLanguage = currentLanguage,
                                 dailyTranslationStatus = dailyKural?.let(translationStatusFor)
