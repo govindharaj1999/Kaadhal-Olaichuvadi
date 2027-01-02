@@ -153,6 +153,8 @@ import androidx.compose.foundation.layout.statusBarsPadding
 private const val ROUTE_START_GATE = "start_gate"
 private const val ROUTE_GRAND_LAUNCH = "grand_launch"
 private const val ROUTE_CALENDAR = "calendar"
+private const val ROUTE_KIDS_STORIES = "kids_stories"
+
 private const val ROUTE_HOME = "home"
 private const val ROUTE_SEARCH = "search"
 private const val ROUTE_FAVOURITES = "favourites"
@@ -866,6 +868,11 @@ private fun KaadhalOlaichuvadiApp(
                                 adminStatusMessage = birthdayStatusMessage
                             )
                         }
+composable(ROUTE_KIDS_STORIES) {
+    com.aistudio.kaadhalolai.tvmkqz.features.kids_stories.KidsStoriesScreen(
+        onBack = { navController.popBackStack() }
+    )
+}
 
                         composable(ROUTE_HOME) {
                             val activeCollection by kuralViewModel.activeCollection.collectAsStateWithLifecycle()
