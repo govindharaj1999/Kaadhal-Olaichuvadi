@@ -96,27 +96,100 @@ object TamilCalendarRepository : TamilCalendarDataSource {
      * with `isSampleData = true` so the UI always labels it honestly until a live
      * JSON/API source is connected).
      */
-    override fun getDay(dateKey: String): TamilCalendarDay = sampleDay20270101(dateKey)
+        override fun getDay(dateKey: String): TamilCalendarDay = sampleDay20270101(dateKey)
 
-    fun sampleDay20270101(displayDateKey: String = SAMPLE_LAYOUT_DATE_KEY): TamilCalendarDay =
-        TamilCalendarDay(
+    fun sampleDay20270101(displayDateKey: String = SAMPLE_LAYOUT_DATE_KEY): TamilCalendarDay {
+        val dayOfWeek = java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_WEEK)
+        val weekdayTamil = when (dayOfWeek) {
+            java.util.Calendar.SUNDAY -> "ஞாயிற்றுக்கிழமை"
+            java.util.Calendar.MONDAY -> "திங்கட்கிழமை"
+            java.util.Calendar.TUESDAY -> "செவ்வாய்க்கிழமை"
+            java.util.Calendar.WEDNESDAY -> "புதன்கிழமை"
+            java.util.Calendar.THURSDAY -> "வியாழக்கிழமை"
+            java.util.Calendar.FRIDAY -> "வெள்ளிக்கிழமை"
+            java.util.Calendar.SATURDAY -> "சனிக்கிழமை"
+            else -> "வெள்ளிக்கிழமை"
+        }
+        val nallaNeram = when (dayOfWeek) {
+            java.util.Calendar.SUNDAY -> "காலை 07:30 - 08:30  |  மாலை 03:30 - 04:30"
+            java.util.Calendar.MONDAY -> "காலை 06:30 - 07:30  |  மாலை 04:30 - 05:30"
+            java.util.Calendar.TUESDAY -> "காலை 07:30 - 08:30  |  மாலை 04:30 - 05:30"
+            java.util.Calendar.WEDNESDAY -> "காலை 09:30 - 10:30  |  மாலை 04:30 - 05:30"
+            java.util.Calendar.THURSDAY -> "காலை 10:30 - 11:30  |  மாலை 03:30 - 04:30"
+            java.util.Calendar.FRIDAY -> "காலை 09:30 - 10:30  |  மாலை 04:30 - 05:30"
+            java.util.Calendar.SATURDAY -> "காலை 07:30 - 08:30  |  மாலை 04:30 - 05:30"
+            else -> "காலை 09:30 - 10:30  |  மாலை 04:30 - 05:30"
+        }
+        val gowriNeram = when (dayOfWeek) {
+            java.util.Calendar.SUNDAY -> "பகல் 10:30 - 11:30  |  இரவு 01:30 - 02:30"
+            java.util.Calendar.MONDAY -> "பகல் 09:30 - 10:30  |  இரவு 07:30 - 08:30"
+            java.util.Calendar.TUESDAY -> "பகல் 10:30 - 11:30  |  இரவு 07:30 - 08:30"
+            java.util.Calendar.WEDNESDAY -> "பகல் 01:30 - 02:30  |  இரவு 07:30 - 08:30"
+            java.util.Calendar.THURSDAY -> "பகல் 01:30 - 02:30  |  இரவு 06:30 - 07:30"
+            java.util.Calendar.FRIDAY -> "பகல் 12:30 - 01:30  |  இரவு 06:30 - 07:30"
+            java.util.Calendar.SATURDAY -> "பகல் 10:30 - 11:30  |  இரவு 09:30 - 10:30"
+            else -> "பகல் 12:30 - 01:30  |  இரவு 06:30 - 07:30"
+        }
+        val rahuKalam = when (dayOfWeek) {
+            java.util.Calendar.SUNDAY -> "மாலை 04:30 - 06:00"
+            java.util.Calendar.MONDAY -> "காலை 07:30 - 09:00"
+            java.util.Calendar.TUESDAY -> "மாலை 03:00 - 04:30"
+            java.util.Calendar.WEDNESDAY -> "மதியம் 12:00 - 01:30"
+            java.util.Calendar.THURSDAY -> "மதியம் 01:30 - 03:00"
+            java.util.Calendar.FRIDAY -> "காலை 10:30 - 12:00"
+            java.util.Calendar.SATURDAY -> "காலை 09:00 - 10:30"
+            else -> "காலை 10:30 - 12:00"
+        }
+        val yamagandam = when (dayOfWeek) {
+            java.util.Calendar.SUNDAY -> "மதியம் 12:00 - 01:30"
+            java.util.Calendar.MONDAY -> "காலை 10:30 - 12:00"
+            java.util.Calendar.TUESDAY -> "காலை 09:00 - 10:30"
+            java.util.Calendar.WEDNESDAY -> "காலை 07:30 - 09:00"
+            java.util.Calendar.THURSDAY -> "காலை 06:00 - 07:30"
+            java.util.Calendar.FRIDAY -> "மாலை 03:00 - 04:30"
+            java.util.Calendar.SATURDAY -> "மதியம் 01:30 - 03:00"
+            else -> "மாலை 03:00 - 04:30"
+        }
+        val kuligai = when (dayOfWeek) {
+            java.util.Calendar.SUNDAY -> "மாலை 03:00 - 04:30"
+            java.util.Calendar.MONDAY -> "மதியம் 01:30 - 03:00"
+            java.util.Calendar.TUESDAY -> "மதியம் 12:00 - 01:30"
+            java.util.Calendar.WEDNESDAY -> "காலை 10:30 - 12:00"
+            java.util.Calendar.THURSDAY -> "காலை 09:00 - 10:30"
+            java.util.Calendar.FRIDAY -> "காலை 07:30 - 09:00"
+            java.util.Calendar.SATURDAY -> "காலை 06:00 - 07:30"
+            else -> "காலை 07:30 - 09:00"
+        }
+        val (soolam, parigaram) = when (dayOfWeek) {
+            java.util.Calendar.SUNDAY -> "மேற்கு" to "வெல்லம்"
+            java.util.Calendar.MONDAY -> "கிழக்கு" to "தயிர்"
+            java.util.Calendar.TUESDAY -> "வடக்கு" to "பால்"
+            java.util.Calendar.WEDNESDAY -> "வடக்கு" to "பால்"
+            java.util.Calendar.THURSDAY -> "தெற்கு" to "தைலம்"
+            java.util.Calendar.FRIDAY -> "மேற்கு" to "வெல்லம்"
+            java.util.Calendar.SATURDAY -> "கிழக்கு" to "தயிர்"
+            else -> "மேற்கு" to "வெல்லம்"
+        }
+        return TamilCalendarDay(
             dateKey = displayDateKey,
             tamilDateLabel = "பராபவ - மார்கழி 17",
-            weekdayTamil = "வெள்ளிக்கிழமை",
+            weekdayTamil = weekdayTamil,
             tithi = "கிருஷ்ண பக்ஷ நவமி (காலை 10:42 வரை), பிறகு தசமி",
             nakshatram = "சித்திரை (பிற்பகல் 02:18 வரை), பிறகு சுவாதி",
-            nallaNeram = "காலை 09:15 – 10:15  |  மாலை 04:45 – 05:45",
-            gowriNeram = "காலை 12:15 – 01:15  |  மாலை 06:30 – 07:30",
-            rahuKalam = "காலை 10:30 – 12:00",
-            yamagandam = "மாலை 03:00 – 04:30",
-            kuligai = "காலை 07:30 – 09:00",
+            nallaNeram = nallaNeram,
+            gowriNeram = gowriNeram,
+            rahuKalam = rahuKalam,
+            yamagandam = yamagandam,
+            kuligai = kuligai,
             chandrashtamam = "பூரட்டாதி, உத்திரட்டாதி",
-            soolam = "மேற்கு",
-            parigaram = "வெல்லம்",
+            soolam = soolam,
+            parigaram = parigaram,
             specialNote = "புத்தாண்டு மாதிரி அட்டவணை (1-1-2027 layout) — நேரடி JSON/API இணைப்பிற்குத் தயார்.",
             rasiPalanList = defaultTwelveRasiPalan,
             isSampleData = true
         )
+    }
+
 
     private val defaultTwelveRasiPalan = listOf(
         RasiPalanItem("மேஷம்", "Aries", "நற்செய்திகள் தேடி வரும்; புதிய முயற்சிகளில் நிதானம் அவசியம்.", "அதிர்ஷ்ட நிறம்: சிவப்பு"),
