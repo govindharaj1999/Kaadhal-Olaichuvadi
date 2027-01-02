@@ -98,6 +98,8 @@ fun HomeScreen(
     onOpenWebsite: () -> Unit = {},
     onOpenAiChat: () -> Unit = {},
     onOpenCalendar: () -> Unit = {},
+    onOpenKidsStories: () -> Unit = {},
+    
     selectedLanguage: AppLanguage = AppLanguage.TAMIL,
     dailyTranslationStatus: TranslationStatus = TranslationStatus.OriginalTamil
 ) {
@@ -210,6 +212,28 @@ fun HomeScreen(
                     modifier = Modifier.padding(horizontal = 18.dp)
                 )
             }
+item(key = "kids_stories_entry", contentType = "kids_stories_entry") {
+    Button(
+        onClick = onOpenKidsStories,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 18.dp),
+        shape = RoundedCornerShape(16.dp),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = Color(0xFF4A2545),
+            contentColor = Color(0xFFF3D982)
+        ),
+        border = BorderStroke(1.dp, Color(0xFFD4AF37))
+    ) {
+        Text(
+            text = "📚 சிறுவர் நீதிக் கதைகள் (1-5 ஆம் வகுப்பு)",
+            fontFamily = TamilSerifFontFamily,
+            fontWeight = FontWeight.Bold,
+            fontSize = 15.sp,
+            modifier = Modifier.padding(vertical = 6.dp)
+        )
+    }
+}
 
             // Tamil Daily Calendar & Birthday Wishes entry point
             item(key = "tamil_calendar_entry", contentType = "tamil_calendar_entry") {
