@@ -402,17 +402,143 @@ fun GvAlbumScreen(
                                     val sigImg = signatureBitmap
                                     if (sigImg != null) {
                                         Image(
-                                            bitmap = sigImg.asImageBitmap(),
-                                            contentDescription = "Signature",
-                                            contentScale = ContentScale.Fit,
-                                            modifier = Modifier
-                                                .height(52.dp)
-                                                .fillMaxWidth(0.55f)
-                                        )
-                                    }
+                                                                        Button(
+                                onClick = {
+                                    if (activeIndex < entries.lastIndex) selectedIndex = activeIndex + 1
+                                },
+                                enabled = activeIndex < entries.lastIndex,
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Text(text = "அடுத்து ")
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                                    contentDescription = "Next"
+                                )
+                            }
+                        }
+                    }
+                }
+            )
+        } else {
+            Scaffold(
+                modifier = Modifier.fillMaxSize(),
+                containerColor = Color.Transparent,
+                topBar = {
+                    TopAppBar(
+                        title = {
+                            Column {
+                                Text(
+                                    text = "GV Love Failure",
+                                    fontFamily = TamilSerifFontFamily,
+                                    fontWeight = FontWeight.Bold,
+                                    style = MaterialTheme.typography.titleLarge,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                                Text(
+                                    text = "தனிப்பட்ட ஆல்பம் (${entries.size})",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = Color.White.copy(alpha = 0.85f)
+                                )
+                            }
+                        },
+                        navigationIcon = {
+                            IconButton(onClick = onBack) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = "Back",
+                                    tint = Color.White
+                                )
+                            }
+                        },
+                        actions = {
+                            IconButton(onClick = { bgPickerLauncher.launch("image/*") }) {
+                                Icon(
+                                    imageVector = Icons.Filled.AddPhotoAlternate,
+                                    contentDescription = "Upload Photo",
+                                    tint = Color.White
+                                )
+                            }
+                            IconButton(onClick = { signaturePickerLauncher.launch("image/*") }) {
+                                Icon(
+                                    imageVector = Icons.Filled.Draw,
+                                    contentDescription = "Upload Signature",
+                                    tint = Color.White
+                                )
+                            }
+                        },
+                        colors = TopAppBarDefaults.topAppBarColors(
+                            containerColor = Color.Transparent
+                        )
+                    )
+                },
+                content = { innerPadding ->
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(innerPadding),
+                        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 14.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        itemsIndexed(entries, key = { _, item -> item.id }) { index, entry ->
+                            Card(
+                                shape = RoundedCornerShape(16.dp),
+                                colors = CardDefaults.cardColors(
+                                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
+                                ),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable { selectedIndex = index }
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(16.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
                                     Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Text(
+                                            text = entry.kind,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.primary,
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                        IconButton(
+                                            onClick = {
+                                                sharePoemAsImage(context, entry, customBgBitmap, signatureBitmap)
+                                            }
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Filled.Share,
+                                                contentDescription = "Share",
+                                                tint = MaterialTheme.colorScheme.primary
+                                            )
+                                        }
+                                    }
+                                    Text(
+                                        text = entry.title,
+                                        fontFamily = TamilSerifFontFamily,
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    Text(
+                                        text = entry.body,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        maxLines = 2
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            )
+        }
+    }
+}
+
                                     ) {
                                         Icon(
                                             imageVector = Icons.Filled.Verified,
